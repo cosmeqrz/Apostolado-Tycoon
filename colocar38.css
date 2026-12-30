@@ -1,0 +1,62 @@
+/* Colocar no celular */
+.pondo38 #teste31,.vendo38 #teste31{display:none!important}
+#atelier.poe38>div:not(#look11):not(#barra38),#atelier.ver38>div:not(#look11):not(#barra38){display:none!important}
+#atelier.poe38>#look11,#atelier.ver38>#look11{inset:0!important}
+#atelier>#barra38{left:0;right:0;bottom:0;touch-action:none;user-select:none;-webkit-user-select:none;z-index:4}
+#atelier>#barra38.col38{display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px 14px;align-items:center;padding:10px max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:linear-gradient(#2d251d00,#2d251dc9 26%);pointer-events:none}
+#barra38 button{pointer-events:auto}
+#barra38 .est38{grid-column:1/-1;justify-self:center;display:flex;flex-wrap:wrap;justify-content:center;gap:1px 9px;align-items:baseline;background:#3f5a2ef2;color:#fff;border-radius:14px;padding:7px 15px;font-size:14.5px;line-height:1.25;max-width:100%;text-align:center}
+#barra38 .est38.nao{background:#9a3a2cf5}#barra38 .est38 b{font:700 16px/1.2 var(--titulo)}
+#barra38 .setas38{display:grid;grid-template-columns:repeat(3,clamp(52px,15.5vw,62px));grid-auto-rows:clamp(52px,15.5vw,62px);gap:6px}
+#barra38 button{border:0;margin:0;font-family:var(--letra);touch-action:none}
+#barra38 .s38{border-radius:16px;padding:0;display:grid;place-items:center;background:#fbf8f4;color:#33291f;box-shadow:0 3px 0 #b9aa90,0 6px 14px #0004}
+#barra38 .s38:active{transform:translateY(2px);box-shadow:0 1px 0 #b9aa90;background:#f0e2c3!important}
+#barra38 .s38 svg{width:28px;height:28px;margin:0;stroke-width:2.4}
+#barra38 .gira,#barra38 .aqui{background:#e4d6bb}#barra38 .gira svg,#barra38 .aqui svg{width:23px;height:23px}
+#barra38 .fim38{display:grid;gap:7px;min-width:0}
+#barra38 .fim38 button{min-height:52px;border-radius:16px;padding:0 10px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:700;white-space:nowrap;box-shadow:0 6px 14px #0004}
+#barra38 .fim38 svg{width:21px;height:21px;margin:0;flex:none}
+#barra38 .ok38{background:#5d8a3f;color:#fff}#barra38 .fim38 .mais38{background:#fbf8f4;color:#3d4a2a;font-size:14.5px;min-height:40px}#barra38 .fim38 .nao38{background:#4b4038;color:#fff;font-size:14.5px;min-height:40px}
+#barra38 .ok38.fora38,#barra38 .mais38.fora38{filter:saturate(.2);opacity:.6}
+.treme38{animation:treme38 .3s}@keyframes treme38{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@media(max-height:500px) and (orientation:landscape){
+ #atelier>#barra38.col38{grid-template-columns:auto 1fr auto;background:none;align-items:end;gap:10px}
+ #barra38 .setas38{grid-row:1;grid-column:1;grid-template-columns:repeat(3,54px);grid-auto-rows:54px}#barra38 .est38{grid-row:1;grid-column:2}#barra38 .fim38{grid-row:1;grid-column:3;width:156px}
+}
+/* Ver tudo */
+#atelier>#barra38.vista38{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:10px 10px max(12px,env(safe-area-inset-bottom));pointer-events:none}
+.vista38 .par38{display:flex;gap:3px;background:#fbf8f4f7;border-radius:26px;padding:4px;box-shadow:0 5px 18px #21241b40}
+#barra38.vista38 button{min-height:44px;border-radius:22px;padding:0 15px;display:flex;gap:7px;align-items:center;font-size:14.5px;font-weight:700;color:#413328;background:none;touch-action:manipulation}
+#barra38.vista38 svg{width:18px;height:18px;margin:0}#barra38.vista38 button.on{background:#525f3b;color:#fff}#barra38.vista38 .fim{background:#7a2f38;color:#fff}
+@media(max-width:430px){#barra38.vista38 button{padding:0 12px;font-size:14px}}
+/* Passos do projeto */
+.passos38{display:flex;gap:5px}
+#side11 .passos38{position:sticky;top:-22px;z-index:3;background:var(--paper);margin:-8px -6px 12px;padding:8px 6px;box-shadow:0 7px 7px -7px #0003}
+#atelier .passos38 button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:4px 8px;border-radius:21px;background:#ece4d6;font-weight:700;font-size:13.5px;white-space:nowrap}
+#atelier .passos38 button i{font-style:normal;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#fff9;font-size:12px}
+#atelier .passos38 button.on{background:#525f3b;color:#fff}#atelier .passos38 button.on i{background:#fff3}
+#atelier #top15m .passos38{background:var(--papel,#fbf8f4);border-radius:26px;padding:4px;margin:0 auto;box-shadow:var(--soft)}
+#atelier.obra38 .grupo31{display:none}
+#atelier .olho38{display:flex;align-items:center;gap:6px}#atelier .olho38 svg{margin:0}
+@media(max-width:700px){#side11 .passos38{top:-10px}#atelier #top15m .passos38 button{padding:4px 7px;font-size:12.5px}#atelier #top15m .passos38 i{display:none}#atelier .olho38 span{display:none}#atelier.obra38 #top15m .grp15 [data-do=redo]{display:none}}
+@media(max-width:380px){#atelier #top15m .passos38 button{padding:4px 5px;font-size:12px}}
+/* Tarefas e Missa maiores no celular */
+@media(pointer:coarse){
+ .missal26 kbd{width:54px!important;height:54px!important}.missal26 kbd svg{width:32px!important;height:32px!important}
+ .work8 .description8{left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));top:max(6px,env(safe-area-inset-top));transform:none;width:auto;max-width:440px;margin:0 auto;padding:9px 14px;box-sizing:border-box}
+ .work8 .description8 h3{font-size:19px;margin:0}.work8 .description8 p{font-size:14.5px;margin:2px 0 5px}.work8 #cancel8{min-width:44px;min-height:44px;font-size:24px;padding:0}
+ .work8 .materials8{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));width:auto;max-width:520px;margin:0 auto;transform:none;bottom:max(12px,env(safe-area-inset-bottom))}
+ .work8 .materials8 button{min-height:82px;font-size:15px;border-radius:18px;display:grid;justify-items:center;align-content:center;gap:5px;padding:4px}.work8 .materials8 svg{width:32px;height:32px;margin:0}
+ .work8~#teste31,.working8 #teste31{display:none}
+}
+@media(pointer:coarse) and (orientation:portrait){
+ .film .sermon15 .meter15{top:104px!important;bottom:auto!important}
+ .work8 .lupa36{bottom:max(112px,calc(env(safe-area-inset-bottom) + 104px))!important}
+ .film .sermon15 .rose15{display:flex!important;flex-wrap:wrap;justify-content:center;gap:9px!important;bottom:52px}.film .sermon15 .rose15 button{flex:0 0 calc(33.3% - 8px)!important;height:104px!important;border-radius:22px!important}.film .sermon15 .rose15 svg{width:40px!important;height:40px!important}.film .sermon15 .rose15 span{font-size:15px!important}.film .sermon15 .say15{bottom:290px!important}
+}
+@media(pointer:coarse) and (max-height:500px){
+ .work8 .description8{right:auto;width:min(290px,40vw)}
+ .work8 .materials8{left:auto;right:max(76px,calc(env(safe-area-inset-right) + 70px));width:min(420px,52vw);margin:0}.work8 .materials8 button{min-height:66px;font-size:13.5px}
+ .film .sermon15 .rose15 button{width:100px!important;height:92px!important}.film .sermon15 .rose15 svg{width:36px!important;height:36px!important}.film .sermon15 .say15{bottom:138px!important}
+}
+@media(min-width:701px) and (min-height:501px){.building11 #teste31{right:auto;left:14px;bottom:88px;top:auto}}

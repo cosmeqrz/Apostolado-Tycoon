@@ -1,0 +1,17 @@
+/* Descrições e pincel de caminhos */
+#atelier .card15{width:158px;text-align:left;display:flex;flex-direction:column;align-items:stretch;white-space:normal}
+.card15 b{padding:0 3px}
+#atelier .card15 small{display:block;font:500 11.5px/1.3 var(--letra);letter-spacing:0;text-transform:none;color:#6a6052;margin:3px 3px 0;white-space:normal;flex:1}
+#atelier .card15 em{padding:0 3px;margin-top:5px}
+.card15 img,.card15>i{height:72px}
+.road16{max-width:760px}
+#atelier .lanes16 button{display:flex;align-items:center;justify-content:center;gap:7px}
+.lanes16 i{width:20px;height:20px;border-radius:7px;box-shadow:inset 0 0 0 1px #0003;flex:none}
+#atelier .ttl15 small.use16{color:#795323;font-weight:600}
+.ttl15 small{display:block}
+.info16,.pick16{font-size:12.5px;line-height:1.35;margin:0 0 9px;color:#6a6052}
+.pick16{margin:8px 0 0}
+@media(max-width:740px){#atelier .card15{width:136px}.card15 img,.card15>i{height:58px}#atelier .card15 small{font-size:11px}#atelier .lanes16 button{flex:none;padding:9px 11px}}
+#atelier .card15 img{object-fit:contain}
+#atelier .ok15{white-space:nowrap;flex:none}#atelier .tones15 .on em{color:#eadbbe}
+@media(max-width:740px){.top15 b{white-space:nowrap}}

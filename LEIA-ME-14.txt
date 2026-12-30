@@ -1,0 +1,44 @@
+﻿TERRA DE FÉ • BETA 14
+Campanha de Santa Luzia
+
+Para jogar com o servidor já aberto, use http://localhost:8080/ e Ctrl + F5.
+Para executar a cópia extraída, abra o terminal na pasta do index.html e execute
+python -m http.server 8080 --bind 127.0.0.1
+Abra http://localhost:8080/ no Chrome ou Edge.
+
+O progresso é local e depende do navegador, do perfil, do endereço e da porta.
+Para manter a partida use o mesmo endereço. Apagar os dados do site remove também as imagens.
+O arquivo ZIP contém o jogo. Partidas e imagens pessoais ficam no navegador.
+
+F2 • testes temporários
+Primeiro domingo começa uma história nova sem substituir a campanha.
+Os atalhos de financiamento, canal, habilidades, molduras e imagens do altar abrem testes com recursos livres.
+Use F2 e Voltar à campanha para sair. As mudanças feitas durante testes são descartadas.
+
+Campanha
+Celebre ou simule a Missa no quintal. Ouça Helena. Organize visitas a partir de segunda-feira.
+A entrada custa 1.500 D e dá acesso imediato à casinha. Há 10 parcelas semanais de 330 D.
+O calendário marca os vencimentos com D. Eventual saldo em atraso continua aberto sem juros.
+Progresso reúne parcelas, livro-caixa, famílias, voluntários, habilidades e canal.
+A reforma libera as celebrações diárias. No ateliê, confirme a nova estrutura para mudar a fachada.
+
+A primeira Missa após a quitação apresenta Miguel. As duas primeiras publicações não têm comissão.
+Depois ele recebe 15% arredondados para D inteiros. Grave com A, S, D ou toque nas três faixas.
+Divulgue respondendo aos pedidos destacados. Na campanha há uma publicação por dia.
+A casa de retiros libera a instalação de um escritório a partir de 60 seguidores.
+Os três cenários alteram os resultados. Personalize também a mesa.
+Distribua XP e pontos dos fiéis nas duas árvores de habilidades. Cada habilidade tem três graus.
+Voluntários podem ajudar nas visitas, na produção diária e na divulgação.
+O discernimento identifica candidatos entre os visitados. A formação posterior fica para outra etapa.
+
+Quadros
+No ateliê de decoração interna, escolha Devoção, Quadro devocional.
+Escolha uma das quatro molduras e use Escolher da galeria. A foto é opcional.
+Confirme os objetos para salvar. As imagens são processadas localmente e guardadas em IndexedDB.
+O jogo não envia fotos nem publica vídeos reais.
+
+Créditos e referências
+Three.js e Lucide conforme licenças inclusas.
+Modelos do altar produzidos por geometria procedural. Referências visuais
+https://www.1stdibs.com/furniture/decorative-objects/sculptures/figurative-sculptures/immaculate-conception-wood-spain-18th-century/id-f_27559412/
+https://www.pfarrei-heilig-kreuz.de/angebote-glaube/geistliches/novene-zum-heiligen-josef/index.html

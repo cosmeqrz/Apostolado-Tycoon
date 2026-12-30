@@ -1,0 +1,29 @@
+TERRA DE FÉ - BETA 44
+
+Abra pelo arquivo ABRIR-JOGO.bat, como sempre. Sua partida continua de onde parou.
+Se a janela preta do ABRIR-JOGO já estava aberta, feche e abra de novo.
+No celular, use o JOGAR-NO-CELULAR.bat.
+
+A CIDADE
+- Em Padre, toque em "Ir à cidade". A chácara fica num canto, e a cidade no outro.
+- Toque num lugar e o carro do padre vai até lá. As visitas marcadas para hoje aparecem com o rosto da pessoa.
+- Roda do mouse ou dois dedos aproximam. Arraste para andar pelo mapa.
+- Santa Casa: comunhão dos doentes. Casas: sacramentos, bênçãos e direção espiritual. Praça: ajudantes e procissão.
+- Matriz: a igreja de onde o padre foi expulso. Ele pode rezar em silêncio na porta.
+- Todo dia alguém na calçada quer falar com o padre. É a pessoa com o balão amarelo.
+
+MERCADO
+- Escolha o material certo para a Missa: vinho de uva puro, farinha só de trigo, vela de cera e outros.
+- Com as compras feitas, as contas de vinho, hóstias, velas e limpeza caem pela metade por 30 dias.
+
+AJUDANTES
+- Motorista, catequista, sacristão, secretária e pedreiro. Cada um recebe por dia.
+- Escolha uma tarefa e quem vai. A porcentagem mostra a chance de dar certo.
+- Quem trabalha ganha experiência, sobe de nível e acerta mais.
+- A catequista, a partir do nível 2, pode dar o catecismo no lugar do padre.
+
+A KOMBI DA ESCOLA
+- Clara conta que as crianças andam seis quilômetros. Compre a Kombi na porta da escola e contrate o Ademar na praça.
+
+MODO DESENVOLVEDOR (tecla F2 ou ?teste=tudo no endereço)
+- Nova aba Cidade, com o mapa, o mercado, os ajudantes e as conversas da calçada.

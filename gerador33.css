@@ -1,0 +1,37 @@
+/* Gerador de igreja */
+.v15-gera small,.gera33 .liga33 small,.v15-gera button small{text-transform:none!important;letter-spacing:0!important}
+.v15-gera h3{margin:14px 0 6px;font-size:16px}
+.valor33{background:#f0e7d3;border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center}
+.valor33 label b{display:block;font-size:15px}.valor33 label small{color:#6d5a42;font-size:13px}
+#teto33{width:120px;min-height:44px;font:600 18px var(--letra);text-align:right;padding:4px 10px;border-radius:10px;border:1px solid #cbb98f;background:#fffdf6;color:#3d3226}
+#faixa33{grid-column:1/-1;width:100%;height:30px;margin:0;accent-color:#46532f;background:none;padding:0;border:0}
+#aviso33{grid-column:1/-1;margin:0;font-size:13px;color:#8a3b22}#aviso33:empty{display:none}
+.estilos33{display:flex;flex-wrap:wrap;gap:6px}
+.estilos33 button{flex:1 1 104px;min-height:44px;display:flex;align-items:center;justify-content:center;gap:7px;padding:6px 10px;border-radius:12px;background:#efe6d4;color:#4b3a2a;border:1px solid #d9caa9;font-size:14px}
+.estilos33 button.on{background:#46532f;color:#fffaf0;border-color:#46532f}.estilos33 svg{width:18px;height:18px;flex:none}
+.itens33{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:7px}
+.itens33 button,.liga33{display:flex;align-items:center;gap:10px;text-align:left;min-height:52px;padding:7px 11px;border-radius:12px;background:#fcf8ee;color:#3d3226;border:1px solid #dccfb2;width:100%}
+.itens33 svg,.liga33 svg{width:21px;height:21px;flex:none;color:#7a5a34}
+.itens33 span,.liga33 span{flex:1;display:grid;line-height:1.25}.itens33 b,.liga33 b{font-size:14.5px}.itens33 small,.liga33 small{font-size:12px;color:#6d5a42;font-weight:500}
+.itens33 i:last-child{width:22px;height:22px;border-radius:7px;border:2px solid #b9a77e;flex:none;display:grid;place-items:center}
+.itens33 .on{background:#eef0df;border-color:#7d8a55}.itens33 .on i:last-child{background:#46532f;border-color:#46532f}.itens33 .on i:last-child::after{content:'';width:10px;height:5px;border:solid #fffaf0;border-width:0 0 2.5px 2.5px;transform:translateY(-1px) rotate(-45deg)}
+.liga33>i:last-child{width:40px;height:24px;border-radius:12px;background:#cbbd9c;flex:none;position:relative;transition:background .15s}
+.liga33>i:last-child::after{content:'';position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fffdf6;transition:left .15s}
+.liga33.on>i:last-child{background:#46532f}.liga33.on>i:last-child::after{left:19px}
+#ajusta33{margin-top:12px}
+/* Resultado */
+#atelier.gera33{--rail:0px;--side:336px}#atelier.gera33 #rail11{display:none}
+.gera33 #side11 h3{font-size:16px;margin:16px 0 2px}.gera33 #side11 h2{margin:6px 0 2px}.gera33 #side11 p{margin:0 0 8px}
+.qual33{display:flex;align-items:center;justify-content:space-between;gap:8px}.qual33 b{font-size:14px}.gera33 .qual33 button{min-width:44px;min-height:44px;background:#ece4d6;border:1px solid #d6c19c;border-radius:12px;color:#3d3226;display:grid;place-items:center}
+.conta33{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;background:#eef0df;border-radius:12px;padding:10px 12px;margin:0 0 8px;font-size:13px;color:#4b4a35}.conta33 b{font-size:18px;color:#2f3a1c}
+.conta33 i{flex:1 0 100%;height:7px;border-radius:4px;background:linear-gradient(90deg,#5d6d39 var(--p),#cfd2b4 0)}
+.conta33.alto33{background:#f7e3d6;color:#7a3a20}.conta33.alto33 b{color:#8a2f17}.conta33.alto33 i{background:#b4532f}
+.ligas33{display:grid;gap:5px}#atelier .ligas33 .liga33{min-height:44px;padding:5px 10px;background:#fcf8ee;border:1px solid #dccfb2;border-radius:11px}
+#atelier .ligas33 .liga33:not(.on) b{font-weight:500;color:#6a5c49}#atelier .ligas33 .liga33.on{background:#eef0df;border-color:#a9b184}
+.gera33 .prs11 button,.gera33 #side11 .full11{min-height:44px;display:flex;align-items:center;justify-content:center;gap:7px}.gera33 #side11 .prs11 svg,.gera33 #side11 .full11 svg{width:18px;height:18px;flex:none}
+.vaos33{display:grid;gap:6px;margin-bottom:10px}.vaos33 label{display:grid;gap:3px;font-size:13px;font-weight:600;color:#4b3a2a}.vaos33 select{min-height:44px;width:100%;font:15px var(--letra);padding:6px 8px;border-radius:10px;border:1px solid #cbb98f;background:#fffdf6;color:#3d3226}
+.guardados33{display:grid;gap:8px}.guardado33{display:flex;gap:12px;align-items:center;background:#fcf8ee;border:1px solid #dccfb2;border-radius:14px;padding:8px}.guardado33 img{width:104px;height:104px;border-radius:10px;object-fit:cover;flex:none}.guardado33>div{flex:1;display:grid;gap:5px;min-width:0}.guardado33 b{overflow-wrap:anywhere}.guardado33 small{color:#6d5a42;font-size:13px}.guardado33 div div{display:flex;gap:6px;flex-wrap:wrap}.guardado33 button{flex:1;min-height:44px;padding:6px 10px;font-size:14px}
+#nome33{min-height:44px;font:16px var(--letra);padding:8px 10px;border-radius:10px;border:1px solid #cbb98f;background:#fffdf6;color:#3d3226;width:100%}
+@media(max-width:700px){#atelier.gera33{--side:0px}#atelier.gera33 #side11{width:100%}#atelier.gera33 #control11{inset:56px 0 calc(44% + 4px)}.itens33{grid-template-columns:1fr}}
+body:has(#atelier.gera33) #teste31{right:auto;left:12px}
+#atelier.gera33 .liga33:hover:not(:disabled){background:#f3ecda}#atelier.gera33 .liga33.on:hover:not(:disabled){background:#e4e8cf}#atelier.gera33 .qual33 button:hover:not(:disabled),#atelier.gera33 .prs11 button:hover:not(:disabled),#atelier.gera33 .full11:hover:not(:disabled){background:#e2d6bf}

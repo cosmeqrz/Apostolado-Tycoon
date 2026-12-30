@@ -1,0 +1,43 @@
+/* Beta 26: a Missa com cara de missal antigo. */
+section.rite15.missal26{background:linear-gradient(transparent 52%,#1a0f0a8c)!important;pointer-events:none}
+.missal26 canvas{inset:auto auto var(--pe,66px) 50%!important;transform:translateX(-50%);pointer-events:auto;filter:drop-shadow(0 -6px 18px #1a0f0a99)}
+.missal26 .verse15,.missal26 .meter15{display:none}
+.missal26 .keys15{bottom:0!important;gap:0;pointer-events:auto;background:#4a1f1b;border-top:2px solid #c5974a}
+.missal26 .keys15 button{display:flex!important;align-items:center;justify-content:center;gap:10px;padding:0 6px!important;height:100%;border-radius:0;border-right:1px solid #c5974a55;box-shadow:none;color:#eddfc6}
+.missal26 .keys15 button:last-child{border:0}.missal26 .keys15 button:active{background:#6a2f26!important}
+.missal26 kbd{font:700 20px var(--titulo);width:40px;height:40px;line-height:35px;border-radius:50%;color:#f4eee3;border:2px solid #c89c52!important;background:var(--t);flex:none}
+.missal26 [data-lane="0"]{--t:#943831}.missal26 [data-lane="1"]{--t:#644e3e}.missal26 [data-lane="2"]{--t:#3e6936}
+.missal26 .keys15 button>span{font:600 16px var(--titulo)!important;color:#eddfc6!important;text-shadow:none!important}
+.missal26 .call15{top:auto;bottom:calc(var(--alto,280px) + 14px);font:italic 700 27px var(--titulo);color:#f5f0e6;text-shadow:0 0 3px #2b1d17,0 2px 9px #000c}
+.missal26 .call15.top{color:#e9d9b9}.missal26 .call15.glo{color:#d8bc85;font-size:32px}.missal26 .call15.bad{color:#e7c1b8;font-size:22px}.missal26 .call15.count{font-size:74px;font-style:normal;color:#ebdcc0;bottom:calc(var(--alto,280px) + 40px)}
+.missal26 .combo15{top:auto;bottom:calc(var(--alto,280px) + 14px);right:max(18px,calc(50% - 470px))}.missal26 .combo15 b{font-size:34px;font-weight:700;text-shadow:0 1px 8px #000}.missal26 .combo15 small{font:italic 14px var(--titulo);text-shadow:0 1px 5px #000}
+.missal26 .mute15{pointer-events:auto;background:#4a1f1b;border:1px solid #c5974a}
+:is(.film,.proc45) .ribbon{border-radius:4px!important;background:linear-gradient(90deg,#e4d0aa,#f2ece0 12% 88%,#e0cba4)!important;border:1px solid #c5974a!important;outline:1px solid #94383166;outline-offset:-5px;color:#80312b!important;font-family:var(--titulo);font-weight:600;padding:11px 26px!important;box-shadow:0 4px 16px #1a0f0a80;text-shadow:none}
+:is(.film,.proc45) .ribbon:before,:is(.film,.proc45) .ribbon:after{content:"";position:absolute;top:7px;bottom:-7px;width:20px;background:#c9b083;z-index:-1;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,45% 50%)}:is(.film,.proc45) .ribbon:before{left:-15px}:is(.film,.proc45) .ribbon:after{right:-15px;transform:scaleX(-1)}
+:is(.film,.proc45) .ribbon small{color:#3b2a20!important;font:italic 14px var(--titulo)!important}
+:is(.film,.proc45) .skip15{background:#4a1f1b;border:1px solid #c5974a;border-radius:8px;font-family:var(--titulo)}
+.film .bell15 em{font:italic 700 16px var(--titulo)}
+.film .sermon15{background:linear-gradient(transparent 45%,#1a0f0ab8 90%)}
+.film .sermon15 .verse15{background:linear-gradient(90deg,#e4d0aa,#f2ece0 12% 88%,#e0cba4);border:1px solid #c5974a;outline:1px solid #94383166;outline-offset:-5px;padding:9px 28px;box-shadow:0 4px 16px #1a0f0a80}.film .sermon15 .verse15 b{color:#80312b;text-shadow:none;font-size:clamp(20px,3vw,30px)}.film .sermon15 .verse15 small{color:#3b2a20;font:italic 14px var(--titulo);letter-spacing:0;text-transform:none}
+.film .sermon15 .say15{font-family:var(--titulo);font-style:italic}
+.film .sermon15 .rose15 button{background:radial-gradient(circle,#f2ece0 56%,var(--c) 58% 66%,#4a1f1b 68%);color:#3b2a20;border-color:#c89c52}.film .sermon15 .rose15 span{color:#3b2a20;text-shadow:none;font-family:var(--titulo)}
+@media(max-width:620px){.missal26 .keys15 button{flex-direction:column;gap:2px}.missal26 kbd{width:34px;height:34px;line-height:29px;font-size:17px}.missal26 .keys15 button>span{font-size:14px!important}.missal26 .call15{font-size:23px}:is(.film,.proc45) .ribbon{max-width:82vw;padding:9px 18px!important}:is(.film,.proc45) .ribbon small{font-size:13px!important}}
+/* Convite para foto, ao lado do padre. */
+.pede26{position:fixed;z-index:12;transform:translate(-50%,-100%);display:grid;gap:7px;width:max-content;max-width:min(270px,82vw);padding:10px 12px;border-radius:14px;background:#f5f1e8;border:1.5px solid #cca35d;color:#2d2924;font:15px/1.3 var(--letra);box-shadow:0 8px 24px #18120c59}.pede26:after{content:"";position:absolute;left:50%;bottom:-8px;width:14px;height:14px;margin-left:-7px;background:#f5f1e8;border:solid #cca35d;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.pede26 p{margin:0}.pede26 div{display:flex;gap:7px}.pede26 button{flex:1;min-height:44px;padding:8px 12px;font-size:15px}.pede26 svg{width:17px;margin:0 5px 0 0}
+.flash26{position:fixed;inset:0;z-index:50;background:#fff;pointer-events:none;animation:flash26 .55s ease-out forwards}@keyframes flash26{to{opacity:0}}
+.polaroid26{position:fixed;z-index:40;right:22px;bottom:104px;width:230px;padding:10px 10px 12px;background:#fcfbf9;border-radius:4px;box-shadow:0 14px 40px #18120c80;transform:rotate(3deg);animation:pola26 .7s cubic-bezier(.2,1.3,.4,1);font:italic 15px var(--titulo);color:#3b2a20;text-align:center;pointer-events:none}.polaroid26 img{display:block;width:100%;aspect-ratio:1;object-fit:cover;margin-bottom:8px}.polaroid26 b{display:block;font:700 13px var(--letra);color:#525f3b;margin-top:3px}@keyframes pola26{from{opacity:0;transform:translateY(60px) rotate(-9deg)}}
+@media(max-width:620px){.polaroid26{width:170px;right:12px;bottom:178px;font-size:13px}}
+/* Ao volante */
+.pedal26{position:absolute;right:max(22px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));width:112px;height:112px;border-radius:50%;border:0;background:radial-gradient(circle at 40% 32%,#eadabd,#cba05c);color:#352613;box-shadow:0 0 0 5px #fbf8f4,0 10px 26px #21241b66;display:grid;place-content:center;gap:1px;touch-action:none;cursor:pointer;padding:0}.pedal26 b{font-size:15.5px}.pedal26 small{font-size:12.5px;letter-spacing:0;text-transform:none;font-weight:600}.pedal26.on{transform:scale(.94);background:radial-gradient(circle at 40% 32%,#cce0c4,#6fa958)}
+.cidade21.indo .tanque21{display:none}.cidade21.indo .pe21c{left:16px;transform:none;width:auto;padding:8px}.cidade21.indo .aviso21{bottom:auto;top:128px;font-size:17px}.aviso21.bom{background:#525f3b}.cidade21.indo .pino21{opacity:.92}
+@media(max-width:620px){.cidade21.indo .aviso21{top:142px}}
+/* Beta 30: folha alta à direita, com os três botões lado a lado embaixo dela. */
+.missal26.lado30{background:linear-gradient(90deg,transparent 52%,#1a0f0a73)!important}
+.missal26.lado30 canvas{inset:auto 12px var(--pe,66px) auto!important;transform:none}
+.missal26.lado30 .keys15{left:auto!important;right:12px;transform:none!important}
+.missal26.lado30 .call15{left:calc((100% - var(--largo))/2);bottom:14%}.missal26.lado30 .call15.count{bottom:34%}
+.missal26.lado30 .combo15{right:calc(var(--largo) + 22px);bottom:26px}
+.missal26.lado30 .mute15{right:auto;left:16px}
+.missal26 .keys15 button{min-width:0}.missal26 .keys15 button>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fotos30 .grade30{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.fotos30 .grade30 span{position:relative;display:block;width:72px;height:90px}.fotos30 canvas{width:72px;height:90px;border-radius:36px 36px 4px 4px;border:2px solid #c9a052;background:#e9e6d8;box-sizing:border-box}#atelier .fotos30 .grade30 button,.fotos30 .grade30 button{position:absolute;right:-6px;bottom:-6px;width:30px;height:30px;min-height:0;padding:0;border-radius:50%;font-size:18px;line-height:1;background:#5b2a2a;color:#fff}

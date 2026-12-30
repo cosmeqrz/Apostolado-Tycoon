@@ -1,0 +1,36 @@
+TERRA DE FÉ - BETA 42
+
+Abra pelo arquivo ABRIR-JOGO.bat, como sempre. Sua partida continua de onde parou.
+Se a janela preta do ABRIR-JOGO já estava aberta, feche e abra de novo. Assim os reportes são gravados na pasta.
+No celular, use o JOGAR-NO-CELULAR.bat.
+
+AGENDA MAIS SIMPLES
+- Não há mais quebra-cabeça para organizar a semana.
+- O pedido chega no celular. Toque em Agendar e escolha um horário livre.
+- A família pode dizer que não dá e explicar por quê. Se o dia estiver cheio, tente outro.
+- Em "Marcar compromisso" você reserva aulas, palestras, ensaios, festas e retiros. Dá para repetir toda semana.
+- A aba Ano mostra as datas especiais. No dia marcado, os horários ficam travados.
+- Festas e retiros têm preparação: comprar, divulgar e arrumar. Divulgar cedo traz mais gente.
+
+VISITAS
+- Sacramentos em casa: arrume a mesa como a família gosta e escolha a estola certa.
+- Comunhão no hospital: chegue a quem está acordado antes do fim da visita.
+- Bênção da casa: continua igual, passando uma só vez por cômodo.
+- Direção espiritual: ouça a pessoa e monte um plano que caiba no dia dela.
+- Catecismo das crianças: chame as crianças na ordem da oração.
+- Procissão de Nossa Senhora: descubra a ordem dos grupos.
+
+MISSÕES
+- O botão Missões fica embaixo do objetivo do dia.
+- Cada missão mostra os passos. "Me leve até lá" abre a tela certa e um dedo mostra o botão.
+- Uma missão puxa a outra: a primeira aula, três aulas do mesmo assunto, 40 seguidores e assim por diante.
+- Doze dias antes de uma data especial aparece a missão dela, como o churrasco do Dia dos Pais.
+
+LOJINHA
+- No alto aparece o caminho: insumos, bancada, prateleira e venda, com o que fazer agora.
+- O que está fechado mostra o que falta: nível, igreja, construção e dinheiro.
+
+MODO DESENVOLVEDOR (tecla F2 ou ?teste=tudo no endereço)
+- Uma aba para cada parte do jogo, com foto e nome de cada item.
+- Durante o teste, a barra tem Recomeçar, Reportar e Sair.
+- Os reportes ficam na aba Reportes e na pasta "reportes" do jogo. Depois peça ao Claude para analisar.

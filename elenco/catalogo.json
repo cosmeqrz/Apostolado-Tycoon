@@ -1,0 +1,296 @@
+{
+  "versao": 1,
+  "rosto": [
+    "Oval",
+    "Anguloso",
+    "Largo",
+    "Alongado",
+    "Maçãs altas",
+    "Queixo forte"
+  ],
+  "pele": [
+    "#f8d8bd",
+    "#edbb95",
+    "#deb08b",
+    "#ce906b",
+    "#b97752",
+    "#9b6046",
+    "#754934",
+    "#57382d"
+  ],
+  "cabelo": [
+    "Repartido",
+    "Ondulado",
+    "Curto",
+    "Entradas",
+    "Calvo",
+    "Cacheado",
+    "Lateral",
+    "Grisalho nas têmporas",
+    "Coque",
+    "Chanel",
+    "Comprido",
+    "Trança",
+    "Ondas longas",
+    "Rabo de cavalo"
+  ],
+  "fios": [
+    "#302b2c",
+    "#48312b",
+    "#694531",
+    "#985736",
+    "#bf915a",
+    "#88817a",
+    "#d9d5c6",
+    "#191e28"
+  ],
+  "barba": [
+    "Rosto liso",
+    "Bigode",
+    "Barba rente",
+    "Barba cheia",
+    "Cavanhaque",
+    "Bigode fino"
+  ],
+  "olhos": [
+    "#463125",
+    "#416050",
+    "#436582",
+    "#292835",
+    "#916336"
+  ],
+  "oculos": [
+    "Sem óculos",
+    "Redondos",
+    "Retangulares",
+    "Meia armação"
+  ],
+  "porte": [
+    "Esguio",
+    "Médio",
+    "Robusto",
+    "Ombros largos"
+  ],
+  "traje": [
+    "Camisa social",
+    "Polo",
+    "Paletó",
+    "Cardigã",
+    "Colete",
+    "Camisa xadrez",
+    "Blusa com gola",
+    "Vestido",
+    "Jaqueta",
+    "Blazer",
+    "Camisa listrada",
+    "Vestido floral"
+  ],
+  "tecido": [
+    "#41667b",
+    "#944d45",
+    "#5a6e64",
+    "#c4945a",
+    "#635780",
+    "#e4dac6",
+    "#437e80",
+    "#833e54",
+    "#47526b",
+    "#939eaf",
+    "#c98572",
+    "#937457",
+    "#b6c9c3",
+    "#ae8050",
+    "#70865c",
+    "#726456"
+  ],
+  "base": [
+    "#414459",
+    "#3d565c",
+    "#78594c",
+    "#45424a",
+    "#3b506d",
+    "#6d4c60",
+    "#9e8060",
+    "#696452"
+  ],
+  "acessorio": [
+    "Nenhum",
+    "Missal",
+    "Terço",
+    "Bolsa",
+    "Bengala",
+    "Pasta",
+    "Flores",
+    "Guarda-chuva",
+    "Carta",
+    "Cesto",
+    "Celular"
+  ],
+  "gola": [
+    "Simples",
+    "Gravata",
+    "Lenço",
+    "Cruz",
+    "Colar"
+  ],
+  "sapato": [
+    "#30292b",
+    "#644338",
+    "#824c36",
+    "#384052",
+    "#452f32"
+  ],
+  "rendas": [
+    "Flor de lis",
+    "Ramos",
+    "Cruzes",
+    "Losangos"
+  ],
+  "cabeca": [
+    "Livre",
+    "Véu branco",
+    "Véu preto",
+    "Chapéu de palha",
+    "Boina"
+  ],
+  "cor": [
+    {
+      "id": "branco",
+      "nome": "Branco",
+      "tecido": "#f4ecda",
+      "galão": "#a57b37",
+      "uso": "Natal, Páscoa e festas de Nossa Senhora"
+    },
+    {
+      "id": "verde",
+      "nome": "Verde",
+      "tecido": "#276454",
+      "galão": "#ddbc75",
+      "uso": "Domingos depois da Epifania e de Pentecostes"
+    },
+    {
+      "id": "vermelho",
+      "nome": "Vermelho",
+      "tecido": "#a53239",
+      "galão": "#f2ca77",
+      "uso": "Pentecostes e mártires"
+    },
+    {
+      "id": "roxo",
+      "nome": "Roxo",
+      "tecido": "#644478",
+      "galão": "#e6c380",
+      "uso": "Advento, Septuagésima e Quaresma"
+    },
+    {
+      "id": "rosa",
+      "nome": "Rosa",
+      "tecido": "#c57c86",
+      "galão": "#ffe3af",
+      "uso": "Domingos Gaudete e Laetare"
+    },
+    {
+      "id": "preto",
+      "nome": "Preto",
+      "tecido": "#2b2c36",
+      "galão": "#d2cfc1",
+      "uso": "Missas de defuntos"
+    }
+  ],
+  "casula": [
+    {
+      "id": 0,
+      "nome": "Romana de linho",
+      "descricao": "Galão simples e cruz de linha",
+      "nivel": 1,
+      "preco": 0,
+      "corte": "romana",
+      "grau": 0
+    },
+    {
+      "id": 1,
+      "nome": "Gótica de sarja",
+      "descricao": "Faixa em Y com borda dupla",
+      "nivel": 1,
+      "preco": 0,
+      "corte": "gotica",
+      "grau": 0
+    },
+    {
+      "id": 2,
+      "nome": "Romana de seda",
+      "descricao": "Coluna com losangos bordados",
+      "nivel": 2,
+      "preco": 145,
+      "corte": "romana",
+      "grau": 1
+    },
+    {
+      "id": 3,
+      "nome": "Gótica de damasco",
+      "descricao": "Ramos e folhas de seda",
+      "nivel": 3,
+      "preco": 260,
+      "corte": "gotica",
+      "grau": 2
+    },
+    {
+      "id": 4,
+      "nome": "São José",
+      "descricao": "Lírios em brocado e franjas",
+      "nivel": 4,
+      "preco": 420,
+      "corte": "romana",
+      "grau": 2
+    },
+    {
+      "id": 5,
+      "nome": "Estrela da manhã",
+      "descricao": "Estrelas e orla de fio de prata",
+      "nivel": 5,
+      "preco": 650,
+      "corte": "gotica",
+      "grau": 3
+    },
+    {
+      "id": 6,
+      "nome": "Cristo Rei",
+      "descricao": "Monograma IHS e fio de ouro",
+      "nivel": 6,
+      "preco": 900,
+      "corte": "romana",
+      "grau": 4
+    },
+    {
+      "id": 7,
+      "nome": "Glória",
+      "descricao": "Brocado de ouro, medalhão e pedraria",
+      "nivel": 8,
+      "preco": 1450,
+      "corte": "gotica",
+      "grau": 5
+    },
+    {
+      "id": 8,
+      "nome": "Pax",
+      "descricao": "Cruz romana, canutilho e raios dourados",
+      "nivel": 10,
+      "preco": 2100,
+      "corte": "romana",
+      "grau": 5
+    }
+  ],
+  "pecas": [
+    "Amito",
+    "Alva",
+    "Cíngulo",
+    "Manípulo",
+    "Estola",
+    "Casula"
+  ],
+  "formas": [
+    "Rezada",
+    "Cantada",
+    "Solene"
+  ]
+}

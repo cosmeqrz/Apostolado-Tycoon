@@ -1,0 +1,12 @@
+.lupa36{position:absolute;right:max(10px,env(safe-area-inset-right));top:50%;transform:translateY(-50%);display:grid;gap:8px;z-index:2}
+.lupa36 button{width:46px;height:46px;border-radius:50%;border:0;background:#fbf8f4;color:#413328;display:grid;place-items:center;padding:0;cursor:pointer;box-shadow:0 5px 14px #21241b33;touch-action:manipulation}
+.lupa36 svg{width:22px;height:22px;margin:0}
+.mao36{position:absolute;translate:-50% -50%;width:54px;height:54px;border-radius:50%;background:#333b25;color:#fff;display:grid;place-items:center;pointer-events:none;box-shadow:0 6px 16px #21241b55;z-index:3}
+.mao36[hidden]{display:none}.mao36 svg{width:26px;height:26px;margin:0}
+.volta36{position:fixed;right:max(10px,env(safe-area-inset-right));top:max(74px,calc(env(safe-area-inset-top) + 62px));z-index:32;display:flex;gap:7px;align-items:center;min-height:44px;padding:0 15px;border:0;border-radius:22px;background:#fbf8f4;color:#413328;font-weight:700;box-shadow:0 5px 14px #21241b44;touch-action:manipulation}
+.volta36 svg{width:19px;height:19px;margin:0}
+@media(max-width:760px) and (orientation:portrait){.lupa36{top:auto;bottom:max(92px,calc(env(safe-area-inset-bottom) + 84px));transform:none;grid-auto-flow:column}}
+@media(max-height:480px){.lupa36{gap:6px;top:44%}.lupa36 button{width:42px;height:42px}}
+.hudless #view{pointer-events:auto;touch-action:none}
+.work8 .description8{z-index:3}
+@media(max-height:480px){.work8 .description8{width:min(300px,42vw);padding:9px 12px;left:max(8px,env(safe-area-inset-left))}.work8 .description8 h3{font-size:16px}}

@@ -1,0 +1,58 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><link rel=icon href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Terra de Fé • Mostruário</title>
+<style>body{background:#f8f3e6;color:#243a38;font:15px system-ui;margin:25px}h1{font:32px Georgia}header{display:flex;align-items:center;flex-wrap:wrap;gap:12px}button,select{border:0;padding:12px 16px;background:#23473e;color:white;border-radius:9px;font-size:15px}figure{margin:0;display:grid;text-align:center;gap:5px;align-content:end}canvas{width:100%;background:#e6dfcd;border-radius:10px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:14px}</style>
+<header><h1>Elenco de Santa Luzia</h1><select id="grupo"><option>Comunidade</option><option>Casulas</option><option>Camadas</option></select><select id="cor"></select><select id="acao" aria-label="Animação"><option>Desenhos</option><option>Em repouso</option><option>Caminhar</option><option>Rezar</option><option>Ajoelhar</option><option>Sentar</option><option>Colocar o véu</option></select><button id="novo">Gerar outro grupo</button><button id="girar">Girar</button><button id="exportar">Baixar catálogo JSON</button></header><p>Escolha um desenho para baixar o PNG transparente.</p><main></main>
+<script src=catalogo.js></script><script src=desenho.js></script><script src=paramentos.js></script><script src=volume.js></script><script src=corpo.js></script>
+<script>
+let seed=1,angle=0,elencoFrames=[],last=0,loop=0
+const movimento=document.getElementById('acao')
+function draw(c,p,o,offset,t){
+ let scene=movimento.selectedIndex,opts={display:true,cor:+cor.value,angle,...o}
+ if(scene){
+ const tempo=t+offset*.21,oracao=scene===3||scene===4
+ const cycle=(1-Math.cos(tempo*1.7))*.5
+ const kn=scene===4?Math.max(0,Math.min(1,(cycle-.15)/.65)):0
+ if(scene===6)opts.veiling=Math.min(1,(tempo%4.8)/3.5)
+ Object.assign(opts,{display:false,rest:scene===1&&o.fase===0?1:0,walk:scene===2?1:0,phase:tempo*6.8,time:tempo,pray:oracao,kn,bow:kn*.24,sit:scene===5})
+ }
+ c.lastPose=opts
+ Elenco.render(c,p,opts)
+}
+function animate(t){
+ if(!movimento.selectedIndex)return
+ if(t-last>40){
+ last=t
+ for(let [i,{c,p,o}] of elencoFrames.entries()){
+ const box=c.getBoundingClientRect()
+ if(box.top<innerHeight&&box.bottom>=0)draw(c,p,o,i,t*.001)
+ }
+ }
+ loop=requestAnimationFrame(animate)
+}
+movimento.onchange=()=>{cancelAnimationFrame(loop);show();if(movimento.selectedIndex)loop=requestAnimationFrame(animate)}
+
+cor.innerHTML=Elenco.db.cor.map((x,i)=>'<option value="'+i+'">'+x.nome+'</option>').join('')
+cor.value='2'
+function show(){
+ elencoFrames=[]
+ let m=document.querySelector('main');m.replaceChildren()
+ function add(p,o,name){
+ let f=document.createElement('figure'),c=document.createElement('canvas'),label=document.createElement('figcaption')
+ c.width=400;c.height=672;label.textContent=name;c.style.cursor='pointer';c.title='Baixar PNG de '+name;c.tabIndex=0;c.setAttribute('role','button');c.setAttribute('aria-label',c.title)
+ c.onclick=()=>{let png=document.createElement('canvas');png.width=800;png.height=1344;Elenco.render(png,p,c.lastPose);let a=document.createElement('a');a.href=png.toDataURL();a.download=name+'.png';a.click()}
+ c.onkeydown=e=>{if(e.key==='Enter')c.click()}
+ f.append(c,label);m.append(f);draw(c,p,o,elencoFrames.length,performance.now()*.001);elencoFrames.push({c,p,o})
+ }
+ if(movimento.selectedIndex===6){
+ for(let i=0;i<8;i++)add(Elenco.gerar(seed*101+i,{mulher:true,acessorio:0,cabeca:1+(i%2),renda:i>>1}),{display:false},Elenco.db.rendas[i>>1]+' · '+(i%2?'preto':'branco'))
+ return
+ }
+ let padre=Elenco.padre()
+ if(grupo.selectedIndex===1)return Elenco.db.casula.forEach((a,i)=>add(padre,{role:'padre',modelo:i},a.nome))
+ if(grupo.selectedIndex===2){for(let i=0;i<7;i++)add(padre,{role:'padre',fase:i,modelo:6},i?Elenco.db.pecas[i-1]:'Batina');return}
+ add(padre,{role:'padre',fase:0},'Padre Antônio');add(padre,{role:'padre',modelo:8},'Pax');add(Elenco.gerar(501,{mulher:false,idade:17,cabeca:0,barba:0,cabelo:2,fios:0}),{role:'acolito',display:false},'Acólito')
+ for(let i=0;i<15;i++){let p=Elenco.gerar(seed*101+i);add(p,{display:false},Elenco.db.traje[p.traje])}
+}
+grupo.onchange=()=>{if(movimento.selectedIndex===6){movimento.selectedIndex=0;movimento.onchange()}else show()};cor.onchange=show;novo.onclick=()=>{seed++;grupo.selectedIndex=0;show()};girar.onclick=()=>{angle+=Math.PI/4;show()}
+exportar.onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(Elenco.db,null,2)],{type:'application/json'}));a.download='catalogo.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+if(location.hash==='#veus'){movimento.selectedIndex=6;movimento.onchange()}else if(location.hash==='#andar'){movimento.selectedIndex=2;angle=Math.PI/4;movimento.onchange()}else show()
+</script></html>

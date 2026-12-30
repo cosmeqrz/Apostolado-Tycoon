@@ -1,0 +1,10 @@
+/* Botão das paredes da frente, no jogo e no ateliê. */
+#hud .paredes34{position:fixed;z-index:4;right:var(--dir);bottom:calc(var(--base) + 67px);display:flex;align-items:center;gap:9px;min-height:44px;border-radius:15px;padding:0 15px 0 12px;font:700 14.5px var(--letra);background:#fcf9f2f5;border:1px solid #ffffffd9;box-shadow:0 0 0 1px #5a432a1f,0 1px 2px #2d211629,0 8px 22px #2d211629;color:var(--tinta);cursor:pointer}
+#hud .paredes34:hover{background:#fff}
+.paredes34 svg{width:20px;height:20px;margin:0;stroke-width:1.8;color:#87383d}
+#hud .paredes34.m-vidro svg{opacity:.55}#hud .paredes34.m-baixas svg{clip-path:inset(48% 0 0 0)}
+.hudless #hud .paredes34{display:none}
+@media(max-width:1180px){#hud .paredes34{bottom:calc(var(--base) + 144px)}#hud:has(>.pop15:not([hidden])) .paredes34{visibility:hidden}}
+@media(max-width:760px){#hud .paredes34{bottom:calc(var(--base) + 128px)}}
+@media(max-height:480px){#hud .paredes34{bottom:calc(var(--base) + 110px);min-height:40px}}
+#atelier .cam11 .paredes34{display:inline-flex;align-items:center;gap:6px;width:auto;padding:0 12px}.cam11 .paredes34 svg{width:18px;height:18px}

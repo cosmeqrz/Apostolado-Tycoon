@@ -1,0 +1,20 @@
+TERRA DE FÉ - BETA 32
+
+Abra pelo arquivo ABRIR-JOGO.bat, como sempre. Sua partida continua de onde parou.
+No celular, use o JOGAR-NO-CELULAR.bat (veja o LEIA-ME-31).
+
+GERADOR DE IGREJA
+Onde achar: Construir, "Gerar uma igreja". Também aparece em Reformar a igreja e dentro do editor.
+1. Marque o que a igreja pode ter, o estilo e quanto quer gastar. O valor já vem com o que você tem em caixa.
+2. O jogo monta três modelos. Ele tira o que não cabe no valor e acrescenta o que combina. Para ele usar só a sua lista, desligue "Ajustar para caber no valor".
+3. Veja por fora e por dentro. Ligue e desligue cada item, mude o tamanho e retire paredes em "Paredes por dentro".
+4. Toque em "Colocar no lote". O dinheiro só sai quando você confirmar o lugar.
+Se faltar dinheiro ou espaço, guarde o modelo, ajuste o lote e abra de novo em "Modelos guardados".
+O que a sua igreja atual já tem é aproveitado e não é cobrado outra vez.
+
+TAMBÉM MUDOU
+- A cúpula agora sobe acima do telhado nas igrejas largas.
+- O botão de confirmar a obra não escurece mais quando o mouse passa por cima.
+
+MODO DE TESTE
+http://localhost:8080/?teste=tudo, botão Teste, aba Construir, "Gerar uma igreja".

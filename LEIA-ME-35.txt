@@ -1,0 +1,13 @@
+TERRA DE FÉ - BETA 35
+
+Abra pelo arquivo ABRIR-JOGO.bat, como sempre. Sua partida continua de onde parou.
+No celular, use o JOGAR-NO-CELULAR.bat. Se o jogo já estava aberto no celular, recarregue a página.
+
+LIMPEZA E PINTURA DA CASINHA
+- Abra dois dedos na tela para aproximar e feche para afastar. Com os dois dedos também dá para arrastar a vista.
+- Há três botões: aproximar, afastar e ver a casa inteira.
+- No computador, use a roda do mouse.
+- Um dedo só continua servindo para pegar, varrer e pintar.
+
+CORES NO CELULAR
+- De dia, a luz ficou um pouco menos amarelada, com o verde mais vivo e o fundo da casa mais claro.

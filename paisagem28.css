@@ -1,0 +1,108 @@
+﻿/* Papel marfim, tinta verde e latão envelhecido. */
+:root{
+ --ink:#343d36;--cream:#faf6e9;--sand:#efe8d7;--line:#dcd1b8;
+ --gold:#e9cf9c;--gold2:#b6884f;--green:#48695b;--navy:#31493f;--red:#a75e4e;
+ --papel28:linear-gradient(158deg,#fffbee,#f2ebd9);
+ --tinta28:linear-gradient(174deg,#3f5a50,#2d443e);
+ --lat28:linear-gradient(174deg,#f1dbad,#dfc597);
+ --soft:0 4px 13px #30281b26,0 1px 2px #3a321e38;
+ --filete28:inset 0 0 0 3px #faf5e7,inset 0 0 0 4px #bdad8a85;
+ --serif28:var(--titulo)}
+#hud .chip-day15,#hud .door15,#hud .res15,#hud>.pop15,
+#atelier #top15m :is(.pill15,.seg15,.grp15),#atelier #side15m,#atelier .cards15,#atelier .piece15{
+ background:var(--papel28);border:1px solid #a99a77;border-radius:10px;color:var(--ink);box-shadow:var(--soft),var(--filete28)
+}
+#hud .chip-day15{padding-left:8px}
+#hud .chip-day15 small{font:italic 13px var(--serif28);color:#766349}
+#hud .sky15{color:#956e3d;background:#eee2c6;border:1px solid #c9b388;box-shadow:inset 0 0 0 2px #ffffef91}
+#hud .sky15.moon{background:#476171;color:#f7e4b5}
+#hud .res15{padding:4px;gap:0;pointer-events:auto}
+#hud .res15 button{background:transparent;box-shadow:none;border-radius:0;color:var(--ink)}
+#hud .res15 button+button{border-left:1px solid #cabfa57a}
+#hud .res15 svg{color:#957443!important}
+#hud .res15 b{font:700 17px var(--serif28)}
+#hud .door15,#atelier #top15m .pill15{font-family:var(--serif28)}
+#hud .goal15,#hud nav.dock15{
+ background:var(--tinta28);border:1px solid #625b43;border-radius:12px;color:#fff7e5;
+ box-shadow:0 4px 15px #312c2338,inset 0 0 0 3px #364c43,inset 0 0 0 4px #d4c59c88
+}
+#hud .goal15 small{color:#edd9b2;font-weight:600}
+#hud .goal15 b{margin:3px 0}
+#hud .goal15 i{color:#e6eddf;opacity:1}
+#hud .goal15 strong,#hud nav .next15,#atelier #top15m .done15m,#atelier .cats15 .on{
+ background:var(--lat28);border-radius:6px;color:#4b3b27;box-shadow:inset 0 0 0 1px #ac9062,inset 0 0 0 3px #f9eac064
+}
+#hud nav .dk15{border-radius:6px;font-family:var(--serif28);font-weight:400}
+#hud nav .dk15 svg{stroke-width:1.55;color:#ecdbb6}
+#hud nav .dk15 em{background:#ac5946;box-shadow:0 0 0 1px #354f44}
+#hud nav .dk15.on{background:#f5ecd6;color:#37483e}
+#hud nav .dk15.on svg,#hud nav .next15 svg{color:#805e36}
+#hud nav .dk15:not(.next15):hover{background:#f9f3da1c;transform:translateY(-1px);color:#fff9ed}
+#hud nav .dk15:hover svg{color:inherit}
+#hud nav .next15:hover,#hud .goal15:hover strong,#atelier #top15m .done15m:hover{background:#f3dfb8}
+#hud .res15 button:hover,#hud .row15:hover{background-color:#e7deca}
+#hud .row15{border-radius:6px}
+#hud .row15 b{font-family:var(--serif28)}
+#hud .chip-dev27,#launch10{font:600 10px/1.2 var(--letra);letter-spacing:.08em;background:#364d42dd;color:#f4e6c6;border:1px solid #d2be8f;border-radius:5px}
+#launch10{padding:7px 9px}
+#msg{background:#32483f;color:#fff5dd;border-radius:9px;border:1px solid #beae89}
+body dialog:is(.v15,.opening,.gal26,#lab10){
+ border:1px solid #a89770;border-radius:13px;box-shadow:0 16px 55px #291e124f,var(--filete28);color:var(--ink);background:var(--papel28)
+}
+dialog:is(.v15,.opening) h2{color:#344e43;letter-spacing:-.015em}
+dialog.opening h2{display:flex;align-items:center;gap:12px}
+dialog.opening h2::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#ae8855,transparent)}
+dialog.opening .story{border-left:2px solid #b19d73;padding:7px 14px;color:#536454;background:#e2e8d985;font-family:var(--serif28)}
+dialog.opening .card{background:#f1e8d5;border:1px solid #e1d2b8;border-radius:7px}
+dialog:is(.opening,.v15,#lab10) button{border-radius:7px}
+dialog:is(.opening,.v15,#lab10) button.gold,.botoes21 button.gold{
+ background:var(--lat28);color:#423425;box-shadow:inset 0 0 0 1px #bd9f6d,inset 0 0 0 3px #fdf4d554,0 2px 0 #b9a57d
+}
+dialog.opening button.gold{background:var(--tinta28);color:#fff8eb;box-shadow:inset 0 0 0 3px #384e43,inset 0 0 0 4px #cab88b8c}
+dialog.opening button{font:700 15px var(--serif28)}
+dialog.opening #launch10{font:600 10px var(--letra)}
+#atelier #top15m .seg15 button,#atelier .ops15 button,#atelier .card15 img,#atelier .card15>i{border-radius:6px}
+#atelier .cats15 button{background:var(--tinta28);border-radius:7px;color:#faf1dd;font-family:var(--serif28);border:1px solid #d4bf958c}
+#atelier .cats15 .on{background:var(--lat28);color:#49371c}
+#atelier .card15{border-radius:7px;background:#fffdf5;border:1px solid #ded3bc}
+#atelier .card15 b{font-family:var(--serif28);color:#33483e}
+#atelier .card15 em{color:#896338}
+@media(min-width:741px){
+ #hud .goal15{padding:12px 15px 12px 17px}
+ #hud .goal15 b{font-size:17px}
+ #hud nav.dock15{padding:9px 10px;gap:2px}
+ #hud nav .dk15{min-width:clamp(87px,7.25vw,108px);font-size:14px}
+ #hud nav .dk15 svg{margin-bottom:6px}
+ #hud .dk15:not(.next15)+.dk15:not(.next15)::before{
+  content:"";position:absolute;left:-1px;top:16%;height:68%;width:1px;
+  background:linear-gradient(transparent,#dfc99c65 28% 72%,transparent)
+ }
+ #hud .door15{font-size:15px}
+ #hud .chip-dev27{top:14px}
+}
+@media(max-width:740px){
+ #hud .chip-dev27{top:auto;bottom:78px;left:9px;right:auto;transform:none;font-size:9px}
+ #hud .res15{padding:3px}
+ #hud .res15 button{padding:7px 8px}
+ #hud .chip-day15 b{font-size:13px}
+ #hud .chip-day15 small{font-size:11px}
+ #hud .res15 b{font-size:14px}
+ #hud .goal15{top:61px}
+ #hud nav.dock15{padding:6px}
+ #hud nav .dk15{font-family:var(--letra);font-weight:600}
+}
+@media(max-width:420px){
+ #hud .chip-day15 .sky15{display:none}
+ #hud .chip-day15{padding:7px 9px}
+ #hud .res15 button{padding:8px 6px}
+ #hud .goal15{gap:6px}
+ #hud .goal15 strong{white-space:normal;max-width:114px}
+}
+#atelier .cats15 button.on{background:var(--lat28);opacity:1;color:#493622;border-color:#b2986f}
+body .topo21,body .pe21c{background:var(--papel28);border-radius:11px;color:var(--ink);box-shadow:var(--soft),var(--filete28)}
+body .pe21c button{border-radius:6px}
+body .pe21c .vai21{background:var(--lat28)}
+@media(max-width:420px){
+ #hud .goal15 strong{display:flex;align-items:center;justify-content:center;max-width:119px;gap:3px;padding:9px;font-size:12px}
+ #hud .goal15 strong svg{margin:0;flex:none;width:14px}
+}

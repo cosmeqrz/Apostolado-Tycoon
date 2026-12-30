@@ -1,0 +1,27 @@
+TERRA DE FÉ - BETA 31
+
+Abra pelo arquivo ABRIR-JOGO.bat, como sempre. Sua partida continua de onde parou.
+
+JOGAR NO CELULAR
+1. Dê dois cliques em JOGAR-NO-CELULAR.bat, no computador.
+2. Se o Windows perguntar sobre o firewall, marque "Redes privadas" e permita.
+3. Com o celular no mesmo Wi-Fi, aponte a câmera para o código que aparece na tela, ou digite o endereço mostrado.
+A partida do celular fica guardada no celular, separada da do computador.
+
+MODO DE TESTE
+No computador: http://localhost:8080/?teste=tudo
+Tem tudo liberado e não mexe na sua partida. O botão Teste abre cenários, objetos, minigames e eventos.
+Em "Relatar um problema", o jogo escreve o relato para você colar na conversa.
+
+O QUE MUDOU
+- Agenda: o telefone toca e você encaixa cada pedido no papel do dia. Cada dia muda, e há chuva e chamado urgente.
+- Carro: agora é uma estrada vista de trás. Desvie, buzine para os bichos e freie para quem atravessa.
+- Missa: as notas voltaram ao centro, com o altar à vista. A câmera ficou mais distante. O missal e o véu do cálice não pulam mais de lugar.
+- Altar: sacras em três molduras.
+- Via Sacra: compra uma vez e os quadros se instalam sozinhos. O que não couber fica guardado até a igreja crescer. Toque em um quadro para ver o número romano.
+- Pia de água benta: os fiéis molham os dedos e fazem o sinal da cruz.
+- Três ambões, dois de madeira e um de pedra. O padre vai até ele para o sermão.
+- Pia batismal, arandelas, grades de ar discretas, mesa da Comunhão com alva e bancos com genuflexório.
+- Editor separado em Estrutura e Móveis.
+- Celular: telas ajustadas em pé e deitado. Em Opções há o botão Tela cheia.
+- Os retratos novos das famílias e a Imaculada mais detalhada, feitos pelo ChatGPT, estão mantidos nesta versão.

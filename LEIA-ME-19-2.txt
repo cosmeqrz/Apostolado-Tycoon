@@ -1,0 +1,31 @@
+TERRA DE FÉ - BETA 19.2
+
+O que mudou nesta versão
+
+1. Roupas
+- A casula passa por cima dos ombros e cai sem entrar no corpo nem na alva, de pé, inclinado, de joelhos e com os braços erguidos.
+- Dalmática, tunicela, véu umeral, alva, sobrepeliz e batina não atravessam mais umas às outras.
+- Gola do amicto refeita. Ombros e mangas de todos os personagens ficaram mais naturais.
+
+2. Cabelo e véu
+- O topo da cabeça não mostra mais a pele por um buraco no cabelo.
+- O véu é de renda, sempre maior que o cabelo, e pousa antes dos ombros.
+
+3. Consagração
+- Hóstia no tamanho certo. As mãos seguram a hóstia e o cálice, e os dois só saem do corporal nas mãos do padre.
+- A elevação dura mais. Os acólitos seguram a barra da casula.
+- Estrado de madeira diante do altar, para o padre celebrar na altura certa.
+
+4. Comunhão
+- O padre leva o cibório na mão esquerda e dá a hóstia na boca.
+- O acólito fica ao lado, com a patena debaixo do queixo do fiel.
+- Cada pessoa tem o seu lugar e ninguém fica dentro de ninguém.
+
+5. Confissão
+- No quintal e na casa de Helena não há mais confessionário: só cadeira, genuflexório de tábua e crucifixo.
+- Na igreja o confessionário continua, com o padre sentado e a grade vazada.
+
+6. Câmera da Missa
+- Bancos e fiéis perto da câmera não aparecem mais cortados ao meio.
+
+Para jogar, abra index.html. O progresso salvo continua valendo.

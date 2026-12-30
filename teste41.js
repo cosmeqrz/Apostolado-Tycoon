@@ -1,0 +1,102 @@
+// Modo desenvolvedor: cada item do jogo com nome e miniatura, uma barra para recomeçar, sair e reportar,
+// e os reportes guardados na memória do navegador e na pasta do jogo.
+const chaveR41='terra_de_fe_reportes',lerR41=()=>{try{return JSON.parse(localStorage.getItem(chaveR41))||[]}catch(e){return []}}
+const poeR41=l=>{for(;;){try{localStorage.setItem(chaveR41,JSON.stringify(l));return true}catch(e){const i=l.findLastIndex(r=>r.foto);if(i<0)return false;delete l[i].foto}}}
+let agora41=null,nv41=2,abaT41='visitas',snap41=null
+const base41=(f,rep)=>()=>livra31(()=>{if(!s.own||!s.ch.finished||rep){capela31(rep??1)}s.day=Math.max(1,s.day);if(s.day%7===0)s.day++;s.obras=[];s.done=['missa'];s.ch.energy=100;s.ch.rotas=nv41*2;s.ch.ag41=null;s.ch.clock=7.6;setup8();ag41().dia=s.day;s.ch.crew=acolytes15.slice(0,rite().servers);if(s.flock<60)voltar26(60-s.flock);stagePlace(false);f()})
+const pedidoT41=(tipo,k=0)=>{const q=[...types7][tipo],id=[12,23,34,46,57,68][(tipo+k)%6];return novoPed41({id,tipo,kind:q[0],reason:q[1],amounts:q[2],ic:q[3]},.1)}
+const visitaT41=tipo=>base41(()=>{const p=pedidoT41(tipo),c=marca41('visita',s.day,11,{q:p.q,p:p.id});p.c=c.id;direto44()})
+const eventoT41=nome=>()=>livra31(()=>encena23({...CENAS23[nome],titulo:nome},()=>fimT41()))
+const fimT41=()=>note('Fim. Use a barra para recomeçar ou sair.')
+const lojaT41=(f,l=1)=>base41(()=>{s.items=s.items.filter(a=>!['oficina','lojinha'].includes(a.type));s.items.push({type:'oficina',x:27,z:-6,r:0,lv:l,id:s.serial++},{type:'lojinha',x:26,z:4,r:0,lv:l,id:s.serial++});s.land=[1,2,3];s.atelie=null;const a=at25();a.mat={gesso:12,madeira:8,tinta:12,ouro:4};a.est={maria:[1],jose:[0,2]};a.net=1;rebuild();span=13;position(26,1);f(a)})
+const conversaT43=k=>base41(()=>{if(k==='helena'){s.own=false;stagePlace(true)}else stagePlace(false);if(k==='cobranca'){story14().debt=1600;story14().arrears=660}delete h43().fe[k];conversa43(k)})
+const prep46=()=>{const g=g46();if(!g.rap.length)rapNovo46(6);g.aulas=30;for(const i in TER46)h43().lotes[i]={meu:1,debt:0};g.colegio.lib=1;media14().active=true;media14().followers=Math.max(90,media14().followers);g.padres.estevao??={xp:9,serv:'fieis',ult:'Atendeu 3 famílias.'};g.padres.rafael??={xp:4,serv:'aulas',ult:'Deu aula a 6 rapazes.'}}
+const itens41={
+ historia:['message-circle','História',()=>[...Object.keys(DIAL43).filter(k=>!DIAL43[k].rua).map(k=>['h_'+k,(DIAL43[k].t||{chave:'A chave da casinha',cobranca:'Parcelas atrasadas',criticas:'Falam mal do padre',atelie:'Teresa pede ajuda',lote1:'O pomar dos ipês',lote2:'O pasto de dona Zulmira',lote3:'A colina do doutor Aurélio'}[k]||nome43(k)+' • '+DIAL43[k].papel),conversaT43(k)]),['h_ajuda','Pedir ajuda aos fiéis',base41(()=>{s.ch.rep=0;ajuda43()},0)],['h_devolve','A chácara é devolvida',base41(()=>{story14().debt=1600;devolve43()})],['h_festa','Alegria da festa',base41(()=>{stagePlace(false);s.ch.buff43={ate:s.day+7,nome:'Almoço das famílias'};hud()})],['h_contas','Contas que crescem',base41(()=>accounts())],['h_escola2','A Kombi da escola',base41(()=>{h43().fe.escola=1;cidade44()})],['h_melhor','Melhorias do ateliê',lojaT41(a=>{a.mel={estufa:1};abre25()})]]],
+ visitas:['house','Visitas',()=>CENAS39.map((c,i)=>['v'+i,c.nome,visitaT41(i)])],
+ missa:['church','Missa',()=>[['assistir','Apenas assistir',base41(()=>{s.form=1;assiste43()})],['missa0','Missa rezada',base41(()=>missa31(0))],['missa1','Missa cantada',base41(()=>missa31(1))],['missa2','Missa solene',base41(()=>missa31(2))],['inteira','Com a preparação toda',base41(()=>salta31('inteira'))],['roupa','Paramentos',base41(()=>salta31('roupa'))],['fila','Confissões',base41(()=>salta31('fila'))],['coro','Ensaio do coro',()=>salta31('coro')],['expor','Expor o Santíssimo',base41(()=>{stagePlace(false,true);expoe27()})],['repor','Bênção e reposição',base41(()=>{stagePlace(false,true);repoe27()})]]],
+ liturgia:['church','Ano litúrgico',()=>[['padroeiro','Escolher o padroeiro',base41(()=>escolhePadroeiro45())],...['vigilia','sexta','quinta','ramos','pascoa','natal','finados','cinzas','corpus','padroeiro','novena'].map(k=>['r_'+k,k==='novena'?'Novena do padroeiro':ficha45(k).n,base41(()=>{if(k==='novena')s.ch.novena={n:2,ano:2026,noites:[1,1]};celebra45(k)})]),...Object.keys(ENF45).map(k=>['e_'+k,'Enfeites: '+ENF45[k].n,base41(()=>arruma45(k))]),['sabado','Manhã do Sábado Santo',base41(()=>manha45())]]],
+ calendario:['calendar-search','Calendário',null],
+ grandes:['school','Grandes obras',()=>[...[['g_c0','Colégio: terreno','colegio',0],['g_c1','Colégio: nível 1','colegio',4],['g_c2','Colégio: nível 2','colegio',8],['g_c3','Colégio: nível 3','colegio',12],['g_s0','Pré-seminário: terreno','seminario',0],['g_s1','Pré-seminário: nível 1','seminario',4],['g_s2','Pré-seminário: nível 2','seminario',8],['g_s3','Pré-seminário: nível 3','seminario',12]].map(([id,n,k,e])=>[id,n,base41(()=>{prep46();ob46(k).n=e;visita46(k)})]),['g_aula','Aula aos rapazes',base41(()=>{prep46();aula46('seminario')})],['g_catec','Catecismo no colégio',base41(()=>{prep46();ob46('colegio').n=4;aula46('colegio')})],['g_camp','Pedir ajuda na internet',base41(()=>{prep46();campanha46('seminario')})],['g_padres','Padres da casa',base41(()=>{prep46();padres46()})],['g_terreno','Comprar os terrenos do colégio',base41(()=>{prep46();g46().colegio.fundo=9000;h43().lotes={};chegaObra46('colegio')})],['g_prova','A prova do comendador',base41(()=>{prep46();g46().colegio.lib=0;g46().benf={val:12000,dias:60,m:14,v:10,t:3,de:s.day,ate:s.day+60,m0:s.masses-5,v0:cont41().visitas||0,t0:cont41().tipo[4]||0};obras46()})],['g_painel','Grandes obras',base41(()=>{prep46();obras46()})]]],
+ agenda:['calendar-days','Agenda',()=>[['pedidos','Pedidos no celular',base41(()=>{for(const t of [0,2,3])pedidoT41(t);phone15('msg')})],['conversa','Marcar na conversa',base41(()=>{const p=pedidoT41(0);marca41aberta=true;pick41=null;conversa41(p.id)})],['cheio','Dia cheio e recusa',base41(()=>{for(const h of horas41)if(cabe41(s.day,h))marca41('coro',s.day,h);const p=pedidoT41(3);marca41aberta=true;pick41=null;conversa41(p.id)})],['semana','Semana do padre',base41(()=>{pedidoT41(1);marca41('aula',s.day+1,14,{as:0});marca41('palestra',s.day+2,19,{ev:'Palestra de doutrina'});const p=pedidoT41(0),c=marca41('visita',s.day,11,{q:p.q,p:p.id});p.c=c.id;planner()})],['ano','Agenda do ano',base41(()=>{agendaTab15='ano';calSelected=calDate=s.day;calendarPage()})],['compromisso','Marcar compromisso',base41(()=>{novoC41=null;pick41=null;compromisso41({})})],['retiro','Retiro com data marcada',base41(()=>{const c=marca41('retiro',s.day+5,8,{n:7,ev:'Retiro de silêncio'});detalhe41(c)})],['missoes','Missões',base41(()=>missoes41())],['pais','Missão do Dia dos Pais',base41(()=>{const q=datas41(2026).find(q=>q.k==='pais2026');s.day=q.d-6;ag41().dia=s.day;hud();missao41(q.k)})]]],
+ imprensa:['video','Celular',()=>[['gravar0','Gravar mensagem breve',base41(()=>{media14().active=true;record14(0)})],['gravar2','Gravar aula',base41(()=>{media14().active=true;record14(2)})],['publicar','Publicar ao vivo',base41(()=>{const m=media14();m.active=true;m.draft={i:0,score:80,as:0};promote14()})],['perfil','Perfil do padre',base41(()=>{media14().active=true;phone15('rede')})],['camera','Câmera',base41(()=>phone15('fotos'))],['caridade','Obras de caridade',base41(()=>{thread15='rede';app15='msg';network7b()})]]],
+ trabalho:['hammer','Trabalho',()=>[['limpar','Arrumar a casinha',()=>obra31(0)],['pintar','Pintar a casinha',()=>obra31(1)],['telhado','Consertar o telhado',()=>obra31(2)],['faxina','Limpeza de sábado',()=>salta31('faxina')]]],
+ loja:['shopping-bag','Lojinha',()=>[['atelie','Ateliê de imagens',lojaT41(()=>abre25())],['vendas','Vendas e pedidos',lojaT41(a=>{a.ped.push({k:'maria',v:52,i:1},{k:'jose',v:46,i:2});abre25('vendas')})],['caprichar','Caprichar na pintura',lojaT41(()=>{comeca25(0,'maria');capricha25(0)})],['feira','Feira do livro',lojaT41(()=>feira25())],['ajudantes','Ajudantes',lojaT41(()=>abre25('gente'))]]],
+ cidade:['map-pinned','Cidade',()=>[['cidade','Mapa da cidade',base41(()=>{for(const t of [1,0,3])pedidoT41(t);abertos41().slice(0,3).forEach((p,i)=>{const h=horas41.find(h=>cabe41(s.day,h));if(h){const c=marca41('visita',s.day,h,{q:p.q,p:p.id});p.c=c.id}});pos44=null;cidade44()})],['mercado','Compras no mercado',base41(()=>cena39({k:0,N:1,faces:[],ids:[],id:0,tipo:'mercado',nv:nv41*2},r=>fimT41()))],['turma','Tarefas dos ajudantes',base41(()=>{s.ch.kombi44=1;const h=h44();for(const k of ['ademar','cecilia','tobias'])h.g[k]={xp:nivT44[nv41]||0,d:0};h.dia=-1;turma44('tarefas')})],['gente44','Contratar ajudantes',base41(()=>turma44('gente'))],...Object.keys(DIAL43).filter(k=>DIAL43[k].rua).map(k=>['h_'+k,'Na calçada: '+DIAL43[k].quem,base41(()=>{D.close();const d=DIAL43[k];d.rua=false;conversa43(k);d.rua=true})])]],
+ festas:['party-popper','Festas',()=>Object.keys(CENAS23).map((n,i)=>['f'+i,n,eventoT41(n)])],
+ cenas:['map','Cenários',()=>[...cenas31.map(([n,f],i)=>['c'+i,n,()=>{cenaDentro31=false;troca31(f,n)}]),['bichos','Água, bichos e jardim',()=>salta31('bichos')]]],
+ construir:['blocks','Construir',()=>[['gerador','Gerar uma igreja',()=>livra31(()=>{if(!s.own)cenas31[7][1]();setup8();gerador33()})],['estilo','Planta e blocos',()=>salta31('estilo')],['mobilia','Estrutura e móveis',()=>salta31('mobilia')],['retabulo','Altar e imagens',()=>salta31('retabulo')],['paisagem','Edifícios e jardim',()=>salta31('paisagem')],['ruas','Estradas',()=>salta31('ruas')],['obras','Obras em andamento',()=>salta31('obras')],['galeria','Pinturas do altar',()=>livra31(()=>Galeria26.abre())],['quadros','Molduras',()=>salta31('quadros')]]],
+ pessoas:['users','Pessoas',()=>[['padre','Aparência do padre',()=>livra31(()=>Elenco.armario())],['casulas','Casulas',()=>livra31(()=>Elenco.armario(s.form,null,'casula'))],['elenco','Gerar fiéis',()=>livra31(()=>Elenco.elenco())],['talentos','Habilidades',base41(()=>talents14())],['familias','Famílias',base41(()=>families())]]],
+ objetos:['armchair','Objetos',null],mundo:['sliders-horizontal','Mundo',null],reportes:['flag','Reportes',null]}
+const acha41=id=>{for(const k in itens41){const l=itens41[k][2]?.();const i=l?.find(q=>q[0]===id);if(i)return i}if(id.startsWith('o_')){const t=id.slice(2);return defs[t]&&[id,defs[t][0],objetoT41(t)]}}
+const objetoT41=t=>()=>{const fora=!defs[t][5];troca31(()=>{if(!s.own||!s.ch.finished)capela31(3);s.land=[1,2,3];s.items=s.items.filter(a=>a.type!==t||['capela','altar'].includes(t));cenaDentro31=!fora},defs[t][0]);setTimeout(()=>{open11(fora?'out':'in','objects');if(studio)add15(t)},150)}
+function roda41(id,nivel){
+ const it=acha41(id);if(!it)return;if(nivel!=null)nv41=nivel
+ if(preso31())return note('Use Sair ou Recomeçar na barra de teste.')
+ snap41=JSON.stringify(s);agora41={id,n:it[1]};D.close();it[2]();barra41()
+}
+// Sair e recomeçar recarregam o jogo: assim nenhuma cena fica presa pela metade.
+function volta41t(roda){save=()=>{};try{if(snap41)localStorage.setItem(key,snap41);sessionStorage.setItem('t41',JSON.stringify({roda,aba:abaT41,nv:nv41}))}catch(e){}location.reload()}
+let barraE41=null
+function barra41(){
+ barraE41?.remove();if(!agora41)return barraE41=null
+ const b=barraE41=document.createElement('div');b.id='barra41';b.innerHTML='<button type=button data-b=fecha aria-label="Mostrar ou esconder">'+icon('flask-conical')+'</button><div><b>'+agora41.n+'</b><button type=button data-b=denovo>'+icon('rotate-ccw')+'<span>Recomeçar</span></button><button type=button data-b=reporta>'+icon('flag')+'<span>Reportar</span></button><button type=button data-b=sai>'+icon('log-out')+'<span>Sair</span></button></div>'
+ b.onclick=e=>{const k=e.target.closest('[data-b]')?.dataset.b;e.stopPropagation();if(k==='fecha')b.classList.toggle('curta');else if(k==='denovo')volta41t(agora41.id);else if(k==='sai')volta41t(null);else if(k==='reporta')reporta41()}
+ for(const t of ['pointerdown','pointerup','pointermove'])b.addEventListener(t,e=>e.stopPropagation());if(innerWidth<900||innerHeight<520)b.classList.add('curta');poeBarra41();icons()
+}
+const poeBarra41=()=>{const a=D.open?D:document.body;for(const e of [barraE41,document.getElementById('rep41')])if(e&&e.parentNode!==a)a.append(e)}
+
+/* ---------- Reportar ---------- */
+const tiposR41=['Não funciona','Visual errado','Confuso','Sem graça','Sugestão']
+function fotoR41(){try{if(!D.open||cinema)gl.render(scene,cam);const W=gl.domElement.width,H=gl.domElement.height,w=480,c=document.createElement('canvas');c.width=w;c.height=Math.round(w*H/W);gl.render(scene,cam);c.getContext('2d').drawImage(gl.domElement,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.72)}catch(e){return ''}}
+function reporta41(){
+ if(document.getElementById('rep41'))return;const foto=fotoR41(),visto=[...document.querySelectorAll('dialog[open] .stack,.vis39,.cena23,.film,#hud')].map(e=>e.innerText).join(' | ').replace(/\s+/g,' ').slice(0,700),dados=relata31(),onde=agora41?.n||'Jogo';let tipo=0
+ const e=document.createElement('div');e.id='rep41';e.innerHTML='<form><h2>Reportar</h2><p>'+onde+'</p>'+(foto?'<img alt="Foto da cena" src="'+foto+'">':'')+'<div class=tiposR41>'+tiposR41.map((t,i)=>'<button type=button data-t='+i+' class="'+(i?'':'on')+'">'+t+'</button>').join('')+'</div><textarea rows=4 placeholder="Conte o que aconteceu ou o que quer mudar"></textarea><div class=duoR41><button type=button data-r=cancela>Cancelar</button><button type=submit>Guardar reporte</button></div></form>'
+ for(const t of ['keydown','keyup','keypress','pointerdown','pointerup','pointermove','wheel'])e.addEventListener(t,q=>q.stopPropagation())
+ e.onclick=q=>{const b=q.target.closest('[data-t]');if(b){tipo=+b.dataset.t;e.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x===b))}if(q.target.closest('[data-r]'))e.remove()}
+ e.querySelector('form').onsubmit=q=>{q.preventDefault();const r={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),quando:new Date().toISOString(),versao:'Beta 46',item:agora41?.id||'',onde,nivel:nv41,tipo:tiposR41[tipo],texto:e.querySelector('textarea').value.trim(),visto,dados,foto,enviado:0};const l=lerR41();l.unshift(r);l.length=Math.min(l.length,60);const ok=poeR41(l);e.remove();note(ok?'Reporte guardado.':'O navegador está sem espaço para guardar.');envia41()}
+ (D.open?D:document.body).append(e);if(!toque31)e.querySelector('textarea').focus()
+}
+// O servidor do jogo grava cada reporte na pasta "reportes". Sem ele, fica guardado só no navegador.
+let enviando41=false
+async function envia41(){
+ if(enviando41||!location.protocol.startsWith('http'))return;enviando41=true
+ try{for(const r of lerR41().filter(r=>!r.enviado).slice(0,20)){const q=await fetch('reporte',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(r).replace(/[^\x00-\x7f]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'))});if(!q.ok)break;const l=lerR41(),x=l.find(x=>x.id===r.id);if(x){x.enviado=1;poeR41(l)}}}catch(e){}enviando41=false
+ if(D.open&&D.dataset.sheet==='teste31'&&abaT41==='reportes')painel31()
+}
+const textoR41=r=>'['+r.tipo+'] '+r.onde+' ('+new Date(r.quando).toLocaleString('pt-BR')+')\n'+(r.texto||'(sem descrição)')+'\n'+r.dados
+function copia41(t){const velho=()=>{const e=document.createElement('textarea');e.value=t;D.append(e);e.select();document.execCommand('copy');e.remove()};(navigator.clipboard?navigator.clipboard.writeText(t).catch(velho):Promise.resolve(velho())).then(()=>note('Reportes copiados. Cole na conversa com o Claude.'))}
+const limpa41=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')
+function abaReportes41(){
+ const l=lerR41();if(!l.length)return '<div class=empty15>'+icon('flag')+'<p>Nenhum reporte guardado.<br>Abra um item, toque em Reportar e escreva o que achou.</p></div>'
+ const f=l.filter(r=>!r.enviado).length
+ return '<p class=lead41>'+(f?f+' só neste navegador. Abra o jogo pelo ABRIR-JOGO.bat para gravar na pasta.':'Todos gravados na pasta “reportes” do jogo. É só pedir para o Claude analisar.')+'</p><div class=reps41>'+l.map(r=>'<div>'+(r.foto?'<img alt="" src="'+r.foto+'">':'')+'<span><b>'+limpa41(r.onde)+'</b><small>'+r.tipo+' • '+new Date(r.quando).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+(r.enviado?' • na pasta':'')+'</small><p>'+limpa41(r.texto||'Sem descrição')+'</p></span>'+btn(icon('trash-2'),()=>{poeR41(lerR41().filter(x=>x.id!==r.id));painel31()},'x')+'</div>').join('')+'</div>'+btn(icon('copy')+'Copiar todos',()=>copia41(l.map(textoR41).join('\n\n')),'')+(f?btn(icon('refresh-cw')+'Tentar gravar na pasta',envia41,''):'')
+}
+
+/* ---------- Painel ---------- */
+let olho41=null
+const carta41=([id,n],src)=>'<button type=button data-id="'+id+'"><i>'+(src===''?icon('image'):'<img alt="" loading=lazy src="'+(src||'mini41/'+id+'.jpg')+'" onerror="this.remove()">')+'</i><span>'+n.split(' •')[0]+'</span></button>'
+painel31=function(){
+ if(preso31())return note('Use Sair ou Recomeçar na barra de teste.')
+ if(agora41&&!preso31()){agora41=null;barra41()}
+ const [,nome,l]=itens41[abaT41],n=lerR41().length;let h
+ if(abaT41==='calendario')h=calendario45(mesCal45?.y??date().getFullYear(),true)
+ else if(abaT41==='reportes')h=abaReportes41()
+ else if(abaT41==='mundo')h=abas31.mundo[2]()+grade31t('Objetos de amostra',[['Um de cada móvel, dentro',()=>expoe31(true)],['Um de cada edifício, fora',()=>expoe31(false)],['Edifícios no nível 1',()=>nivel31(0)],['Edifícios no nível 2',()=>nivel31(1)],['Edifícios no nível 3',()=>nivel31(2)]])+grade31t('Agenda',[['Chegar pedidos novos',()=>livra31(()=>{ag41().dia=-1;renova41();hud();note(abertos41().length+' pedidos no celular.')})],['Cumprir a missão seguida',()=>livra31(()=>{const m=foco41();if(m){mis41().ok[m.id]=1;hud();note('Pulada: '+m.n)}})]])
+ else if(abaT41==='objetos'){const t=Object.keys(defs).filter(k=>!['capela','altar','via31'].includes(k));h=[['Dentro da igreja',1],['Do lado de fora',0]].map(([n,d])=>'<h3>'+n+'</h3><div class="grade41 obj41">'+t.filter(k=>!!defs[k][5]===!!d).map(k=>carta41(['o_'+k,defs[k][0]],'')).join('')+'</div>').join('')}
+ else h=(abaT41==='visitas'?'<div class=nivel41><span>Dificuldade</span>'+[0,2,4,6,8].map((v,i)=>btn(i+1,()=>{nv41=v;painel31()},v===nv41?'on':'')).join('')+'</div>':'')+'<div class=grade41>'+l().map(i=>carta41(i)).join('')+'</div>'
+ sheet15('v15-teste v41','Modo desenvolvedor','<div class=abas41 data-keep=abas>'+Object.entries(itens41).map(([k,[i,t]])=>btn(icon(i)+'<span>'+t+(k==='reportes'&&n?' ('+n+')':'')+'</span>',()=>{abaT41=k;painel31()},k===abaT41?'on':'')).join('')+'</div>'+h+'<hr>'+btn(icon('flag')+'Reportar algo do jogo',reporta41,'gold'))
+ D.dataset.sheet='teste31';{const f=D.querySelector('.abas41'),a=f?.querySelector('.on');if(a&&(a.offsetLeft<f.scrollLeft||a.offsetLeft+a.offsetWidth>f.scrollLeft+f.clientWidth))f.scrollLeft=a.offsetLeft-f.offsetLeft-40}for(const b of D.querySelectorAll('.grade41 button'))b.onclick=()=>roda41(b.dataset.id)
+ const sel=D.querySelector('.dia31 select');if(sel)sel.onchange=()=>livra31(()=>{s.day=+sel.value;s.done=[];s.ch.plan=null;setup8();rebuild();hud();save();note(fmt(s.day)+(eventAt(s.day)?', '+eventAt(s.day):''))})
+ // As miniaturas dos objetos são desenhadas aos poucos, quando aparecem na tela.
+ olho41?.disconnect();if(abaT41==='objetos'){const fila=[];let anda=false;const faz=()=>{const b=fila.shift();if(!b||!b.isConnected){anda=false;return}const u=thumb11(b.dataset.id.slice(2));if(u)b.querySelector('i').innerHTML='<img alt="" src="'+u+'">';setTimeout(faz,16)};olho41=new IntersectionObserver(l=>{for(const e of l)if(e.isIntersecting){olho41.unobserve(e.target);fila.push(e.target)}if(!anda&&fila.length){anda=true;faz()}},{root:D,rootMargin:'200px'});for(const b of D.querySelectorAll('.obj41 button'))olho41.observe(b)}
+}
+telaRelato31=reporta41
+const comeca41=comecaTeste31;comecaTeste31=function(){
+ let t=null;try{t=JSON.parse(sessionStorage.getItem('t41'));sessionStorage.removeItem('t41')}catch(e){}
+ if(t){abaT41=itens41[t.aba]?t.aba:abaT41;nv41=t.nv??nv41}
+ comeca41();new MutationObserver(poeBarra41).observe(D,{attributes:true,attributeFilter:['open'],childList:true});D.addEventListener('close',poeBarra41);setTimeout(envia41,1500)
+ if(t?.roda){D.close();setTimeout(()=>roda41(t.roda),250)}
+}
+// F2, na campanha, abre este mesmo modo.
+tools10=function(){open10=()=>{save();location.href=location.pathname+'?teste=tudo'};if(!livreTeste31)document.addEventListener('keydown',e=>{if(e.key==='F2'){e.preventDefault();open10()}},true)}

@@ -1,0 +1,38 @@
+/* Passagens internas */
+.vaos28{display:grid;gap:6px;margin:8px 0 14px}
+.vaos28 button{display:flex;gap:10px;align-items:center;text-align:left;padding:9px 11px;border-radius:12px}
+.vaos28 svg{flex:none;width:20px;height:20px}.vaos28 span{min-width:0}.vaos28 b{display:block;font-size:14px}.vaos28 small{display:block;font-size:12px;letter-spacing:0;text-transform:none;font-weight:500;opacity:.8}
+/* Agenda das visitas */
+dialog.v28{width:min(620px,97vw)}
+.agenda28{display:grid;gap:11px;min-width:0}
+.fam28{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;gap:8px}
+.fam28 button{display:grid;justify-items:center;gap:2px;padding:8px 4px;border-radius:16px;border:2px solid transparent;background:#f0e9db;color:#353a2c;cursor:pointer;min-width:0}
+.fam28 button>:first-child{width:52px;height:52px;border-radius:50%;box-shadow:0 0 0 3px var(--c);margin:3px 0 5px}
+.fam28 b{font-size:15px}.fam28 small{font-size:12px;line-height:1.2;text-align:center;letter-spacing:0;text-transform:none;display:flex;gap:3px;align-items:center;justify-content:center;font-weight:500}.fam28 small svg{width:14px;height:14px}
+.fam28 .on{border-color:var(--c);background:#fbf8f4;box-shadow:0 4px 14px #21241b22}.fam28 .ok small{color:#525f3b;font-weight:700}
+.fala28{background:#fbf8f4;border:1px solid #e3d4ba;border-left:5px solid var(--c,#525f3b);border-radius:14px;padding:10px 14px;display:grid;gap:3px;color:#353a2c}
+.fala28 b{font-size:13px;display:flex;gap:5px;align-items:center}.fala28 b svg{width:17px;height:17px;color:#525f3b}.fala28 p{margin:0;font-size:16px;line-height:1.35}.fala28.nao{background:#f8efeb;animation:nega28 .3s}
+@keyframes nega28{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.dia28{display:grid;gap:5px}
+.dia28 button,.fixo28{display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px;align-items:center;text-align:left;border-radius:12px;min-height:44px;padding:4px 12px;font-size:15px;color:#353a2c}
+.dia28 button{background:#fdfbf9;border:1.5px dashed #cfbd9c;cursor:pointer;font-weight:500}.dia28 button span{color:#80725b;display:flex;gap:7px;align-items:center;min-width:0}.dia28 button span svg{width:18px;height:18px;flex:none}
+.dia28 time{font-weight:700;font-variant-numeric:tabular-nums}
+.dia28 button:hover{background:#f2ebde}.dia28 .luz{background:#eee5d5;border:2px solid #c99c53}.dia28 .luz span{color:#5d3e16;font-weight:700}
+.dia28 .cheia{background:var(--c);border:1.5px solid var(--c);color:#fff}.dia28 .cheia span{color:#fff}.dia28 .cheia:hover{background:var(--c);filter:brightness(1.07)}
+.fixo28{background:#e7e0d4;min-height:34px;color:#675f55}.fixo28 span{display:flex;gap:7px;align-items:center;font-size:14px}.fixo28 svg{width:17px;height:17px}
+.ajuda28{margin:0;display:flex;gap:7px;align-items:center;font-size:13px;color:#675f55;line-height:1.3}.ajuda28 svg{width:15px;height:15px;flex:none}
+.pe28{display:flex;gap:9px;align-items:center}.pe28>div{flex:1;min-width:0;display:grid;gap:2px}.pe28 small{letter-spacing:0;text-transform:none;font-weight:500;font-size:13px}.pe28 button{display:flex;gap:7px;align-items:center;white-space:nowrap}
+@media(max-width:899px){.pe28{position:sticky;bottom:-1px;background:var(--papel28,#fbf8f4);padding:8px 0 4px;z-index:1}}
+@media(max-width:520px){.passeio28 .pe21c{gap:5px;padding:7px}.passeio28 .pe21c button{padding:11px 11px;font-size:14px}.agenda28{gap:8px}.pe28{flex-wrap:wrap;gap:5px 9px}.pe28>div{flex-basis:100%;display:flex;gap:9px;align-items:center}.pe28 button{flex:1;justify-content:center}.fam28 button>:first-child{width:36px;height:36px}.dia28{gap:4px}.dia28 button{min-height:36px}.fixo28{min-height:26px}.fala28{padding:7px 12px}.fala28 p{font-size:15px}.fam28 button{padding:5px 4px}}
+@media(min-width:900px){dialog.v28{width:min(860px,95vw);max-width:none}.agenda28{grid-template:'f d' auto 's d' 1fr 'a d' auto 'p p' auto/minmax(0,1fr) minmax(0,1fr);gap:12px 20px;align-items:start}.fam28{grid-area:f}.fala28{grid-area:s}.dia28{grid-area:d}.ajuda28{grid-area:a}.pe28{grid-area:p}}
+/* Passeio */
+.moedas28{position:absolute;right:16px;top:max(14px,env(safe-area-inset-top));display:flex;gap:6px;align-items:center;background:#fbf8f4f2;color:#353a2c;border-radius:18px;padding:10px 15px;box-shadow:0 6px 22px #21241b40;font-size:18px}.moedas28 svg{width:20px;height:20px;color:#a1702d}.moedas28 small{font-size:13px;letter-spacing:0;text-transform:none;font-weight:500}.moedas28.ok{background:#eadabd}
+.passeio28 .pe21c{padding:9px 10px;width:auto}.passeio28 .pe21c button{white-space:nowrap}.passeio28 .pe21c .on{background:#525f3b;color:#fff}.passeio28 .pino21{flex-direction:row;padding:5px 11px}.passeio28 .pino21 b{font-weight:800}.passeio28 .pino21.vez{animation:vez28 1.1s infinite;z-index:2}
+@keyframes vez28{50%{box-shadow:0 0 0 6px #dbc18f,0 5px 13px #21241b55}}
+@media(max-width:640px){.moedas28{top:calc(max(14px,env(safe-area-inset-top)) + 72px);padding:7px 12px}.passeio28 .pino21{padding:4px 8px}.passeio28 .aviso21{bottom:88px}}
+@media(prefers-reduced-motion:reduce){.passeio28 .pino21.vez,.fala28.nao{animation:none}}
+.metas28{list-style:none;margin:0 0 4px;padding:0;display:grid;gap:5px;font-size:15px}.metas28 li{display:flex;gap:8px;align-items:center;color:#8b7f69}.metas28 li svg{width:18px;height:18px}.metas28 .ok{color:#353a2c;font-weight:600}.metas28 .ok svg{color:#c99c53;fill:#c99c53}
+/* Grupo */
+.fala15g{display:flex;gap:8px;align-items:flex-end;max-width:92%}.fala15g p{margin:0;background:#fff;border-radius:4px 16px 16px;padding:9px 12px;font-size:15px;line-height:1.35;box-shadow:0 1px 2px #0002;color:#353a2c}.fala15g small{display:block;text-transform:none;letter-spacing:0;font-size:12px;font-weight:700;color:#525f3b;margin-bottom:2px}
+.thread15 .fim28{align-self:center;max-width:88%;background:#e5f0e1;color:#3e492c;border-radius:12px;padding:8px 13px;font-size:14px;display:flex;gap:8px;align-items:center;box-shadow:none}.thread15 .fim28 svg{width:18px;height:18px;flex:none}.thread15 .fim28.q1{background:#efe6d7;color:#5f4520}.thread15 .fim28.q2{background:#f3e2db;color:#753827}
+.reply15.oferta28{grid-template-columns:minmax(0,1fr)}.reply15.oferta28>button:not(.gold){display:flex;gap:9px;align-items:center;font-size:14px;line-height:1.3;font-weight:500;padding:9px 11px}.oferta28 button b{display:flex;gap:4px;align-items:center;font-size:13px}.oferta28 button b svg{width:15px;height:15px;fill:#c99c53;color:#b9853a}

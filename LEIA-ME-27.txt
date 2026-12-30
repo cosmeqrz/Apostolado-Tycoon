@@ -1,0 +1,35 @@
+TERRA DE FÉ • BETA 27
+
+ALTAR E IGREJA
+- Trocar o altar não muda mais a igreja.
+- Na casinha, o altar grande fica bloqueado e o jogo avisa que é preciso reformar a igreja primeiro.
+- A construção só muda em Construir > Reformar a igreja, e só depois de confirmar a obra.
+- Quem perdeu a casinha por causa do altar pode recuperá-la em Opções > Voltar para a casinha.
+
+PESSOAS NA IGREJA
+- De noite e de madrugada a igreja e o pátio ficam vazios.
+- Em dia comum, no máximo uma pessoa reza na igreja. As pessoas chegam perto da hora da Missa.
+- Também há menos gente nos bancos durante a Missa.
+
+GENUFLEXÃO E SANTÍSSIMO
+- Ao entrar na igreja e ao sair do banco, a genuflexão é com um joelho.
+- Com o Santíssimo exposto no ostensório, é com os dois joelhos.
+- Novo no menu do Padre: Expor o Santíssimo e Bênção do Santíssimo.
+
+SACRÁRIO
+- Há sacrário em todos os altares, também na casinha.
+- Na limpeza, o padre abre a porta, tira o cibório e leva para a sacristia.
+- O sacrário fica aberto e vazio, com a lâmpada apagada, até a próxima Missa.
+
+LIMPEZA
+- A vassoura fica presa nas mãos e varre a sujeira. Quem limpa com pano se ajoelha e esfrega o chão.
+
+HABILIDADES
+- Cada ponto abre a sua própria árvore, com 9 graças de 3 passos cada.
+- Cada 3 graças completas sobem um nível. Os níveis que você já tinha foram mantidos.
+
+MODO DESENVOLVEDOR
+- Tudo rende 10 vezes mais XP e pontos. Dá para ligar e desligar em Opções.
+- Para lançar ao público, abra desenvolvedor.js e troque "const DESENVOLVEDOR=true" por "const DESENVOLVEDOR=false".
+
+A versão anterior está no arquivo Terra-de-Fe-Beta26.zip.

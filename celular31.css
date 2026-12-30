@@ -1,0 +1,50 @@
+/* Celular: em pé e deitado. Carrega por último. */
+html,body{overscroll-behavior:none}
+@media(pointer:coarse){html{touch-action:manipulation}body{-webkit-tap-highlight-color:transparent}}
+.el-lista{grid-auto-rows:max-content}.el-lista button{min-height:104px;justify-content:flex-end;overflow:hidden}
+@media(max-width:700px){
+ #hud nav.dock15 [data-pop=agenda]{display:flex!important}#hud nav.dock15 .dk15{font-size:12px}
+ #teste31{right:auto;left:8px;top:33%;width:42px;padding:0;justify-content:center;border-radius:50%}#teste31 span{display:none}
+ .building11 #teste31{bottom:auto;top:92px}
+ dialog.v15-el{max-height:96dvh;overflow:auto}.el-atelier{grid-template-columns:34% 1fr}.el-palco small,.el-lista button small{font-size:11px}
+ .el-palco button,.el-tabs button,.el-footer button{min-height:40px}.el-lista{max-height:min(48dvh,430px)}
+ .el-cores button{min-width:34px;min-height:34px}
+ #atelier .card15,#atelier .cats15 button{touch-action:pan-x}
+ #atelier:has(.piece15) #side15m{top:86px;bottom:auto;transform:none}#atelier #dock15m .piece15 small{font-size:11px;letter-spacing:0;text-transform:none}
+ .lin32 small{font-size:11px!important}
+ dialog.v15{max-width:calc(100vw - 12px)}
+}
+/* Ateliê de planta em tela pequena */
+@media(max-width:700px),(max-height:500px){
+ #workshop small,#workshop .bill11 small{font-size:11px}
+ .toggle11 button{min-height:36px}
+}
+@media(max-height:500px) and (min-width:560px){
+ #teste31{right:auto;left:8px;top:auto;bottom:74px;width:42px;padding:0;justify-content:center;border-radius:50%}#teste31 span{display:none}
+ .building11 #teste31{bottom:auto;top:64px}
+ /* Editor: grupos e categorias na mesma linha, cartões baixos, e a igreja aparece grande. */
+ #atelier #top15m{height:44px}
+ #atelier #side15m{grid-template-columns:1fr 1fr;top:66px;bottom:auto;transform:none;padding:3px}#atelier #side15m button{width:36px;height:36px;padding:8px}
+ #atelier #dock15m{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 8px;align-items:center;width:calc(100vw - 16px);bottom:5px}
+ #atelier #dock15m>*{grid-column:1/-1;margin-top:0}
+ #atelier #dock15m>.grupo31{grid-column:1;margin:0;padding:0;gap:5px;max-width:none}#atelier #dock15m>.cats15{grid-column:2;margin:0;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
+ #atelier #dock15m .grupo31 small{display:none}#atelier #dock15m .grupo31 button{min-height:38px;padding:4px 11px;gap:7px}#atelier #dock15m .grupo31 b{font-size:14px}
+ #atelier #dock15m>.grupo31:nth-last-child(2):first-child{grid-column:1/-1;justify-self:center}
+ #atelier .cards15{padding:5px;gap:6px}#atelier .cards15 .card15{display:grid;grid-template-columns:62px minmax(0,1fr);grid-template-rows:auto auto;width:184px;flex:none;height:62px;gap:0 8px;align-content:center;align-items:center;padding:5px 7px;text-align:left}
+ #atelier .cards15 .card15>:is(img,i){grid-row:1/3;width:62px;height:50px;margin:0}#atelier .cards15 .card15 b{font-size:13px;line-height:1.1;align-self:end}#atelier .cards15 .card15 em{align-self:start;font-size:12px}
+ #atelier .cards15 .card15 small{display:none}
+ #atelier .bench15{display:flex;align-items:center;gap:8px;width:auto;height:62px;padding:4px 7px}#atelier .bench15 button{min-height:38px}
+ #atelier #dock15m:has(.piece15){display:block;left:auto;right:8px;transform:none;top:64px;bottom:6px;width:min(330px,46vw);overflow:auto}#atelier #dock15m:has(.piece15) .piece15{width:auto;margin:0;max-width:none}#atelier:has(.piece15) #side15m{right:auto;left:60px}
+ .film .sermon15 .say15{top:auto;bottom:128px;font-size:18px;margin:0}.film .sermon15 .rose15{bottom:36px}.film .sermon15 .dots15{bottom:12px}
+ /* Janelas largas: menos margem, título menor. */
+ dialog.v15{max-height:calc(100dvh - 10px);padding:11px 16px}dialog.v15 h2{font-size:21px}
+ dialog.v15-el .el-atelier{grid-template-columns:auto 1fr}.el-palco{width:190px;position:sticky;top:0;align-self:start;height:calc(100dvh - 92px)}.el-palco>canvas{max-width:none;width:auto;height:calc(100dvh - 176px)}.el-controls{justify-content:flex-start}.el-lista{max-height:none;overflow:visible;grid-template-columns:repeat(4,minmax(0,1fr))}
+ .el-tabs button{min-height:38px}
+ /* Agenda: telefone à esquerda, papel à direita. */
+ dialog.v32{padding:8px 14px}dialog.v32>.row{position:absolute;right:12px;top:8px;z-index:3}dialog.v32>.row h2{display:none}
+ .ag32{--h:calc((100dvh - 62px)/20)!important;grid-template-columns:minmax(250px,.8fr) 1fr;grid-template-rows:auto auto 1fr auto;gap:6px 14px}
+ .ag32>*{grid-column:1}.ag32>.papel32{grid-column:2;grid-row:1/5;margin-right:46px}
+ .ag32 .linhas32{grid-template-columns:1fr;gap:4px}.ag32 .lin32{height:52px!important;min-height:0!important;padding:3px 8px!important}.ag32 .lin32 .anel32{width:38px;height:38px}
+ .ag32 .pedido32{min-height:62px;padding:6px 12px;overflow:auto}.ag32 .legenda32{display:none}.ag32 .topo32 small{line-height:1.15}
+ .ag32 .pe32{min-height:44px}
+}

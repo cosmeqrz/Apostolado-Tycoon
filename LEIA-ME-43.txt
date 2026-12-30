@@ -1,0 +1,40 @@
+TERRA DE FÉ - BETA 43
+
+Abra pelo arquivo ABRIR-JOGO.bat, como sempre. Sua partida continua de onde parou.
+Se a janela preta do ABRIR-JOGO já estava aberta, feche e abra de novo.
+No celular, use o JOGAR-NO-CELULAR.bat.
+Para ver a história desde o começo, abra Opções e use "Recomeçar a história".
+
+A HISTÓRIA
+- As pessoas procuram o padre. Aparece um balão com o nome em cima de quem está esperando, ou chega uma mensagem no celular.
+- Na conversa, o jogador escolhe o que o padre responde. A escolha muda parcelas, prazo, entrada e tolerância com atraso.
+- Dona Helena vende a chácara. O telhado está quebrado, e o padre pede ajuda aos fiéis: braço, dinheiro, material e almoço.
+- Depois da primeira Missa na casinha, Miguel oferece cuidar da internet e pede foto, reels e stories. A aula pede a casa do padre e o nível 4.
+- Depois de algumas Missas, começam a falar mal do padre. Isso abre a árvore Boa honra.
+- Cada árvore de graças abre com uma pequena história.
+- Teresa perdeu a oficina num incêndio e oferece ajuda para abrir o ateliê. Ela trabalha por uma parte das vendas.
+
+A REFORMA
+- Telhado: tirar as telhas quebradas, trocar as ripas e pôr as telhas novas de baixo para cima.
+- Vidros: escolher o vidro da medida de cada janela.
+- Depois vêm a limpeza e a pintura.
+
+TERRENOS E PARCELAS
+- Os donos dos três terrenos vizinhos vêm conversar. Só dá para construir depois de quitar.
+- Quem passa do prazo combinado perde o terreno. A chácara também volta para Helena, e é preciso comprar de novo.
+
+DINHEIRO E XP
+- As tarefas dão menos XP, e as missões dão mais.
+- Uma festa traz sete dias de alegria: mais XP, mais esmolas e mais doações.
+- As contas crescem com a chácara: luz, água, vinho, hóstias, limpeza e manutenção. Aparecem em Finanças.
+
+MISSA
+- Padre, acólitos e fiéis andam e se viram mais devagar.
+- "Apenas assistir": o jogo celebra sozinho, e os pontos seguem a sua média.
+
+ZOOM
+- Roda do mouse ou pinça com dois dedos em todas as telas, para perto e para longe.
+- O jogo guarda o zoom que você escolheu em cada lugar. "Ver tudo" volta ao normal.
+
+MODO DESENVOLVEDOR (tecla F2 ou ?teste=tudo no endereço)
+- Nova aba História, com todas as conversas, a ajuda para a obra, a devolução da chácara e as contas.

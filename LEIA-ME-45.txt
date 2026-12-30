@@ -1,0 +1,35 @@
+TERRA DE FÉ - BETA 45
+
+Abra pelo arquivo ABRIR-JOGO.bat, como sempre. Sua partida continua de onde parou.
+Se a janela preta do ABRIR-JOGO já estava aberta, feche e abra de novo.
+No celular, use o JOGAR-NO-CELULAR.bat.
+
+O ANO DA IGREJA
+- Calendário tradicional: tempos, cores dos paramentos, festas fixas e festas que mudam com a Páscoa.
+- Na Agenda, em Ano, toque em "Calendário da Igreja" para ver cada dia.
+- Ali também se escolhe o padroeiro: 12 títulos de Nossa Senhora e 15 santos. Cada um tem a sua festa.
+
+SEMANA SANTA (missal anterior a 1955)
+- Há Missa ou cerimônia todos os dias. No tempo da Paixão, as imagens ficam cobertas de roxo.
+- Ramos: bênção, procissão e a porta que só se abre quando a cruz bate nela.
+- Quinta-feira: Missa da Ceia, altar do repouso e desnudação dos altares.
+- Sexta-feira: Paixão, orações solenes, a Cruz descoberta em três vezes e beijada pelos fiéis.
+- Sábado de manhã: bênção dos alimentos e preparação da Vigília (menu Padre).
+- Sábado à tarde: fogo novo, círio, doze profecias, água, ladainha e, já de noite, a Missa.
+  Dura mais de três vezes uma Missa comum.
+
+OUTRAS CERIMÔNIAS
+- Natal: no fim da Missa, os fiéis beijam o pé do Menino Jesus.
+- Fiéis Defuntos: o catafalque no centro da igreja e a absolvição.
+- Cinzas: imposição das cinzas em cada fiel.
+- Procissões em volta da chácara: Ramos, Páscoa, Corpus Christi e festa do padroeiro.
+- Novena do padroeiro: nove noites com ladainha, sermão e bênção (menu Padre).
+- Tudo pode ser jogado com um botão só, ou pelo "Apenas assistir".
+
+ENFEITES
+- Natal, Páscoa, Corpus Christi e festa do padroeiro: em Padre, toque em "Enfeitar a igreja".
+- Você paga o material e as famílias deixam tudo pronto. A igreja enfeitada atrai mais fiéis.
+
+MODO DESENVOLVEDOR (tecla F2 ou ?teste=tudo no endereço)
+- Aba Ano litúrgico: joga qualquer cerimônia, procissão ou enfeite na hora.
+- Aba Calendário: confira mês a mês. Toque num dia e em "Reportar este dia" se algo estiver errado.

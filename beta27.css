@@ -1,0 +1,13 @@
+/* Subárvore das habilidades */
+.raiz27 button::before{content:"";position:absolute;inset:-8px;border-radius:50%;background:conic-gradient(#dcc292 calc(var(--p)*1%),#ffffff26 0);-webkit-mask:radial-gradient(farthest-side,#0000 calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,#0000 calc(100% - 4px),#000 calc(100% - 3px));pointer-events:none}
+.topo27{display:flex;align-items:center;gap:12px}.topo27>div{min-width:0}.topo27 h3{display:flex;align-items:center;gap:7px;margin:0}.topo27 h3 svg{margin:0;color:#a36f32}.topo27 small{text-transform:none;letter-spacing:0;font-size:12.5px}
+.volta27{display:flex;align-items:center;gap:6px;flex:none;padding:9px 13px}.barra27{width:100%;height:8px;accent-color:#c6944a}
+.tree15.sub27{height:372px}.sub27 .node15{width:104px}.sub27 .node15>span{width:max-content;max-width:100%;margin:7px auto 0;padding:1px 5px;border-radius:6px;background:#433429}.sub27.t1 .node15>span{background:#374028}.pool15 span{white-space:nowrap}.sub27 .meio27{border-color:#cfa766;background:#4a4a3e;color:#e9d8ba}
+.dica27 p{display:flex;gap:8px;align-items:flex-start;margin:0}.dica27 svg{flex:none;margin:2px 0 0;color:#a36f32}
+.acoes27{display:flex;gap:8px;flex-wrap:wrap}.acoes27 button{flex:1 1 150px}
+.dev27{font:700 11px/1 var(--letra);background:#744783;color:#fff;border-radius:7px;padding:4px 6px;margin-left:6px}
+.chip-dev27{position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:6;font:700 11.5px/1 var(--letra);background:#744783e6;color:#fff;border-radius:9px;padding:5px 8px;pointer-events:none}
+.hudless .chip-dev27{display:none}
+@media(max-width:620px){.tree15.sub27{height:350px}.sub27 .node15{width:92px}.sub27 .node15>span{font-size:11px}.chip-dev27{top:58px;left:auto;right:10px;transform:none}}
+@media(max-height:620px) and (min-width:741px){.tree15.sub27{height:318px}.sub27 .node15 button{width:48px;height:48px}}
+.aviso27{display:flex;gap:8px;align-items:flex-start;background:#f1eadd;border-radius:12px;padding:10px}.aviso27 svg{flex:none;margin-top:2px}

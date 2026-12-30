@@ -1,0 +1,37 @@
+TERRA DE FÉ - BETA 38
+
+Abra pelo arquivo ABRIR-JOGO.bat, como sempre. Sua partida continua de onde parou.
+No celular, use o JOGAR-NO-CELULAR.bat. Se o jogo já estava aberto no celular, recarregue a página.
+
+COLOCAR OBJETOS NO CELULAR
+- Ao escolher uma peça, a tela fica limpa: só o lugar, a grade e os controles embaixo.
+- As setinhas movem a peça. Segure a setinha para andar mais rápido.
+- Há botões de girar, trazer para o meio da tela, confirmar, pôr e repetir, e cancelar.
+- Quando a peça não cabe, o motivo aparece escrito.
+- Os dedos só movem e aproximam a vista. Para mudar uma peça de lugar, toque nela e depois em Mover.
+- Caminhos e cercas em fila continuam sendo desenhados com o dedo.
+
+ANDAR PELO MAPA
+- Tocar em uma casa ou árvore só faz o padre andar até lá. Peças só mudam de lugar dentro da construção.
+
+VER TUDO E DESFAZER
+- O botão do olho mostra a obra inteira: fora, dentro, antes, depois, noite e dia.
+- O botão de desfazer fica em cima, na construção, e também dentro do Ver tudo.
+
+IGREJA EM TRÊS PASSOS
+- Primeiro a estrutura, depois os móveis e só no fim o lote. O dinheiro sai quando a igreja vai para o lote.
+- Dá para voltar de um passo para o outro.
+
+AGENDA: A SEMANA DO PADRE
+- Arraste as peças para o papel. Toque na peça para girar.
+- Linha ou coluna completa sai do papel e vale pontos. Várias de uma vez ou seguidas valem mais.
+- Quando o rosto de uma família sai junto, a visita dela fica confirmada.
+
+CARRO: O CORTEJO
+- Dirija com um dedo, com o mouse ou com o teclado.
+- Junte as famílias e quem estiver acenando. Todos seguem o carro em fila.
+- Leve a fila até a capela. Quanto maior a fila, mais vale cada pessoa. Desvie das vacas e da própria fila.
+
+TELAS MAIORES NO CELULAR
+- Na Missa, o missal, as figuras e os três botões cresceram.
+- No sermão, os cinco botões ficaram grandes. Nos consertos da casinha, os materiais também.

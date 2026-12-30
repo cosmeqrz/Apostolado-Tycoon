@@ -1,0 +1,43 @@
+TERRA DE FÉ - BETA 26
+
+Para abrir: dois cliques em ABRIR-JOGO.bat.
+
+VÉUS E CHAPÉUS
+- O véu das mulheres foi refeito: cai sobre a cabeça e descansa nos ombros.
+- Homens tiram o chapéu ao chegar e ficam com ele nas mãos. Na igreja, só as mulheres cobrem a cabeça.
+- Na procissão, quem carrega o andor e quem assiste também fica de cabeça descoberta.
+
+BARRETE
+- O padre não usa mais o barrete o tempo todo.
+- Na Missa: entra de barrete, descobre a cabeça ao pé do altar e entrega ao acólito.
+- Na Missa cantada e na solene, senta-se de barrete durante o Glória e descobre a cabeça ao nome de Jesus.
+- No sermão usa o barrete (menos na solene). Na saída, recebe o barrete e se cobre.
+- Também usa na procissão da padroeira, nas gravações e nas fotos.
+
+FOTOS COM O PADRE
+- Quando o padre fica parado, alguém pode pedir uma foto, ou um grupo inteiro.
+- O padre põe o barrete, uma pessoa tira a foto e ela aparece na tela.
+- Até 3 fotos por dia dão +3 XP e +1 ponto cada uma.
+
+MISSA
+- O visual de jogo de guitarra deu lugar a um missal antigo, com pauta de quatro linhas, notas quadradas e sílabas em latim.
+- Seis velas mostram o fervor.
+- Consagração refeita: bênção, inclinação, genuflexão com as mãos no altar e elevação.
+- Cálice com a mão direita no nó e a esquerda no pé. Depois da consagração, polegar e indicador ficam unidos.
+
+CÁLICE E MISSAL NA ENTRADA (feito no Antigravity)
+- O padre entra com o cálice velado e o ajudante leva o missal até o altar. Os dois voltam com eles na saída.
+
+FAMÍLIAS E PINTURAS (feito no Antigravity)
+- O jogo começa com 8 fiéis, e as 100 famílias voltam aos poucos com visitas, reformas e Missas.
+- Galeria de pinturas sacras para o altar portátil e para os quadros.
+
+CARRINHO
+- Segure para acelerar e solte para frear. Pare no círculo de cada casa.
+- Pessoas, cachorros e vacas atravessam a rua, e há lama no caminho.
+- Dirigir com cuidado rende XP. O botão Avançar continua lá para pular.
+
+FONTES SOBRE O BARRETE E OS GESTOS
+- Romanitas Press: https://www.romanitaspress.com/some-biretta-quette
+- Fr. Z: https://wdtprs.com/2017/05/ask-father-use-of-the-biretta-at-low-mass/
+- Ritus servandus: https://usus-antiquior.github.io/ritus-servandus.html

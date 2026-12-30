@@ -1,0 +1,95 @@
+﻿.building11 #hud,.building11 #panel,.building11 #launch10{display:none!important}
+.building11 #msg{z-index:4100}
+#atelier{position:fixed;inset:0;--side:clamp(291px,25vw,360px);--rail:109px;--ink:#323925;--dark:#2d3420;--paper:#f9f5ef;--rim:#dbd1be;--sun:#e3cca6;color:var(--ink);font:14px/1.35 var(--letra);isolation:isolate;pointer-events:none}
+#atelier>div{position:absolute;pointer-events:auto}
+#atelier button{font-size:13px;line-height:1.25;padding:10px 12px;background:transparent;color:inherit;border:1px solid transparent;border-radius:8px;transition:background .14s}
+#atelier button:hover:not(:disabled){background:#ae90582e;filter:none}
+#atelier button:disabled{cursor:default;opacity:.48}
+#atelier button svg{width:18px;height:18px}
+#atelier .ib{padding:8px}
+#atelier .ib svg{margin:0}
+#atelier small{display:block;font:700 10px/1.5 var(--letra);letter-spacing:1.45px;text-transform:uppercase;color:#786042}
+#bar11,#bottom11{left:0;right:0;display:flex;align-items:center;gap:15px;padding:0 18px;background:var(--dark);color:#f8f5ef;box-shadow:0 1px 10px #251f1926}
+#bar11{top:0;height:66px;justify-content:space-between}
+.brand11,.barActions11,.stat11,.shift11,.prs11{display:flex;align-items:center;gap:5px}
+.brand11>svg{width:32px;height:32px;color:var(--sun)}
+.brand11 b{font:21px var(--titulo)}
+#bar11 small,#bottom11 small{color:var(--sun)}
+.meta11{font-size:13px;letter-spacing:.5px;color:#ebe2d0}
+#rail11,#side11{top:66px;bottom:73px;background:var(--paper);overflow:auto;scrollbar-width:thin;scrollbar-color:#c7b79b transparent}
+#side11{right:0;width:var(--side);padding:22px 18px;box-shadow:-3px 0 14px #231c1617}
+#side11 h2{font:26px/1.2 var(--titulo);margin:3px 0 8px}
+#side11 p{color:#625c53;margin:6px 0 14px;font-size:13px}
+#side11 .prs11 button,#side11 .full11,#side11 .shift11 button{border-color:#d6c19c;background:#ece4d6}
+#side11 .prs11 button{flex:1;padding:9px 4px;font-size:12px}
+#side11 .full11{width:100%;margin:5px 0}
+#rail11{left:0;width:var(--rail);padding:10px 7px;box-shadow:4px 0 16px #231c1615}
+#rail11 button{display:block;font-size:11.5px;margin:2px 0;width:100%;font-weight:600;padding:clamp(6px,1.2vh,15px) 0}
+#rail11 button svg{display:block;margin:0 auto 5px;width:23px;height:23px;stroke-width:1.5}
+#atelier button.sel11,#atelier button.sel11:hover{background:#465132;color:white;border-color:#3a4429}
+#atelier .sel11 em{color:#ead9bd}
+#look11{inset:66px var(--side) 73px var(--rail);touch-action:none;cursor:grab}
+#look11:active{cursor:grabbing}
+#control11{inset:78px calc(var(--side) + 12px) 87px calc(var(--rail) + 12px);display:flex;flex-direction:column;align-items:center;justify-content:space-between;pointer-events:none!important}
+#control11>div{display:flex;pointer-events:auto;background:#fbf8f4f5;border-radius:12px;padding:4px;box-shadow:0 4px 15px #342d2630}
+#bottom11{height:73px;bottom:0}
+#bottom11 .hint11{flex:1;color:#f1eadc;font-size:13px}
+#bottom11 .bad11{color:#e4c4ad;font-weight:bold}
+#bottom11 .bill11{text-align:right;font-size:19px;font-weight:600;padding:0 6px}
+.bill11 svg,.go11 svg{margin:0 0 0 6px}
+#bottom11 .go11{background:var(--sun);color:#2f281f;padding:15px 19px;font-size:14px}
+#atelier #bottom11 .go11:hover:not(:disabled){background:#ecdcc1}
+.opt11{border-top:1px solid var(--rim);margin:17px 0 0;padding-top:13px}
+.opt11>strong{display:block;font:600 14px var(--letra);margin-bottom:9px}
+.opt11>div,.list11{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#atelier .opt11 button,#atelier .list11 button{background:#fcfbf9;border:1px solid var(--rim);padding:10px 5px;min-height:58px;font-size:12px}
+#atelier .opt11 button.sel11{background:#485334;border-color:#374028}
+#atelier button em{display:block;font:11px/1.25 var(--letra);margin-top:4px;color:#716250}
+#atelier button em svg{width:11px;height:11px;margin:0 2px}
+.sw11{display:inline-block;width:13px;height:13px;border:1px solid #a5917066;margin-right:5px;border-radius:50%;vertical-align:middle}
+.stat11,.opt11>.ln11{justify-content:space-between;display:flex;font-size:13px;padding:9px 0;border-bottom:1px solid var(--rim)}
+.shift11{margin:10px 0 5px;justify-content:space-between}
+#atelier .list11 button>svg{display:block;width:25px;height:25px;margin:0 auto 8px;color:#866747}
+@media(max-width:900px){
+#atelier{--rail:85px;--side:255px}
+#rail11 button{font-size:10px}
+#side11{padding:15px 10px}
+#bottom11 .hint11{font-size:11px}
+#bar11 .meta11{font-size:11px}
+}
+@media(max-width:700px){
+#atelier{--rail:0px;--side:0px}
+#bar11{height:50px;padding:0 7px}
+#bar11 .meta11,.brand11>svg{display:none}
+.brand11 b{font-size:17px}
+#rail11{display:flex;top:50px;left:0;right:0;height:48px;width:100%;padding:0;align-items:center}
+#rail11 button{min-width:73px;margin:0;font-size:10px;padding:4px}
+#rail11 button svg{width:17px;height:17px}
+#side11{top:56%;bottom:84px;width:100%;padding:10px 15px}
+#side11 p{font-size:12px}
+#side11 h2{font-size:18px}
+#look11{inset:98px 0 44%}
+#control11{inset:100px 0 calc(44% + 4px)}
+#control11 button{padding:5px 9px;font-size:11px}
+#bottom11{height:84px;padding:24px 10px 0;justify-content:space-between;gap:5px}
+#bottom11 .hint11{position:absolute;top:6px;left:9px;right:6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#bottom11 .go11{font-size:12px;padding:12px 8px}
+#bottom11 .bill11{font-size:14px}
+#bottom11 small{font-size:9px}
+.opt11>div,.list11{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+#plan11{inset:66px var(--side) 73px var(--rail);background:#ece6dc;display:flex;align-items:center;justify-content:center;padding:30px 0 10px}
+#plan11[hidden]{display:none}
+#plan11 svg{width:100%;height:100%;margin:0;font-weight:600}
+#plan11 [data-do]{cursor:pointer}
+#plan11 [data-do]:hover rect{fill:#9e743f}
+#atelier:has(#plan11:not([hidden])) .cam11{visibility:hidden}
+#atelier .progress11{display:flex;align-items:center;gap:4px;margin:8px 0}
+.progress11 i{height:4px;flex:1;border-radius:2px;background:#d6cfbe}
+.progress11 i.on{background:#607045}
+#atelier .level11{border:1px solid #ddcfb7;padding:10px 12px;font-size:12px;border-radius:8px;margin-bottom:14px;background:#f2ebdf}
+@media(max-width:700px){
+#plan11{inset:98px 0 44%}
+}
+
