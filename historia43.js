@@ -99,14 +99,14 @@ landMenu=function(i=0){
  if(i>0&&!s.land.includes(i)){
  const [l,r,t,b,n,c]=lots[i],o=h.lotes[i],tam=(r-l)*(b-t)+' m²'
  if(livre13())return modal(n,card(tam,'Terreno liberado no modo de teste.')+btn('Incluir',()=>{s.land.push(i);done(n+' incorporado à chácara.',true)},'gold'))
- if(!o)return modal(n,card(tam,feito43('lote'+i)||!evLote43(i).se()?'O dono ainda não quis conversar sobre a venda. '+(story14().debt?'Primeiro, quite a chácara.':'Ele aparece quando o apostolado crescer um pouco mais (nível '+nivelLote43[i]+').'):'O dono está esperando na chácara para conversar.')+(!feito43('lote'+i)&&evLote43(i).se()?btn('Conversar agora',()=>{D.close();stagePlace(false);conversa43('lote'+i)},'gold'):''))
+ if(!o)return modal(n,card(tam,feito43('lote'+i)||!evLote43(i).se()?'O dono ainda não quis conversar sobre a venda. '+(story14().house?'Primeiro, reforme a capela.':'Ele aparece quando o apostolado crescer um pouco mais (nível '+nivelLote43[i]+').'):'O dono está esperando na chácara para conversar.')+(!feito43('lote'+i)&&evLote43(i).se()?btn('Conversar agora',()=>{D.close();stagePlace(false);conversa43('lote'+i)},'gold'):''))
  if(o.ent)return modal(n,card(tam+' • entrada de '+cash(o.ent),'Depois, '+Math.ceil(o.total/o.parc)+' parcelas semanais de '+cash(o.parc)+'. O dono tolera '+tolerancia43(o.tol)+' de atraso.')+btn(canPay(o.ent)?'Dar a entrada • '+cash(o.ent):'Faltam '+cash(o.ent-s.funds),()=>{if(!canPay(o.ent))return note('Faltam '+cash(o.ent-s.funds)+'.');spend(o.ent);o.ent=0;o.debt=o.total;o.due=s.day+7;sound15('level');save();landMenu(i)},canPay(o.ent)?'gold':'off15'))
  return modal(n,card('Restam '+cash(o.debt),'Próxima parcela em '+fmt(o.due)+' • '+cash(Math.min(o.parc,o.debt))+'. Quando estiver quitado, dá para construir.'+(o.atraso?'<br><b>'+o.atraso+(o.atraso===1?' parcela atrasada.':' parcelas atrasadas.')+'</b>':''))+'<progress max='+o.total+' value='+(o.total-o.debt)+'></progress>'+btn('Adiantar • '+cash(Math.min(o.parc,o.debt)),()=>{const n=Math.min(o.parc,o.debt);if(!canPay(n))return note('Saldo insuficiente.');spend(n);o.debt-=n;o.atraso=0;if(!o.debt)ganha43(i);save();hud();o.debt?landMenu(i):landMenu()},'gold')+(o.debt>o.parc&&canPay(o.debt)?btn('Quitar tudo • '+cash(o.debt),()=>{if(!canPay(o.debt))return;spend(o.debt);o.debt=0;ganha43(i);save();hud();landMenu()},''):''))
  }
  modal('Terrenos',card('Área atual • '+area()+' m²','Os vizinhos vendem direto para o padre, sem banco.')+lots.slice(1).map(([l,r,t,b,n],j)=>{const i=j+1,o=h.lotes[i];return s.land.includes(i)?card(n,'É da capela'):btn(n+' • '+(o?o.ent?'entrada de '+cash(o.ent):'restam '+cash(o.debt):'conversar com o dono'),()=>landMenu(i))}).join(''))
 }
-const nivelLote43=[0,6,10,14]
-const evLote43=i=>({id:'lote'+i,se:()=>s.own&&ready()&&!story14().debt&&!s.land.includes(i)&&!h43().lotes[i]&&level()>=nivelLote43[i]&&(i===1||s.land.includes(i-1)||h43().lotes[i-1])})
+const nivelLote43=[0,3,8,12]
+const evLote43=i=>({id:'lote'+i,se:()=>s.own&&ready()&&(!story14().house||!story14().debt&&i===1&&level()>=6)&&!s.land.includes(i)&&!h43().lotes[i]&&level()>=nivelLote43[i]&&(i===1||s.land.includes(i-1)||h43().lotes[i-1])})
 
 /* ---------- XP, bônus das festas e custos ---------- */
 const buff43=()=>{const b=s.ch.buff43;return b&&s.day<=b.ate?b:null}
@@ -153,7 +153,7 @@ const abre43={
  care:['Seu Joaquim se oferece para cuidar da casa','cuidado'],calling:['Um acólito conta um segredo','vocacao'],team:['A confraria precisa de chefes','auxiliares']}
 const solta43k=k=>livre13()||rank14(k)>0||!!s.ch.life.ramos?.[k]?.some(v=>v>0)||feito43(abre43[k][1])
 /* ---------- O que ainda falta para gravar aulas ---------- */
-function falta43(k){if(livre13())return '';if(k==='aula')return maior41('casa')<0?'Precisa da casa do padre, para gravar sem barulho':!unlocked(4)?'Libera no nível 4 do padre':'';return ''}
+function falta43(k){if(livre13())return '';if(k==='aula')return maior41('casa')<0?'Precisa da casa do padre, para gravar sem barulho':!unlocked(4)?'Libera no grau 4 do padre':'';return ''}
 // Selo do bônus no painel e conversa com quem espera.
 const alvo43=target;target=function(){
  const e=espera43();if(e&&!(required()&&clock15[massAt15().h]<=hourNow15()+1.5&&!e.ja)){const n=nome43(e.id);return [e.t||n.split(' ').slice(0,/^(Dona|Seu|Padre|Doutor)/.test(n)?2:1).join(' ')+' quer falar com o padre',e.d||(DIAL43[e.id].cel?'Mandou uma mensagem':'Está esperando na chácara'),()=>{if(DIAL43[e.id].cel)return conversa43(e.id);if(room)stagePlace(false);sinais43();atende43(e.id)},null,DIAL43[e.id].cel?'Abrir mensagem':'Conversar']}
@@ -161,5 +161,5 @@ const alvo43=target;target=function(){
 }
 const hud43=chapterHUD;chapterHUD=function(){
  hud43();const b=buff43(),m=document.querySelector('#hud .missoes41b');document.querySelector('#hud .buff43')?.remove();if(!b||!m)return
- const e=document.createElement('button');e.type='button';e.className='buff43';e.innerHTML=icon('party-popper')+'<span>'+(b.ate-s.day+1)+(b.ate===s.day?' dia':' dias')+'</span>';e.setAttribute('aria-label','Alegria da festa');e.onclick=()=>modal('Alegria da festa',card(b.nome,'Até '+fmt(b.ate)+', o padre ganha 25% a mais de XP e de pontos dos fiéis, e as esmolas e donativos rendem 30% a mais.')+btn('Continuar',()=>D.close(),'gold'));m.after(e);icons();const r=m.getBoundingClientRect();e.style.top=r.top+'px';e.style.left=r.right+8+'px'
+ const e=document.createElement('button');e.type='button';e.className='buff43';e.innerHTML=icon('party-popper')+'<span>'+(b.ate-s.day+1)+(b.ate===s.day?' dia':' dias')+'</span>';e.setAttribute('aria-label','Alegria da festa');e.onclick=()=>modal('Alegria da festa',card(b.nome,'Até '+fmt(b.ate)+', o padre ganha 25% a mais de zelo e de estima dos fiéis, e as esmolas e donativos rendem 30% a mais.')+btn('Continuar',()=>D.close(),'gold'));m.after(e);icons();const r=m.getBoundingClientRect();e.style.top=r.top+'px';e.style.left=r.right+8+'px'
 }

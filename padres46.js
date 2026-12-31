@@ -30,7 +30,7 @@ benfeitor:{t:'O benfeitor',quem:'Comendador Olavo',papel:'Dono de fábrica, viú
  fim(){sound15('level');note('A prova do comendador começou. Acompanhe em Missões.')}},
 benfeitor2:{t:'O comendador volta',quem:'Comendador Olavo',papel:'Benfeitor do colégio',voz:150,nos:{
  inicio:{f:['Padre… eu vim dois domingos sem avisar. Fiquei lá atrás, de chapéu na mão.','Vi o senhor confessar até tarde. Vi os meninos respondendo a Missa. A Celeste teria chorado.'],r:[['O senhor devia ter vindo tomar um café conosco!','da'],['Tudo é graça de Deus.','da']]},
- da:()=>({f:['Aqui está: '+cash(g46().benf.val)+'. É só para o colégio, nem um centavo para outra coisa.','Há dois terrenos no caminho da serra, de frente para a Santa Casa. Compre, quite e comece. Eu quero ouvir criança gritando naquele pátio!'],r:[['O colégio vai rezar pelo senhor e pela dona Celeste, todos os dias.','fim']],faz(){const g=g46();if(!g.colegio.lib){g.colegio.lib=1;g.colegio.fundo+=g.benf.val;g.benf.ok=1}}}),
+ da:()=>({f:['Aqui está: '+cash(g46().benf.val)+'. É só para o colégio, nem um centavo para outra coisa.','Há dois terrenos lado a lado bem no centro, entre a praça e a Santa Casa. Compre, quite e comece. Eu quero ouvir criança gritando naquele pátio!'],r:[['O colégio vai rezar pelo senhor e pela dona Celeste, todos os dias.','fim']],faz(){const g=g46();if(!g.colegio.lib){g.colegio.lib=1;g.colegio.fundo+=g.benf.val;g.benf.ok=1}}}),
  fim:{f:'Então valeu a viagem. Salve Maria, padre.',r:[['Salve Maria, comendador!']]}},
  fim(){sound15('win');note('O colégio foi liberado. Veja os terrenos no mapa da cidade.')}},
 benfeitor3:{t:'O prazo acabou',quem:'Comendador Olavo',papel:'Dono de fábrica, viúvo',voz:150,nos:{
@@ -56,17 +56,17 @@ rafael:{t:'O segundo padre',quem:'Padre Rafael',papel:'Recém-ordenado',voz:255,
  sabe:{f:'Latim, grego e um pouco de violino. Cozinhar, não. Disso eu peço perdão desde já.',r:[['Um professor de latim! Os rapazes vão comemorar.','fim',()=>{g46().serv1='aulas'}],['O colégio precisa de um capelão.','fim',()=>{g46().serv1='colegio'},()=>ob46('colegio').n>0]]},
  fim:{f:'Então posso ficar? Vou buscar os livros. São onze caixas…',r:[['Onze caixas? Chame os rapazes!']],faz(){g46().padres.rafael??={xp:3,serv:g46().serv1||'aulas'}}}},
  fim(){sound15('level');note('Padre Rafael agora faz parte da casa.')}},
-lotec1:{t:'O Campo do Moinho',rua:true,quem:'Dona Quitéria',papel:'Dona do Campo do Moinho',voz:352,dados:()=>terra43('c1',900,230,9,1),nos:{
- inicio:{f:['Salve Maria, padre! Um colégio neste campo? Aqui o meu pai moía o milho da cidade toda.','Só tenho um pedido: não derrubem a pedra do moinho.'],r:[['Vamos pôr a pedra no meio do pátio, com o nome do seu pai.','preco',c=>{c.trata+=2}],['Uma pedra velha pode atrapalhar a obra…','preco'],['A senhora estudou aqui perto?','estudo']]},
+lotec1:{t:'A Quadra do Moinho',rua:true,quem:'Dona Quitéria',papel:'Dona da Quadra do Moinho',voz:352,dados:()=>terra43('c1',900,230,9,1),nos:{
+ inicio:{f:['Salve Maria, padre! Um colégio aqui no centro? Neste quarteirão o meu pai moía o milho da cidade toda.','Só tenho um pedido: não derrubem a pedra do moinho.'],r:[['Vamos pôr a pedra no meio do pátio, com o nome do seu pai.','preco',c=>{c.trata+=2}],['Uma pedra velha pode atrapalhar a obra…','preco'],['A senhora estudou aqui perto?','estudo']]},
  estudo:{f:'Eu? Só até a segunda série. Era longe demais. Por isso o meu coração balança com essa escola.',r:[['Então os seus netos vão estudar aqui, sem pagar nada.','preco',c=>{c.trata+=2}]]},
  preco:c=>preco43(c),a:c=>aceita43(c),b:c=>aceita43(c),c:c=>aceita43(c),basta:{f:'Aí fica apertado para mim, padre.',r:[['Então fechamos como está.','fim']]},fim:c=>fecha43t(c,'Combinado. O pai deve estar contente, lá onde estiver!')}},
-lotec2:{t:'A Várzea da Figueira',rua:true,quem:'Seu Anselmo',papel:'Dono da Várzea da Figueira',voz:182,dados:()=>terra43('c2',1100,270,9,1),nos:{
+lotec2:{t:'A Quadra da Figueira',rua:true,quem:'Seu Anselmo',papel:'Dono da Quadra da Figueira',voz:182,dados:()=>terra43('c2',1100,270,9,1),nos:{
  inicio:{f:['Padre, eu já tinha quase vendido. Um homem quer pôr um depósito de pneus ali.','Mas a minha mulher disse que, se eu vender para ele, durmo na varanda.'],r:[['A sua mulher é uma santa. Escute o conselho dela!','preco',c=>{c.trata+=2}],['Quanto ele ofereceu?','oferta'],['Um depósito ao lado da Santa Casa seria um perigo.','preco',c=>{c.trata++}]]},
  oferta:{f:'Cinco mil, à vista. Mas dinheiro de um lado, varanda do outro…',r:[['Não chego lá, mas pago certinho, e os seus netos terão escola.','preco',c=>{c.trata++}]]},
  preco:c=>preco43(c),a:c=>aceita43(c),b:c=>aceita43(c),c:c=>aceita43(c),basta:{f:'Mais do que isso, quem dorme na varanda sou eu, padre!',r:[['Então está fechado.','fim']]},fim:c=>fecha43t(c,'Fechado! Vou contar em casa que fiz um bom negócio com Deus.')}},
-lotes1:{t:'O Sítio da Serra',rua:true,quem:'Seu Firmino',papel:'Dono do Sítio da Serra',voz:168,dados:()=>terra43('s1',800,200,10,2),nos:{
- inicio:{f:['Salve Maria, padre. É verdade que o senhor quer fazer padres aqui em cima?','O meu irmão mais velho foi seminarista. Morreu de febre antes de se ordenar. O sítio era dele.'],r:[['Como ele se chamava? Vou rezar a próxima Missa por ele.','irmao',c=>{c.trata+=2}],['Aqui é tranquilo. Bom para rezar e estudar.','preco',c=>{c.trata++}]]},
- irmao:{f:'Antônio, como o senhor. Ele dizia que da serra dá para ouvir Deus melhor.',r:[['Então o oratório vai ter o nome dele.','preco',c=>{c.trata++}]]},
+lotes1:{t:'O Sítio da Nascente',rua:true,quem:'Seu Firmino',papel:'Dono do Sítio da Nascente',voz:168,dados:()=>terra43('s1',800,200,10,2),nos:{
+ inicio:{f:['Salve Maria, padre. É verdade que o senhor quer fazer padres aqui no sítio?','O meu irmão mais velho foi seminarista. Morreu de febre antes de se ordenar. O sítio era dele.'],r:[['Como ele se chamava? Vou rezar a próxima Missa por ele.','irmao',c=>{c.trata+=2}],['Aqui é tranquilo. Bom para rezar e estudar.','preco',c=>{c.trata++}]]},
+ irmao:{f:'Antônio, como o senhor. Ele dizia que perto da nascente dá para ouvir Deus melhor.',r:[['Então o oratório vai ter o nome dele.','preco',c=>{c.trata++}]]},
  preco:c=>preco43(c),a:c=>aceita43(c),b:c=>aceita43(c),c:c=>aceita43(c),basta:{f:'Por mim eu dava de graça, padre. Mas tenho remédio para comprar.',r:[['Eu entendo. Fechamos assim.','fim']]},fim:c=>fecha43t(c,'Está feito. Cuidem bem da nascente, que a água é boa.')}}
 })
 function pede46b(c){
@@ -90,10 +90,10 @@ VIS46.forEach((q,i)=>{const da=(v,t,no)=>['Dar '+cash(v)+' de espórtula.',no,()
  ok:{f:'Deus lhe pague. Dá para o ônibus e para um lanche.',r:[['Boa viagem. Reze por nós!']]},bom:{f:'Isto é demais, padre… Vou rezar as próximas Missas pela sua obra.',r:[['Salve Maria. A porta está sempre aberta.']]},nada:{f:'E eu a recebo com gosto. A oração não pesa na mala.',r:[['Boa viagem. Salve Maria!']]}},
  fim(){const g=g46();g.vez=(i+1)%VIS46.length;g.prox=s.day+15+Math.floor(daily7(4601)*8);delete h43().fe['pv'+g.vez];soma41('visitantes');save()}}})
 EV43.push(
- {id:'benfeitor',se:()=>s.own&&ready()&&!story14().debt&&level()>=7&&casaMissas43()>=10&&feito43('miguel')&&!g46().benf,d:'Veio de longe para conhecer a obra'},
+ {id:'benfeitor',se:()=>s.own&&ready()&&!story14().house&&!story14().debt&&level()>=7&&casaMissas43()>=10&&feito43('miguel')&&!g46().benf,d:'Veio de longe para conhecer a obra'},
  {id:'benfeitor2',se:()=>!!benf46()?.feito&&!g46().colegio.lib,d:'Viu tudo e quer conversar'},
  {id:'benfeitor3',se:()=>{const b=benf46();return !!b&&!b.feito&&!b.ok&&s.day>b.ate},d:'O prazo combinado terminou'},
- {id:'rapazes',se:()=>s.own&&ready()&&feito43('vocacao')&&level()>=7&&casaMissas43()>=12,d:'Três rapazes querem ser padres'},
+ {id:'rapazes',se:()=>s.own&&ready()&&!story14().house&&feito43('vocacao')&&level()>=7&&casaMissas43()>=12,d:'Três rapazes querem ser padres'},
  {id:'estevao',se:()=>g46().aulas>=3,d:'Chegou com uma mala na mão'},
  {id:'rafael',se:()=>ob46('seminario').n>=5&&!!g46().padres.estevao,d:'Quer morar e trabalhar aqui'},
  ...VIS46.map((_,i)=>({id:'pv'+i,se:()=>s.own&&ready()&&level()>=5&&(g46().vez||0)===i&&s.day>=(g46().prox??=s.day+3),d:'Está de passagem'})))
@@ -101,7 +101,7 @@ EV43.push(
 const EVb46=DIAL43.benfeitor3;EVb46.fim=()=>{h43().fe.benfeitor3=0;save()}
 
 /* ---------- Terrenos das obras ---------- */
-const TER46={c1:['Campo do Moinho','colegio','lotec1'],c2:['Várzea da Figueira','colegio','lotec2'],s1:['Sítio da Serra','seminario','lotes1']}
+const TER46={c1:['Quadra do Moinho','colegio','lotec1'],c2:['Quadra da Figueira','colegio','lotec2'],s1:['Sítio da Nascente','seminario','lotes1']}
 function lote46(i,volta){
  const [n,k,d]=TER46[i],o=h43().lotes[i],E=ETA46[k]
  if(!o)return card(n,'O dono aceita vender em parcelas. As suas respostas mudam o preço da entrada, das parcelas e o prazo.')+btn(icon('message-circle')+'Conversar com '+DIAL43[d].quem,()=>{D.close();conversa43(d,volta)},'gold')
@@ -116,17 +116,17 @@ function chegaObra46(k,J){
  const o=ob46(k),E=ETA46[k],volta=()=>visita39?.J===J?chegaObra46(k,J):obras46();let h=''
  const ls=k==='colegio'?['c1','c2']:['s1'],meus=ls.every(terra46)
  if(!meus&&!o.n){
- if(k==='colegio'&&!o.lib)h=card('Campos vazios no caminho da serra','Dariam um belo colégio. Mas a obra é grande: só com a ajuda de um bom benfeitor.'+(g46().benf&&!g46().benf.ok?' O comendador Olavo pôs o padre à prova.':''))
- else if(k==='seminario'&&(!g46().rap.length||g46().aulas<4))h=card('Um sítio no alto da serra','Silêncio, água boa e vista para o vale. '+(g46().rap.length?'Dê 4 aulas aos rapazes na chácara antes de procurar uma casa para eles ('+g46().aulas+' até agora).':'Um dia, quem sabe, uma casa para formar padres.'))
+ if(k==='colegio'&&!o.lib)h=card('Um quarteirão vazio no centro','O moinho parou há muitos anos e o mato tomou conta. A placa de “vende-se” já desbotou.')
+ else if(k==='seminario'&&(!g46().rap.length||g46().aulas<4))h=card('Um sítio vizinho da chácara','Silêncio, sombra e uma nascente de água boa.'+(g46().rap.length?' Dê 4 aulas aos rapazes antes de procurar uma casa para eles ('+g46().aulas+' até agora).':' O dono aparece de vez em quando para ver a cerca.'))
  else h=(o.fundo?'<p class=lead43>'+icon('piggy-bank')+'Fundo da obra: '+cash(o.fundo)+'</p>':'')+ls.map(i=>'<section class=box15>'+lote46(i,volta)+'</section>').join('')
  }else h=card(o.n?E.nivel[nv46(o.n)-1]+' • '+pessoas46(k)+' '+E.gente:'O terreno é da capela',o.obra?'Em obras: '+E.e[o.obra.i][0]+'. Fica pronto '+dia41(o.obra.ate)+'.':o.n<12?'Próxima etapa: '+E.e[o.n][0]+'.':'A obra está completa.')+btn(icon('map-pin')+'Entrar',()=>{const vai=()=>visita46(k);D.close();visita39?visita39.sai({ir46:k}):vai()},'gold')
- sheet15('v15-small v44',E.curto,h+btn(visita39?'Continuar pela cidade':'Voltar',()=>visita39?D.close():obras46(),''))
+ sheet15('v15-small v44',LUG44[k].n(),h+btn(visita39?'Continuar pela cidade':'Voltar',()=>visita39?D.close():obras46(),''))
 }
 
 /* ---------- Mapa: o lado novo da cidade ---------- */
 Object.assign(LUG44,{
- colegio:{n:()=>ob46('colegio').n?'Colégio':'Campo do Moinho',ic:'school',porta:[32,7],ponto:[32,7.4,-1],bx:[24.5,-5,40,5.2]},
- seminario:{n:()=>ob46('seminario').n?'Pré-seminário':'Sítio da Serra',ic:'graduation-cap',porta:[32,-8.4],ponto:[31,6.6,-14.5],bx:[24.5,-22,40,-9.8]}})
+ colegio:{n:()=>ob46('colegio').n?'Colégio':'Quadra do Moinho',ic:'school',porta:[32,7],ponto:[32,7.4,-1],bx:[24.5,-5,40,5.2]},
+ seminario:{n:()=>ob46('seminario').n?'Pré-seminário':'Sítio da Nascente',ic:'graduation-cap',porta:[32,-8.4],ponto:[31,6.6,-14.5],bx:[24.5,-22,40,-9.8]}})
 const chao46=chao44;chao44=function(){
  chao46();start();B(32,-.3,0,17.4,.6,47,0x9dae62);B(32,.012,7,17.4,.05,3.9,0xcbbfa5);B(32,.045,7,17.4,.05,3,0xa29a8c);for(let i=0;i<46;i++)B(23.6+(i*7919%170)/10,.07,7+((i*31)%25)/10-1.25,.5,.02,.26,0x958d80)
  B(23.4,.047,-6,3.2,.05,2.8,0xa29a8c);B(32,.022,-7.2,16.4,.05,2.6,0xc9a673,true);B(25,.024,-6.6,2.4,.05,2.6,0xc9a673);for(let i=0;i<13;i++)B(26+i*1.1,.05,-7.2+(i%2?.6:-.6),.8,.02,.12,0xb48f5e)
@@ -289,13 +289,13 @@ const terrenoOk46=k=>(k==='colegio'?['c1','c2']:['s1']).every(terra46),obraN46=(
 MIS41.push(
  {id:'g1',t:'colegio',n:'O homem do chapéu',d:'Um senhor viajou quatro horas para conhecer a capela. Dizem que é rico, e desconfiado.',se:()=>!!g46().benf||espera43()?.id==='benfeitor',pa:[['Converse com o comendador Olavo',()=>!!g46().benf,()=>{D.close();conversa43('benfeitor')}]],pr:[60,30,6]},
  {id:'g2',t:'colegio',n:'A prova do comendador',d:'É difícil de propósito. Ele quer ver um pastor, não um negociante. Acompanhe os números em Grandes obras.',se:()=>!!g46().benf,pa:[['Cumpra as Missas, as visitas e o catecismo, sem parcelas atrasadas',()=>!!g46().colegio.lib||benf46().feito,()=>obras46()],['Receba o comendador outra vez',()=>!!g46().colegio.lib,()=>{if(benf46().feito){D.close();conversa43('benfeitor2')}else obras46()}]],pr:[600,200,40]},
- {id:'g3',t:'colegio',n:'Dois terrenos, um pátio',d:'O dinheiro do comendador só serve para o colégio. Primeiro, a terra.',se:()=>!!g46().colegio.lib,pa:[['Compre e quite o Campo do Moinho',()=>terra46('c1'),()=>cidade44()],['Compre e quite a Várzea da Figueira',()=>terra46('c2'),()=>cidade44()]],pr:[250,90,15]},
+ {id:'g3',t:'colegio',n:'Dois terrenos, um pátio',d:'O dinheiro do comendador só serve para o colégio. Primeiro, a terra.',se:()=>!!g46().colegio.lib,pa:[['Compre e quite a Quadra do Moinho',()=>terra46('c1'),()=>cidade44()],['Compre e quite a Quadra da Figueira',()=>terra46('c2'),()=>cidade44()]],pr:[250,90,15]},
  {id:'g4',t:'colegio',n:'A primeira sala de aula',d:'Quadro-negro, carteiras e o crucifixo na parede.',pa:[obraN46('colegio',1,'Construa a sala de aula'),meta41('Dê 2 aulas de catecismo no colégio',()=>cont41().catec46,2,()=>visita46('colegio'))],pr:[300,120,20]},
  {id:'g5',t:'colegio',n:'Uma escolinha completa',d:'Sala, pátio, refeitório e a gruta de Nossa Senhora.',pa:[obraN46('colegio',4,'Termine as 4 etapas do nível 1')],pr:[350,140,25]},
  {id:'g6',t:'colegio',n:'O colégio cresce',d:'Segundo andar, biblioteca e campo de jogos.',pa:[obraN46('colegio',8,'Termine as 4 etapas do nível 2')],pr:[600,240,40]},
  {id:'g7',t:'colegio',n:'O sonho de dona Celeste',d:'Capela, galeria de arcos, internato e o portal de entrada.',pa:[obraN46('colegio',12,'Termine o nível 3')],pr:[1200,500,80]},
  {id:'s1',t:'vocacoes',n:'Três rapazes e uma banana',d:'Eles vieram de ônibus, sem almoço, e querem ser padres.',se:()=>g46().rap.length>0||espera43()?.id==='rapazes',pa:[['Converse com Tiago',()=>g46().rap.length>0,()=>{D.close();conversa43('rapazes')}],meta41('Dê 3 aulas aos rapazes',()=>g46().aulas,3,()=>g46().rap.length?aula46('seminario'):null)],pr:[200,80,15]},
- {id:'s2',t:'vocacoes',n:'Uma casa para eles',d:'A sala da casinha ficou pequena. Há um sítio à venda no alto da serra.',se:()=>g46().aulas>=4,pa:[['Fale com seu Firmino, no Sítio da Serra',()=>!!h43().lotes.s1||terra46('s1'),()=>cidade44()],['Peça ajuda na internet para o terreno',()=>(cont41().camp46||0)>0,()=>campanha46('seminario')],['Quite o sítio',()=>terra46('s1'),()=>cidade44()]],pr:[300,120,20]},
+ {id:'s2',t:'vocacoes',n:'Uma casa para eles',d:'A sala da casinha ficou pequena. O sítio vizinho da chácara está à venda.',se:()=>g46().aulas>=4,pa:[['Fale com seu Firmino, no Sítio da Nascente',()=>!!h43().lotes.s1||terra46('s1'),()=>cidade44()],['Peça ajuda na internet para o terreno',()=>(cont41().camp46||0)>0,()=>campanha46('seminario')],['Quite o sítio',()=>terra46('s1'),()=>cidade44()]],pr:[300,120,20]},
  {id:'s3',t:'vocacoes',n:'A casa de formação',d:'Oração, estudo e trabalho, como sempre foi.',pa:[obraN46('seminario',1,'Construa a casa de formação'),obraN46('seminario',4,'Termine as 4 etapas do nível 1')],pr:[400,160,25]},
  {id:'s4',t:'vocacoes',n:'O pré-seminário',d:'Os rapazes já são tantos que faltam cadeiras.',pa:[['Chegue a 10 aulas dadas',()=>g46().aulas>=10,()=>visita46('seminario')],obraN46('seminario',8,'Termine as 4 etapas do nível 2')],pr:[700,280,45]},
  {id:'s5',t:'vocacoes',n:'Da serra se ouve Deus melhor',d:'Capela com torre, biblioteca dos Padres e o sino que marca as horas.',pa:[obraN46('seminario',12,'Termine o nível 3')],pr:[1200,500,80]},

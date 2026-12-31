@@ -56,13 +56,18 @@ function monta45(k){
  return l
 }
 // No tempo da Paixão as imagens ficam cobertas de roxo até a Vigília.
+// Na casinha, o pano cobre as três estampas do altar, a cruz do alto e o quadro do Sagrado Coração na parede.
+function veusCasa48(){
+ const [w,d]=half(),l=[],poe=(L,A,x,y,z,r=0)=>{const p=objeto45(()=>pano45(L,A));p.position.set(x,y,z);p.rotation.y=r;p.userData.veu45=true;if(p.parent!==root)root.add(p);l.push(p)}
+ poe(1.22,.98,0,1.68,-d+.46);for(const j of [-1,1])poe(.52,.82,j*.93,1.66,-d+.5);poe(.6,.62,0,2.32,-d+.78);poe(.7,.92,w-.17,1.45,line11()+.02,-Math.PI/2);return l
+}
 function veus45(){
  root.updateMatrixWorld(true)
  for(const g of objs){const a=g.userData.item;if(!['santo','imagem','quadro'].includes(a?.type))continue;const b=new T.Box3().setFromObject(g),lat=a.r%2,w=clamp(lat?b.max.z-b.min.z:b.max.x-b.min.x,.4,1.1),h=clamp((b.max.y-b.min.y)*(a.type==='santo'?.62:.9),.4,1.5),p=objeto45(()=>pano45(w,h)),l=a.r===1?1:-1
  p.position.set((b.min.x+b.max.x)/2+(lat?l*(b.max.x-b.min.x)/2:0),b.max.y-h+.02,lat?(b.min.z+b.max.z)/2:b.max.z+.05);if(lat)p.rotation.y=l*Math.PI/2;p.userData.veu45=true;root.add(p)}
 }
 const rebuild45=rebuild;rebuild=function(){rebuild45();grupos45=[];if(yard()||studio||!root||pausa45&&!room&&rito45?.k==='ramos')return
- try{const k=ensaio45||enf45()?.k;if(k&&(ready()||livre13())&&!pobre18())grupos45=monta45(k);if(room&&paixao45()&&!pobre18())veus45()}catch(e){console.error(e)}dirty=true}
+ try{const k=ensaio45||enf45()?.k;if(k&&(ready()||livre13())&&!pobre18())grupos45=monta45(k);if(room&&paixao45())casa20()?veusCasa48():pobre18()||veus45()}catch(e){console.error(e)}dirty=true}
 const turno45=turnout;turnout=function(...a){const n=turno45(...a);return enf45()&&!yard()?Math.min(s.flock,Math.round(n*1.12)):n}
 
 /* ---------- Os fiéis vêm enfeitar ---------- */

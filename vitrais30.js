@@ -8,7 +8,7 @@ function repinta30(){
  if(!mudou)return
  dirty=true;if(studio)render11();else if(room&&!cinema)rebuild()
 }
-atlas30.onload=()=>repinta30();atlas30.src='vitrais30.webp'
+atlas30.onload=()=>repinta30();atlas30.src='arte48-5.webp'
 function foto30(id){
  let f=fotos30.get(id);if(f)return f.c
  f={c:null};fotos30.set(id,f)
@@ -47,7 +47,7 @@ function painel30(g,fonte,x,y,w,h,ouro,arco=true){
  g.save();via(0);g.clip();const [im,sx,sy,sw,sh]=fonte,k=Math.min(sw/w,sh/h),a=w*k,b=h*k;g.drawImage(im,sx+(sw-a)/2,sy+Math.min(sh-b,(sh-b)*.2),a,b,x,y,w,h);g.restore()
  via(4);g.lineWidth=8;g.strokeStyle=ouro;g.stroke();for(const f of [0,8]){via(f);g.lineWidth=2.6;g.strokeStyle=chumbo19;g.stroke()}
 }
-const cena30v=i=>[atlas30,i%5*360+2,(i/5|0)*450+2,356,446]
+const cena30v=i=>{const w=atlas30.naturalWidth/4,h=atlas30.naturalHeight/4;return [atlas30,i%4*w+5,Math.floor(i/4)*h+5,w-10,h-10]}
 const tom30=(c,q)=>'#'+new T.Color(c).lerp(new T.Color(q>0?'#ffffff':'#1c1410'),Math.abs(q)).getHexString()
 // Pomba do Espírito Santo, de asas abertas, descendo. Pena por pena. Cabe num círculo de raio 40.
 function pomba30(g,fio=1){
@@ -73,7 +73,7 @@ pintaVitral19=function(g,W,H,desenho,cores,i){
  const q=W/(desenho?6:4.5),a=q*1.35
  for(let y=-1;y<H/(a/2)+2;y++)for(let x=-1;x<9;x++){
  const X=x*q+(y%2?q/2:0),Y=y*a/2,v=rnd(x,y);g.beginPath();g.moveTo(X,Y-a/2);g.lineTo(X+q/2,Y);g.lineTo(X,Y+a/2);g.lineTo(X-q/2,Y);g.closePath()
- g.fillStyle=tom30(v<.62?palido:v<.84?claro:desenho?claro:v<.93?medio:ouro,(rnd(y,x+7)-.5)*.16);g.fill();linha(2)
+ g.fillStyle=tom30(desenho&&desenho!==6?(v<.52?fundo:v<.81?medio:v<.93?ouro:'#913d35'):v<.62?palido:v<.84?claro:v<.93?medio:ouro,(rnd(y,x+7)-.5)*.32);g.fill();linha(desenho?4:2)
  if(!desenho||v>.3){const e=q*.1;g.fillStyle='rgba(122,92,48,.42)';for(let k=0;k<4;k++){g.beginPath();g.ellipse(X+Math.cos(k*Math.PI/2)*e,Y+Math.sin(k*Math.PI/2)*e*1.2,e*.72,e*.72,0,0,7);g.fill()}}
  }
  const o=W*.105,util=W-2*o-W*.09,x0=(W-util)/2,base=H-o-W*.05
@@ -84,9 +84,16 @@ pintaVitral19=function(g,W,H,desenho,cores,i){
  if(desenho===1||desenho===2){
  const r=util*.46,n=Math.max(1,Math.floor((H-W*.35)/(r*2.35)));for(let k=0;k<n;k++){const y=H*.53+(k-(n-1)/2)*r*2.35;desenho===1?cruz(cx,y,r):flor(cx,y,r)}
  }
- if(desenho===3||desenho>4){
+ if((desenho===3||desenho===5)&&atlas30.naturalWidth){
+ const n=desenho===5?9+i%7:i%9,l=W*.815,h=Math.min(l*1.53,H-W*.32),t=Math.max(.135*W,(H-h)*.53)
+ if(t>.48*W)flor(cx,t*.58,Math.min(t*.38,.26*W),10)
+ g.drawImage(...cena30v(n),cx-l/2,t,l,h)
+ for(const j of [t,t+h]){g.fillStyle=chumbo19;g.fillRect(o,j-7,W-o*2,14);g.fillStyle=ouro;g.fillRect(o,j-3,W-o*2,6)}
+ const r=H-o-t-h
+ if(r>W*.33)for(let b=-1;b<=1;b++)flor(cx+b*W*.25,t+h+r*.56,W*(b?.086:.12))
+ }else if(desenho===3||desenho>4){
  const meu=desenho===6,lista=minhas30(),im=meu?lista.length?foto30(lista[i%lista.length]):null:atlas30.naturalWidth?atlas30:null
- const n=desenho===5?9+i%4:i%9,faixa=meu?0:W*.135,topo=W*.2,alt=Math.min(util*(desenho===5?1.24:1.42),base-faixa-topo),y=Math.max(topo,(base-faixa-alt)*(H>W*2.2?.56:.9))
+ const n=desenho===5?9+i%7:i%9,faixa=meu?0:W*.135,topo=W*.2,alt=Math.min(util*(desenho===5?1.24:1.42),base-faixa-topo),y=Math.max(topo,(base-faixa-alt)*(H>W*2.2?.56:.9))
  if(im){
  painel30(g,meu?[im,0,0,im.width,im.height]:cena30v(n),x0,y,util,alt,ouro)
  if(faixa){const Y=y+alt+W*.05;g.fillStyle=palido;g.fillRect(x0-6,Y,util+12,faixa*.8);g.strokeStyle=chumbo19;g.lineWidth=2.6;g.strokeRect(x0-6,Y,util+12,faixa*.8);g.fillStyle='#4a3218';g.textAlign='center';g.textBaseline='middle';g.font='600 '+W*.078+'px Georgia,serif';g.fillText(letreiro30[n],cx,Y+faixa*.43,util)}
@@ -132,7 +139,7 @@ const pontoV30=new V()
 function lugar30(x,z){pontoV30.set(x,0,z);if(transform12)pontoV30.applyMatrix4(transform12);return Math.round(pontoV30.x)+':'+Math.round(pontoV30.z)}
 vitral19=function(w,H,i=0,d=taste()){
  if((d.pattern||0)>2||typeof i==='string'){if(!ordem30.has(i))ordem30.set(i,ordem30.size);i=ordem30.get(i)}
- const pal=Math.min(paleta19.length-1,d.glass||0),des=Math.min(6,d.pattern||0),voltas=des===3?9:des===5?4:8,q=des===6?((+i%(minhas30().length||1))+(minhas30().length||1))%(minhas30().length||1):des>2?((i%voltas)+voltas)%voltas:0,raz=Math.round((H+w/2)/w*8)/8,W=256
+ const pal=Math.min(paleta19.length-1,d.glass||0),des=Math.min(6,d.pattern||0),voltas=des===3?9:des===5?7:8,q=des===6?((+i%(minhas30().length||1))+(minhas30().length||1))%(minhas30().length||1):des>2?((i%voltas)+voltas)%voltas:0,raz=Math.round((H+w/2)/w*8)/8,W=384
  return texVidro19([des,pal,q,raz].join()+(des===6&&minhas30().length?'@'+minhas30()[q]:''),W,Math.round(W*raz),g=>pintaVitral19(g,W,Math.round(W*raz),des,paleta19[pal],q))
 }
 // Bandeira da porta: meio círculo inteiro de vidro, sem madeira na frente do desenho.
@@ -143,7 +150,7 @@ function bandeira30(b,pal){
  g.lineJoin='round';g.fillStyle=fundo;g.fillRect(0,0,640,320)
  const n=18;for(let i=0;i<n;i++){const a=Math.PI*(1+i/n),c=Math.PI*(1+(i+1)/n);g.beginPath();g.arc(320,320,316,a,c);g.arc(320,320,270,c,a,true);g.closePath();g.fillStyle=tom30(i%2?fundo:medio,-.06);g.fill();L(3);const m=(a+c)/2;g.save();g.translate(320+293*Math.cos(m),320+293*Math.sin(m));g.rotate(m);const p=i%2?new Path2D('M-9 0L0 -9L9 0L0 9Z'):new Path2D('M0 -19Q15 0 0 19Q-15 0 0 -19Z');g.fillStyle=i%2?ouro:palido;g.fill(p);g.lineWidth=2;g.strokeStyle=chumbo19;g.stroke(p);g.restore()}
  const im=b===4?atlas30.naturalWidth&&atlas30:b===5?id&&foto30(id):null
- if(im){g.save();g.beginPath();g.arc(320,320,266,Math.PI,0);g.closePath();g.clip();if(b===4)g.drawImage(im,1080+30,945,660,354,320-266*1.02,320-285,532*1.02,285);else{const k=Math.max(532/im.width,266/im.height);g.drawImage(im,320-im.width*k/2,54-Math.max(0,im.height*k-266)*.22,im.width*k,im.height*k)}g.restore();arco(268,null,5);return}
+ if(im){g.save();g.beginPath();g.arc(320,320,266,Math.PI,0);g.closePath();g.clip();if(b===4){const [_,x,y,w,h]=cena30v(13);g.drawImage(im,x,y+.26*h,w,h*.45,54,42,532,281)}else{const k=Math.max(532/im.width,266/im.height);g.drawImage(im,320-im.width*k/2,54-Math.max(0,im.height*k-266)*.22,im.width*k,im.height*k)}g.restore();arco(268,null,5);return}
  const raios=16;for(let i=0;i<raios;i++){const a=Math.PI*(1+i/raios),c=Math.PI*(1+(i+1)/raios);g.beginPath();g.moveTo(320,320);g.arc(320,320,268,a,c);g.closePath();g.fillStyle=tom30(i%2?palido:b?claro:medio,(i%3-1)*.05);g.fill();L(3)}
  arco(268,null,5)
  if(b===0||b===3){for(const [r,c] of [[176,null],[112,grad(ouro,112)],[92,grad(palido,92)],[40,grad(medio,40)]])arco(r,c,3.6);for(let i=0;i<8;i++){const a=Math.PI*(1+(i+.5)/8);g.beginPath();g.arc(320+222*Math.cos(a),320+222*Math.sin(a),17,0,7);g.fillStyle=i%2?ouro:fundo;g.fill();L(3)}return}

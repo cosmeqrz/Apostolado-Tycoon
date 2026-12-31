@@ -1,3 +1,5 @@
+// Um toque dado enquanto o jogo ainda está abrindo não faz nada.
+const cenaP48=()=>{try{return cena36()}catch(e){return true}}
 const game=$('#view'),ray=new T.Raycaster(),keys=new Set(),fingers=new Map()
 
 let entered=false,drag=false,down,lastDist,moved=false,goal=null,prev=0,frame=0,walkTime=0,marker
@@ -10,7 +12,7 @@ function home(){if(yard()){panX=0;panZ=-.5;span=base43z()*lente43('quintal').k;d
 
 function lens(f){const [a,b]=limite43();span=clamp(span*f,a,b);if(!conv43)lente43(lugar43()).k=span/base43z();dirty=true}
 
-function camera(){if(cinema||studio)return;if(cam.zoom!==1&&!cena36())solta36();cam.near=.1;
+function camera(){if(cinema||studio)return;if(cam.zoom!==1&&!cenaP48())solta36();cam.near=.1;
 
  let ratio=innerWidth/innerHeight,w=span*Math.min(1,ratio*1.32),h=w/ratio
 
@@ -173,7 +175,7 @@ function begin(a){
 
  if(!s.own)return offer()
 
- if(a.type==='estacionamento'&&!unlocked(3))return modal('Estacionamento',card('Nível 3','Atinja 360 XP para liberar as quatro vagas.'))
+ if(a.type==='estacionamento'&&!unlocked(3))return modal('Estacionamento',card('Nível 3','Atinja 360 de zelo para liberar as quatro vagas.'))
  if(a.id<0&&!s.stock[a.type]&&!canPay(defs[a.type][3]))return modal('Caixa insuficiente',card(defs[a.type][0],cash(defs[a.type][3])+' • saldo '+cash(s.funds))+btn('Arrecadar fundos',funds))
 
  D.close();panel.hidden=true;tool=true;edit={...a};dest=[];goal=null
@@ -280,7 +282,7 @@ function tap(x,y){if(chapter()&&yard()){let p=groundAt(x,y);if(p.z< -1.5&&Math.a
 
 function pinch(){let [a,b]=fingers.values();return Math.hypot(a.x-b.x,a.y-b.y)}
 
-game.onpointerdown=e=>{game.setPointerCapture(e.pointerId);if(e.isPrimary)fingers.clear();fingers.set(e.pointerId,e);if(cena36()){drag=true;return}down=e;drag=fingers.size>1;if(drag)lastDist=pinch();moved=edit&&!drag&&Math.hypot(groundAt(e.x,e.y).x-edit.x,groundAt(e.x,e.y).z-edit.z)<Math.max(2,...size(edit))}
+game.onpointerdown=e=>{game.setPointerCapture(e.pointerId);if(e.isPrimary)fingers.clear();fingers.set(e.pointerId,e);if(cenaP48()){drag=true;return}down=e;drag=fingers.size>1;if(drag)lastDist=pinch();moved=edit&&!drag&&Math.hypot(groundAt(e.x,e.y).x-edit.x,groundAt(e.x,e.y).z-edit.z)<Math.max(2,...size(edit))}
 
 game.onpointermove=e=>{
 
@@ -288,7 +290,7 @@ game.onpointermove=e=>{
 
  fingers.set(e.pointerId,e)
 
- if(cena36())return gesto36(e,old)
+ if(cenaP48())return gesto36(e,old)
 
  if(fingers.size===2)return pinca36(e,old)
 
@@ -304,7 +306,7 @@ game.onpointerup=e=>{fingers.delete(e.pointerId);if(!drag&&e.button===0)tap(e.x,
 
 game.onpointercancel=e=>fingers.delete(e.pointerId)
 
-game.onwheel=e=>{e.preventDefault();if(cena36())return lupa36(Math.exp(-e.deltaY*.001),e.x,e.y);let p=groundAt(e.x,e.y);lens(Math.exp(e.deltaY*.001));camera();let d=p.sub(groundAt(e.x,e.y));position(panX+d.x,panZ+d.z)}
+game.onwheel=e=>{e.preventDefault();if(cenaP48())return lupa36(Math.exp(-e.deltaY*.001),e.x,e.y);let p=groundAt(e.x,e.y);lens(Math.exp(e.deltaY*.001));camera();let d=p.sub(groundAt(e.x,e.y));position(panX+d.x,panZ+d.z)}
 
 window.onkeydown=e=>{if(workshopActive||D.open||$('#lab10')?.open||document.body.classList.contains('hudless'))return;keys.add(e.code);if(e.repeat)return
 

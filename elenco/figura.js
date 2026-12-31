@@ -90,25 +90,30 @@ function rostoDe(p){
  const frente=y=>tabela(cranio,nivel(y),2),nuca=y=>tabela(cranio,nivel(y),3)
  // Planos do rosto em metros. O perfil nasal faz parte da mesma pele da testa ao lábio.
  const id=E.hash(p.seed),traço=n=>((id>>>n)&31)/31-.5,kid=p.crianca?1:0
- const ponta=-.025+.009*traço(17)+.004*kid,ala=.0108+.005*traço(8)-.0015*kid
- const altura=.0176+.006*traço(13)-.0025*fem-.004*kid
+ const ponta=-.025+.012*traço(17)+.004*kid,ala=.0118+.006*traço(8)-.0015*kid
+ const altura=.0212+.0083*traço(13)-.0025*fem-.004*kid
  const olho=.031+.006*traço(2),orbita=.0058+.002*traço(21)-.0012*kid
  const relevo=(x,y)=>{
   const a=abs(x)
   if(y>.075)return 0
   let r=(.0048-.002*fem-.001*kid)*gauss(a,y,olho,.024,.024,.011)
     -orbita*gauss(a,y,olho,.006,.021,.012)
-    +(.0037+.41*maca)*gauss(a,y,.043,-.016+.006*traço(9),.017,.016)
-    -(.0028+.003*velho-.002*kid)*gauss(a,y,.045,-.048,.012,.021)
+    +(.0053+.51*maca+.002*kid+.002*traço(19))*gauss(a,y,.042,-.018+.008*traço(9),.019,.016)
+    +(.0015+.002*kid+.001*fem)*gauss(a,y,.033,-.035,.018,.02)
+    -(.0013+.0018*velho)*gauss(a,y,.033,-.008,.018,.0037)
+    +.0018*gauss(a,y,.050,-.072,.012,.009)
+    -(.0038+.003*velho-.003*kid)*gauss(a,y,.045,-.048,.012,.021)
     +(.0031+.0018*traço(4))*gauss(a,y,0,-.053,.025,.016)
     +(.0045+queixo*.65)*gauss(a,y,0,-.091,.022,.014)
     -.0019*gauss(a,y,0,-.071,.019,.006)
   if(a>.031||y>.048||y<-.068)return r
   const v=faixa(.032,ponta,y),base=faixa(ponta-.016,ponta+.001,y)
-  const ponte=(.0025+.0105*v+.0018*traço(23))*faixa(.038,.012,y)*base
+  const ponte=(.0027+.0117*v+.0037*traço(23)+.0048*traço(9)*sin(PI*v))*faixa(.038,.012,y)*base
   r+=ponte*gauss(a,0,0,0,.0095-.0017*sin(v*PI)+.002*traço(3),1)
     +(altura-.011)*gauss(a,y,0,ponta,.0083,.0087)
-    +.0075*gauss(a,y,ala,ponta-.003,.0056,.0056)
+    +.0082*gauss(a,y,ala,ponta-.002,.0057,.0058)
+    -.00165*gauss(a,y,ala+.005,ponta,.003,.0055)
+    +.0021*gauss(a,y,0,ponta-.008,.003,.0043)
     -.0025*gauss(a,y,ala*.76,ponta-.006,.0038,.0027)
     +.0008*gauss(a,y,.0036,-.041,.0027,.006)
     -.00045*gauss(a,y,0,-.041,.002,.005)
@@ -124,13 +129,13 @@ function chapeu3(G,p,F){
  else{const bo=cor(['#3c4350','#5a4636','#47503f','#4a3a45'][E.hash(p.seed)%4]);G.grade(8,24,(u,v,o)=>{const q=[[.001,.139],[.045,.14],[.082,.128],[.099,.108],[.098,.091],[.084,.077],[.079,.064],[.076,.063]][Math.round(v*7)],t=u*TAU;o[0]=q[0]*sin(t)*.92;o[1]=q[1]*F.alto+.014*cos(t)*-1*faixa(.06,.1,q[0])-.002;o[2]=q[0]*cos(t)*1.16-.002},(u,v)=>tom(bo,.86+.2*(.5+.5*sin(u*50))),null,true);G.grade(4,12,(u,v,o)=>{const t=(u*2-1)*.95,r=.093+v*.034;o[0]=r*sin(t)*.9;o[1]=.063*F.alto-v*.012;o[2]=r*cos(t)*1.1},tom(bo,.72))}
 }
 function cabeca(p,{chapeu=true,det=1,semOlhos=false,veu=false}={}){
- const G=new Malha(2600),F=rostoDe(p),pele=cor(db.pele[p.pele]),fio=cor(db.fios[p.fios]),{fem,velho}=F,C=det?84:46,R=det?76:40
+ const G=new Malha(2600),F=rostoDe(p),pele=cor(db.pele[p.pele]),fio=cor(db.fios[p.fios]),{fem,velho}=F,C=det?110:56,R=det?95:49
  const rubor=misto(pele,cor('#b5483c'),.34),sombra=tom(pele,.66),rala=misto(pele,fio,.42),estilo=p.cabelo
  const casca=(t,y,e,o)=>{const w=F.larg(y),c=cos(t);o[0]=sin(t)*(w+e);o[1]=y;o[2]=c>0?F.z(sin(t)*w,y,w)+e*c:c*(F.nuca(y)+e)}
- const giro=u=>{const t=u*TAU-PI;return t-.54*sin(t)}
+ const giro=u=>{const t=u*TAU-PI;return t-.42*sin(t)}
  // Mais amostras no terço médio, sem aumentar a resolução da nuca ou do cabelo.
  const altoY=v=>tabela([[0,.1185],[.19,.047],[.36,.013],[.54,-.018],[.69,-.037],[.82,-.061],[1,-.109]],v,1)*F.alto
- const meridiano=u=>{const a=u*2-1;return a*(.57+1.46*abs(a)+(PI-2.03)*a*a)}
+ const meridiano=u=>{const a=u*2-1;return a*(.51+1.62*abs(a)+(PI-2.13)*a*a)}
  // A mandíbula vira para dentro e encontra o pescoço sem um aro horizontal.
  const mandibula=(u,v,o)=>{
   const t=meridiano(u),y=altoY(v),a=faixa(-.083,-.109,y/F.alto)
@@ -145,8 +150,9 @@ function cabeca(p,{chapeu=true,det=1,semOlhos=false,veu=false}={}){
  const barbaCor=p.barba===2||p.barba===3||p.barba===4
  G.grade(R,C,mandibula,(u,v,o)=>{
  const [x,y,z]=o,a=abs(x);if(z<0)return tom(pele,.93)
- let c=misto(pele,rubor,(.57+.18*fem)*gauss(a,y,.041,-.028,.017,.016)+.18*gauss(a,y,0,-.02,.012,.014))
+ let c=misto(pele,rubor,(.49+.17*fem)*gauss(a,y,.041,-.024,.021,.017)+.18*gauss(a,y,0,-.02,.012,.014))
  c=misto(c,sombra,.34*gauss(a,y,.031,.012,.017,.01)+.22*gauss(a,y,0,-.112,.05,.012)+.22*velho*(gauss(a,y,.033,-.008,.014,.004)+gauss(a,y,.029,-.043,.006,.018)))
+ c=tom(c,1+.067*gauss(a,y,.043,-.015,.018,.009)-(.102+.07*velho)*gauss(a,y,.045,-.047,.013,.021)+.06*gauss(a,y,0,-.023,.005,.012))
  const sulco=a-.015+.39*(y+.026)
  c=tom(c,1-(.05+.195*velho)*gauss(sulco,y,0,-.041,.0038,.019)-(.06+.11*velho)*gauss(a,y,.033,-.007,.014,.003)-.13*gauss(a,y,.039,.018,.024,.007)-.095*gauss(a,y,.024,-.051,.004,.005))
  const dy=y-F.ponta
@@ -163,30 +169,40 @@ function cabeca(p,{chapeu=true,det=1,semOlhos=false,veu=false}={}){
  for(const j of [-1,1]){
  // Abertura pequena, rente ao plano inferior da asa nasal.
  G.grade(3,det?12:7,(u,v,o)=>{
-  const t=u*2-1,x=j*F.ala*(.80+.30*t),y=F.ponta-.0064+.0015*t+(v-.5)*.0022*(1-t*t)
+  const t=u*2-1,x=j*F.ala*(.78+.31*t),y=F.ponta-.0061+.0015*t+(v-.5)*.00295*(1-t*t)
   o[0]=x;o[1]=y;o[2]=F.z(x,y)+.00065
  },(u,v)=>tom(misto(pele,rubor,.21),.25+.48*(u*2-1)**2))
  // Hélice, concha e lóbulo numa única superfície, com borda dobrada.
- const ear=F.larg(0)-.003
+ const ear=F.larg(0)-.002+.004*varia(6)
  G.grade(det?24:12,det?32:16,(u,v,o)=>{
   // O eixo da concha aponta para fora e um pouco para a frente.
   const a=u*TAU,r=sin(PI*v),k=r*sin(a),l=r*cos(a)
-  const b=.015*l*(1+.25*k)+.004*k
+  const b=(.016+.003*varia(2))*l*(1+.25*k)+.004*k
   const sulco=gauss(r,0,.65,0,.127,1),helix=gauss(r,0,.88,0,.106,1)
   const cav=gauss(l,k,-.17,-.04,.37,.43),trago=gauss(l,k,-.55,-.08,.18,.19)
   const dobra=gauss(l-.18*k,k,.24,.06,.14,.54)+.72*gauss(l+.66*k,k,.27,.39,.14,.23)
   const h=.010*cos(PI*v)+(v<.5?.005*helix-.0018*sulco-.006*cav+.0035*dobra+.004*trago:0)
   o[0]=j*(ear+.005+.48*b+.86*h+.002*k)
-  o[1]=-.006+.027*k*F.alto
+  o[1]=-.006+(.029+.004*velho+.004*varia(3))*k*F.alto
   o[2]=.002-.86*b+.51*h-.002*k
  },(u,v)=>{
   const r=sin(PI*v),l=r*cos(u*TAU),k=r*sin(u*TAU)
   return tom(misto(pele,rubor,.32),v<.5?.96-.46*gauss(l,k,-.16,-.01,.39,.43)-.18*gauss(r,0,.65,0,.14,1)+.09*gauss(r,0,.89,0,.14,1):.78)
  },null,true)
+ // Contorno enrolado da hélice e junção do lóbulo com a mandíbula.
+ if(det){
+ const arco=[]
+ for(let a=-1.19;a<3.41;a+=.2){
+ const l=.91*sin(a),k=.91*cos(a),b=(.016+.003*varia(2))*l*(1+.25*k)+.004*k
+ arco.push([j*(ear+.012+.48*b+.002*k),-.006+(.029+.004*velho+.004*varia(3))*k*F.alto,.006-.86*b-.002*k])
+ }
+ G.tubo(arco,v=>{const e=.0008+.0017*sin(PI*v);return [e,e]},22,7,(u,v)=>tom(misto(pele,rubor,.25),.82+.22*sin(v*PI)),null,[1,0,0])
+ G.esfera([j*(ear+.005),-.027-.003*velho,.008],[.007,.009+.003*velho,.008],9,12,misto(pele,rubor,.22))
+ }
  // Arco da sobrancelha, com ponta fina e início mais cheio.
  const esp=(fem?.0025:.0039)*(1+.43*varia(3))
  G.grade(4,16,(u,v,o)=>{
- const x=mix(F.olho-.019,F.olho+.023,u),y=.0188+(.004+.005*varia(12)+.001*fem)*sin(u*2.98)-u*(.003+.006*varia(7))+.006*varia(15)+j*.0007+(1-2*v)*esp*(.1+.9*sin((u*.84+.155)*PI)**.65)*(1-u*.4)
+ const x=mix(F.olho-.019,F.olho+.023,u),y=.0188+(.005+.005*varia(12)+.001*fem)*sin(u*2.98)-u*(.003+.006*varia(7))+.006*varia(15)+j*.0007+(1-2*v)*esp*(.1+.9*sin((u*.84+.155)*PI)**.65)*(1-u*.4)
  o[0]=j*x;o[1]=y;o[2]=F.z(x,y)+.0016+.0008*sin(v*PI)
  },(u,v)=>misto(misto(fio,cor('#35241e'),.32),pele,.09+.2*u+.09*sin(u*38+v*3)))
  }
@@ -217,17 +233,17 @@ function cabeca(p,{chapeu=true,det=1,semOlhos=false,veu=false}={}){
  }
  const labio=misto(pele,cor(fem?'#a13b3e':'#934339'),fem?.52:.39)
  const sorriso=(p.sorriso??.0027)+.006*varia(20)-velho*.001
- const abertura=max(0,(sorriso-.007)*1.47),largura=.0265+.008*varia(0)+abertura*.24
+ const abertura=max(0,(sorriso-.008)*1.15),largura=.0265+.008*varia(0)+abertura*.24
  const boca=(u,v,o,j)=>{
  const t=u*2-1,a=abs(t),x=t*largura,b=1-t*t
  const cont=(j>0?.0034+.0019*gauss(a,0,.27,0,.18,1):.0061)*(1+.48*varia(11))
- const dy=-.054+.004*varia(17)+t*t*sorriso+t*.0024*varia(24)+.00036*cos(t*7)-.00042*sin(a*PI)
+ const dy=-.054+.004*varia(17)+(t*t*.74+abs(t)**1.4*.26)*sorriso+t*.0024*varia(24)+.00036*cos(t*7)-.00042*sin(a*PI)
  const curva=abertura*(1-a**2.4)
  const y=dy+(j?j*(curva*.5+v*b*cont*(1+fem*.22)):(.5-v)*curva)
  o[0]=x;o[1]=y;o[2]=F.z(x,y)+.0018+(j?-.0014*v+.0022*b*sin(v*PI):-.0004)
  }
  if(abertura)G.grade(7,26,(u,v,o)=>boca(u,v,o,0),(u,v)=>abs(u-.5)<.415&&v<.75?tom(cor('#ffe8cc'),.79-.32*(u*2-1)**2):tom(labio,.22))
- for(const j of [-1,1])G.grade(6,det?26:14,(u,v,o)=>boca(u,v,o,j),(u,v)=>misto(tom(labio,v===0?.36:j>0?.79:1.04),pele,v**4))
+ for(const j of [-1,1])G.grade(6,det?26:14,(u,v,o)=>boca(u,v,o,j),(u,v)=>misto(tom(labio,v===0?.42:j>0?.78:1.04),pele,v**4))
  if(!semOlhos)olhos(G,p,F,det)
  // Cabelo: camada por cima do crânio, com a linha própria de cada corte.
  const semente=(E.hash(p.seed)%97)*.31,cach=estilo===5||estilo===1||estilo===12
@@ -240,11 +256,11 @@ function cabeca(p,{chapeu=true,det=1,semOlhos=false,veu=false}={}){
  const mecha=(t,y,o)=>{
  const fluxo=t+.23*sin(t*2+semente)*y*16+y*(estilo===6?-1.7:1.85)
  const n=.5+.5*sin(fluxo*33+semente+sin(t*6+semente)*2)
- let c=tom(fio,.78+.44*n+.13*cos(12*t-y*32)+.08*sin(55*fluxo))
+ let c=tom(fio,.78+.48*n+.13*cos(12*t-y*32)+.08*sin(55*fluxo))
  c=misto(c,cor('#e1c1a3'),.034*gauss(y,0,.084+.013*cos(t*2),0,.016,1));if(estilo===7&&abs(t)>.9&&abs(t)<1.9)c=misto(c,cor('#c3beb2'),.65);return c}
  const calvo=estilo===4,curto=!fem&&!cach
  // As linhas da grade terminam exatamente na borda do cabelo, por isso o contorno fica limpo.
- G.grade(det?29:14,C,(u,v,o)=>{
+ G.grade(det?36:15,C,(u,v,o)=>{
  const t=giro(u),a=abs(t),fim=linha(t),alto=calvo?mix(.05,.066,faixa(1,2.6,a))*F.alto:.1187*F.alto,y=mix(alto,calvo&&a<1.05?alto-.004:fim,calvo?v**.8:v**1.35)
  let e=espes*sin(min(1,(1-v)*4.2)*PI/2)*(calvo?sin(min(1,v*5)*PI/2)*faixa(.85,1.25,a):1)
  if(curto)e*=1-.5*faixa(.95,1.45,a)*faixa(.075,.03,y)
@@ -263,7 +279,7 @@ function cabeca(p,{chapeu=true,det=1,semOlhos=false,veu=false}={}){
  const t0=lado*(cach?-.99+k*.315:-.71+k*.096)
  G.grade(12,7,(u,v,o)=>{
  const a=u*PI,t=t0+lado*(v*(cach?.24:.92+k*.105)+(u-.5)*(cach?.45:.37)*(1-v**3)),y=mix(.104-k*.004,linha(t)-(cach?.007+.005*sin(k*4+semente):.0035),v)-.007*sin(v*PI)
- const d=espes*(.08+sin(a)*1.32)*sin(PI*v)**.74-.0009
+ const d=espes*(.08+sin(a)*1.56)*sin(PI*v)**.74-.0009
  casca(t,y,d,o)
  },(u,v)=>tom(fio,.74+.52*sin(u*PI)+.15*k/5-.14*v))
  }
@@ -314,9 +330,9 @@ function cabeca(p,{chapeu=true,det=1,semOlhos=false,veu=false}={}){
 function olhos(G,p,F,det=1){
  const iris=cor(db.olhos[p.olhos]),br=cor('#fffbf5'),preto=cor('#1d1414'),pele=cor(db.pele[p.pele]),fem=p.mulher,cil=misto(cor('#291c19'),pele,fem?.03:.105)
  const seed=E.hash(p.seed),tipo=k=>((seed>>>k)&31)/31-.5
- const L=.0146+.0026*tipo(11)+(p.crianca?.0007:0)
- const A=max(.0034,.0051-(p.sorriso||0)*.085+.0019*tipo(17)+(fem?.0003:0)-F.velho*.0008)
- const rio=.00655+.0008*tipo(5)+(p.crianca?.00065:0)
+ const L=.015+.0027*tipo(11)+(p.crianca?.0007:0)
+ const A=max(.0045,.0062-(p.sorriso||0)*.065+.00155*tipo(17)+(fem?.0003:0)-F.velho*.0008)
+ const rio=.00685+.0008*tipo(5)+(p.crianca?.00065:0)
  for(const j of [-1,1]){
   const X=j*F.olho,Y=.004+.002*tipo(16)+j*.00025
   const canto=t=>.0011*t+.0018*tipo(7)*t
@@ -327,7 +343,7 @@ function olhos(G,p,F,det=1){
   }
   const n=det?22:12
   G.grade(7,n,(u,v,o)=>{const t=u*2-1;olho(t,mix(borda(t,1),borda(t,-1),v),0,o)},
-   (u,v)=>misto(tom(br,.76-.16*(2*u-1)**2-.23*(1-v)**3),pele,.48*faixa(.18,0,u)))
+   (u,v)=>misto(tom(br,.85-.16*(2*u-1)**2-.23*(1-v)**3),pele,.48*faixa(.18,0,u)))
   // A íris fica parcialmente escondida pelas pálpebras, inclusive ao sorrir.
   const pupila=(x,y,d,o)=>{
    const t=max(-.96,min(.96,j*(x+(p.olhar||0))/L))
@@ -479,14 +495,14 @@ function estampa(g,x,y,w,h,tipo,c){
  if(tipo===3)for(let i=0;i<w;i+=4){g.fillStyle='rgba(20,10,10,.12)';g.fillRect(x+i,y,1.3,h)}
 }
 function tecidoCivil(p){
- return guarda(['c',p.traje,p.tecido,p.base,p.gola,p.mulher,p.pele].join(),()=>textura(256,256,g=>{
- const c=db.tecido[p.tecido],b=db.base[p.base],t=p.traje,cx=128,branco='#f3ecdc',pele=db.pele[p.pele]
+ return guarda(['c',p.confraria,p.traje,p.tecido,p.base,p.gola,p.mulher,p.pele].join(),()=>textura(256,256,g=>{
+ const c=p.confraria==='filhas'?'#fffcf3':p.confraria==='mariana'?'#222b39':db.tecido[p.tecido],b=p.confraria==='mariana'?c:db.base[p.base],t=p.traje,cx=128,branco='#f3ecdc',pele=db.pele[p.pele]
  estampa(g,0,0,256,128,t===4?0:t,t===4?c:c)
  // Frente: aberturas, lapelas, botões e gola. A altura 0 é o pescoço e 128 é o quadril.
  const tri=(cor,y0,w0,y1)=>{g.fillStyle=cor;g.beginPath();g.moveTo(cx-w0,y0);g.lineTo(cx+w0,y0);g.lineTo(cx,y1);g.fill()},gravata=k=>{g.fillStyle=k;g.beginPath();g.moveTo(cx-3,17);g.lineTo(cx+3,17);g.lineTo(cx+5.5,78);g.lineTo(cx,86);g.lineTo(cx-5.5,78);g.fill();g.fillRect(cx-4,13,8,6)}
  const aberto=[2,4,8,9,3].includes(t),fundo=t===2||t===9?84:t===4?52:t===3?62:46
  if(aberto){
- tri(branco,0,t===4?17:20,fundo);if(!p.mulher&&(p.gola===1||t===2)&&t!==8)gravata(db.tecido[(p.tecido+5)%16])
+ tri(branco,0,t===4?17:20,fundo);if(!p.mulher&&(p.gola===1||t===2)&&t!==8)gravata(p.confraria==='mariana'?'#293754':db.tecido[(p.tecido+5)%16])
  g.strokeStyle=rgb(c,.6);g.lineWidth=1.4;g.beginPath();g.moveTo(cx,fundo);g.lineTo(cx,128);g.stroke()
  if(t===2||t===9)for(const j of [-1,1]){g.fillStyle=rgb(c,.84);g.beginPath();g.moveTo(cx+j*20,0);g.lineTo(cx+j*30,20);g.lineTo(cx+j*24,26);g.lineTo(cx+j*27,30);g.lineTo(cx,fundo);g.fill();g.strokeStyle=rgb(c,.55);g.lineWidth=1;g.stroke();g.fillStyle=rgb(c,.7);g.fillRect(cx+j*38-9,98,18,3)}
  if(t===8){g.fillStyle='#c9b98a';g.fillRect(cx-1,fundo,2,82);for(const j of [-1,1]){g.fillStyle=rgb(c,.72);g.fillRect(cx+j*34-8,72,16,2.5)}g.fillStyle=rgb(c,.7);g.fillRect(0,117,256,11)}
@@ -494,10 +510,10 @@ function tecidoCivil(p){
  }else{
  const gola=t===7||t===11;if(t===1||gola||t===6)tri(gola||t===6?pele:rgb(c,.5),0,gola?15:7,gola?21:22)
  if(!gola&&t!==6){g.fillStyle='rgba(20,10,10,.2)';g.fillRect(cx-4.5,0,1,t===1?24:128);g.fillRect(cx+4,0,1,t===1?24:128);for(let y=8;y<(t===1?24:124);y+=14){g.fillStyle='#fbf4e4';g.beginPath();g.arc(cx,y,1.5,0,7);g.fill()}}
- if(!p.mulher&&p.gola===1&&t!==1)gravata(db.tecido[(p.tecido+5)%16])
+ if(!p.mulher&&p.gola===1&&t!==1)gravata(p.confraria==='mariana'?'#293754':db.tecido[(p.tecido+5)%16])
  if(p.mulher&&p.gola===4&&gola)for(let i=-6;i<=6;i++){g.fillStyle='#f5efe0';g.beginPath();g.arc(cx+i*2.7,19-i*i*.42,1.4,0,7);g.fill()}
  if(p.gola===3){g.strokeStyle='#c9a24e';g.lineWidth=1;g.beginPath();g.moveTo(cx-13,0);g.lineTo(cx,30);g.lineTo(cx+13,0);g.stroke();g.fillStyle='#d9ae52';g.fillRect(cx-.9,29,2,8);g.fillRect(cx-2.7,31,5.6,1.8)}
- if(gola){g.fillStyle=rgb(c,.62);g.fillRect(0,74,256,7)}
+ if(gola){g.fillStyle=p.confraria==='filhas'?'#76a8d7':rgb(c,.62);g.fillRect(0,74,256,7)}
  if(t===0||t===5||t===10){g.fillStyle='#3c2a22';g.fillRect(0,121,256,7);g.fillStyle='#cfa85a';g.fillRect(cx-5,121,10,7)}
  }
  estampa(g,0,128,128,128,t,t===4?branco:c)

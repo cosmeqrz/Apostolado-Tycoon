@@ -68,7 +68,7 @@ function workshop(i){
  if(!ok)return
  spend(discount14(costs[i]));award(30,4,20);s.ch.rep++;const retorno=reforma26();if(ready())s.ch.from=s.day+1
  stagePlace(false,true)
- modal(ready()?'Santa Luzia está pronta':'Etapa concluída',retorno+card(title+' • '+cash(discount14(costs[i])),'+30 XP • +4 pontos dos fiéis'+(livre13()?'':' • −20 de energia'))+btn(ready()?'Abrir calendário':'Próxima etapa',ready()?planner:repair,'gold')+btn('Voltar à capela',()=>D.close(),''))
+ modal(ready()?'Santa Luzia está pronta':'Etapa concluída',retorno+card(title+' • '+cash(discount14(costs[i])),'+30 de zelo • +4 de estima dos fiéis'+(livre13()?'':' • −20 de energia'))+btn(ready()?'Abrir calendário':'Próxima etapa',ready()?planner:repair,'gold')+btn('Voltar à capela',()=>D.close(),''))
  }
  function touch(e){
  if(!can)return

@@ -143,10 +143,9 @@ function casa18(){
  }
  // Porta de duas folhas, de tábua, aberta para dentro da varanda.
  for(const j of [-1,1])B(j*.7,1.25,D+.03,.13,2.2,.12,moldura,true);B(0,2.39,D+.03,1.53,.14,.12,moldura,true)
- for(const j of [-1,1])local12(j*.62,0,D+.09,0,()=>{
- transform12.multiply(new T.Matrix4().makeRotationY(j<0?-2.05:Math.PI+2.05))
+ for(const j of [-1,1])local12(j*.62,0,D+.09,0,()=>folha48(j<0?-2.05:Math.PI+2.05,j<0?0:Math.PI,()=>{
  B(.3,1.23,0,.6,2.08,.055,porta,true);for(const v of [.62,1.62])B(.3,v,.036,.42,v<1?.7:.86,.025,shade18(porta),true);for(const v of [.62,1.62])B(.3,v,-.036,.42,v<1?.7:.86,.025,shade18(porta));O(.52,1.14,.06,.07,.07,.06,0xc7a558)
- })
+ }))
  B(0,.07,D+.5,2.1,.14,.86,0xb9ae99,true)
  B(0,h+H+.52,D+.3,.08,.86,.07,0x5b3d29,true);B(0,h+H+.66,D+.3,.5,.08,.07,0x5b3d29,true)
  if(r<2){

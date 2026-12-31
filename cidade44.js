@@ -10,7 +10,7 @@ function predio44(x,z,r,{w=5,d=4.4,h=2.7,cor=MURO44[0],barra,telha=TELHA44[0],po
  local12(0,.1,0,0,()=>porta12(px,d/2+.05,porta));B(px,.12,d/2+.55,1.7,.14,.8,0xb9ae99,true)
  tiles12(0,h+.1,0,w+.8,d+.9,sobe,telha,true)})
 }
-function casa44(x,z,r,i){predio44(x,z,r,{w:4.6,d:4,h:2.55,cor:MURO44[i%6],barra:PORTA44[(i*2+1)%5],telha:TELHA44[i%4],porta:PORTA44[i%5],jan:[-1.45,1.45]});local12(x,0,z,r,()=>{for(const j of [-1,1]){planter12(j*1.45,.3,2.35,1);}})}
+function casa44(x,z,r,i){predio44(x,z,r,{w:3.79,d:3.95,h:2.55,cor:MURO44[i%6],barra:PORTA44[(i*2+1)%5],telha:TELHA44[i%4],porta:PORTA44[i%5],jan:[-1.45,1.45]});local12(x,0,z,r,()=>{for(const j of [-1,1]){planter12(j*1.45,.3,2.35,1);}})}
 function igreja44(x,z,r,k=1){local12(x,0,z,r,()=>{
  const w=5.4*k,d=8.6*k,h=4.2*k;B(0,.1,0,w+1,.2,d+1,0xc8bca4,true);B(0,.25,d/2+.7,w*.7,.14,1,0xd4c9b2,true);B(0,h/2+.2,0,w,h,d,0xf4ecd8,true);B(0,.6,0,w+.06,.8,d+.06,0xd8b873)
  empena44(0,h+.2,d/2-.12,w,2*k,.26,0xf4ecd8);local12(0,h+.2,0,1,()=>tiles12(0,0,0,d+.3,w+.8,2*k,TELHA44[1]))
@@ -23,7 +23,7 @@ function arvore44(x,z,k){tree(x,z,k)}
 /* ---------- Lugares ---------- */
 // porta: onde o carro para. ponto: onde fica a placa com o nome.
 const LUG44={
- chacara:{n:()=>s.own?'Chácara Santa Luzia':'Casa da mãe',ic:'church',porta:[-17,-8.4],ponto:[-17,5.2,-15],bx:[-21.5,-21.5,-12,-9.6]},
+ chacara:{n:()=>s.own?'Chácara • '+padroeiro45().n:'Casa da mãe',ic:'church',porta:[-17,-8.4],ponto:[-17,5.2,-15],bx:[-21.5,-21.5,-12,-9.6]},
  escola:{n:()=>'Escola',ic:'book-open',porta:[14.5,-6],ponto:[14.5,6.6,-11.5],bx:[10.6,-21.5,21.5,-7.6]},
  hospital:{n:()=>'Santa Casa',ic:'hospital',porta:[15.8,7],ponto:[15.8,7,0],bx:[10.6,-4.4,21.5,5.4]},
  praca:{n:()=>'Praça',ic:'trees',porta:[2,7],ponto:[2,4.6,.4],bx:[-3.4,-4.4,7.4,5.4]},
@@ -53,9 +53,9 @@ function cidadeMonta44(){
  start();predio44(16,-.3,0,{w:9.2,d:5.6,h:4.8,alto:1,cor:0xf0f0ea,barra:0x9fbfc4,telha:TELHA44[2],porta:0x6f9aa0,jan:[-3.6,-1.9,1.9,3.6]});B(16,5.35,2.62,1.7,1.7,.14,0xfaf7ee,true);B(16,5.35,2.72,.36,1.2,.08,0xb03a34);B(16,5.35,2.72,1.2,.36,.08,0xb03a34);for(const j of [-1,1])for(let i=0;i<2;i++)hedge(16+j*(2+i*1.9),4.4,.75);bake()
  // Praça: fonte, coreto, cruzeiro e bancos.
  start();B(2,.04,.5,10.4,.06,9.4,0xb9c07a,true);for(const [w,d] of [[10.4,1.3],[1.3,9.4]])B(2,.075,.5,w,.04,d,0xdac9a2);C(2,.09,.5,5.2,.05,5.2,0xdac9a2)
- C(2,.3,.5,3,.5,3,0xcfc6b2,true);C(2,.53,.5,2.6,.08,2.6,0x7fb4c4);C(2,.95,.5,.34,1,.34,0xcfc6b2,true);C(2,1.45,.5,1.3,.16,1.3,0xcfc6b2,true);C(2,1.54,.5,1.1,.04,1.1,0x9fd0dc);C(2,1.85,.5,.2,.6,.2,0xcfc6b2);O(2,2.2,.5,.3,.36,.3,0xcfc6b2,true)
+ Vale48.fonte()
  cruzeiro23(-1.7,-2.6,1);C(5.7,.25,-2.4,2.8,.4,2.8,0xd8c9ac,true);for(let i=0;i<6;i++){const a=i*1.047;C(5.7+Math.cos(a)*1.2,1.4,-2.4+Math.sin(a)*1.2,.1,2,.1,0x7a3b32)}cone(5.7,2.9,-2.4,3.4,1.1,3.4,TELHA44[1],true)
- for(const [x,z,k] of [[-2.3,4,.9],[6.4,4.2,.95],[-2.4,.7,.7],[6.6,1,.75],[2,-3.6,.8]])tree(x,z,k);for(const [x,z] of [[-.4,2.8],[4.4,2.8],[-.4,-1.8],[4,-1.4]]){B(x,.45,z,1.3,.08,.42,0x8a5a35,true);B(x,.72,z-.2,1.3,.34,.06,0x8a5a35,true);for(const j of [-1,1])B(x+j*.5,.22,z,.07,.44,.36,0x3a3a3a)}bake()
+ for(const [x,z,k] of [[-2.3,4,.9],[6.4,4.2,.95],[-2.4,.7,.7],[6.6,1,.75],[2,-3.6,.8]])tree(x,z,k);for(const [x,z] of [[-.4,2.8],[4.4,2.8],[-.4,-1.8],[4,-1.4]])Vale48.banco(x,z);bake()
  // Mercado, de frente para a rua.
  start();predio44(1.6,12.6,3,{w:7,d:6,h:3,cor:0xe9c9a0,barra:0x4a7a4a,telha:TELHA44[0],porta:0x4a7a4a,jan:[-2.3,2.3],px:0});local12(-1.4,0,12.6,3,()=>{for(let i=0;i<14;i++)B(-3.2+i*.49,2.75,.85,.49,.06,1.5,i%2?0xfaf3e2:0x4a7a4a,false,.34);for(const x of [-2.4,2.4])for(let i=0;i<3;i++){B(x-.62+i*.62,.5,1.15,.56,.34,.6,0xb98b52,true);for(let k=0;k<5;k++)O(x-.78+i*.62+(k%3)*.16,.72,1.02+(k>2?.24:0),.17,.17,.17,[0xc9574a,0xe0a63a,0x6f9a3c][i],k<1)}});for(const [x,z,k] of [[6.4,18.6,1],[-2,20,1],[3,20.6,.8]])tree(x,z,k);bake()
  // Casas das famílias.

@@ -10,7 +10,7 @@ function proxima17(){for(let d=s.day;d<s.day+60;d++)if(solene17(d))return date(d
 const pecas17={
  velas2:['Duas velas','Na Missa rezada acendem-se duas velas.'],
  velas6:['Seis velas','São da Missa cantada e da solene.'],
- missal:['Missal','Sai da sacristia com o ajudante e vai para a estante após a procissão.'],
+ missal:['Missal','Fica pronto na estante, do lado da Epístola, antes de a Missa começar.'],
  sacras:['Sacras','Três quadros com orações que o padre lê no altar.'],
  velado:['Cálice velado','O padre traz o cálice com o véu da cor do dia.'],
  galheta:['Galhetas','Jarrinhas com o vinho e a água.'],
@@ -80,6 +80,7 @@ function startMass(){
  // Povo nos bancos.
  // Quem canta não ocupa banco.
  const vozes=cantores30(),povo=[],leigos=ids26().filter(i=>!vozes.includes(i))
+ const associacao=Vestes48.prepara(leigos)
  function fiel(x,Z,bx=x){if(povo.length>=leigos.length)return;let f=figure(0,leigos[povo.length]);f.g.position.set(x,0,Z);f.g.rotation.y=Math.PI;povo.push({f,bx,cad:casa20()&&!quintal,z:Z,s:1,k:0,S:1,K:0,t:0})}
  if(quintal&&altarSimples18()){
  // Retirar a mesa em repouso para não duplicar o livro e o cálice móveis.
@@ -104,6 +105,8 @@ function startMass(){
 
  // Atores: cada um recebe um destino e uma postura; andar, virar e ajoelhar seguem sempre o mesmo compasso.
  const atores=[],extras45=[],depois45=[]
+ const bandeira48=associacao?Insignias48.estandarte(associacao):null
+ if(bandeira48){root.add(bandeira48);bandeira48.position.set(-2.08,0,altarZ+.12);bandeira48.rotation.y=.24}
  function ator(kind,id){
  let f=figure(kind,id),a={f,x:0,z:0,a:Math.PI,A:Math.PI,k:0,K:0,b:0,B:0,p:0,P:0,rota:[],passo:0,v:0,gen:0,erro:0,gesto:null,espera:0}
  atores.push(a);return a
@@ -125,12 +128,16 @@ function startMass(){
  const gesto=(a,n,d=.8)=>{if(a&&!a.gesto)a.gesto={n,t:0,d}}
  const maos17={
  cruz:u=>u<.25?[[-6,64],[6,-30,20]]:u<.5?[[-6,64],[4,62,16]]:u<.75?[[-6,64],[-24,14,6]]:[[-6,64],[24,14,6]],
- abre:u=>{let v=Math.sin(u*Math.PI)*58;return [[-8-v,58-v*.3],[8+v,58-v*.3]]},
- eleva:u=>{let v=Math.sin(u*Math.PI)*46;return [[-9,58-v],[9,58-v]]},
+ // Abre os braços só até a largura dos ombros, com os cotovelos dobrados, e junta de novo as mãos.
+ abre:u=>{let v=Math.sin(u*Math.PI)**1.5*24;return [[-7-v,60-v*.35],[7+v,60-v*.35]]},
+ eleva:u=>{let v=Math.sin(u*Math.PI)*22;return [[-9,60-v],[9,60-v]]},
+ // O acólito inclina a galheta ou a jarra e volta.
+ derrama:u=>{let v=Math.sin(clamp(u*1.15,0,1)*Math.PI);return [[-5+3*v,66-7*v,24+9*v],[14-10*v,64-13*v,24+10*v]]},
+ lava:u=>{let c=Math.sin(u*Math.PI*8)*3;return [[-4+c,74,26],[4-c,72,26]]},
  peito:u=>[[-6,66],[6+12*Math.abs(Math.sin(u*Math.PI*3)),44,8]],
  abencoa:u=>{let c=u<.5?[8,-14+u*90,30]:[-18+(u-.5)*84,12,30];return [[-8,66],c]},
  oferta:u=>[[-12,52-10*Math.sin(u*Math.PI)],[12,52-10*Math.sin(u*Math.PI)]],
- vira:u=>[[-8,62],[30-48*u,56-16*Math.sin(u*Math.PI),24]],
+ vira:u=>[[-7,63],[8+13*Math.sin(u*Math.PI),60-6*Math.sin(u*Math.PI),18]],
  incensa:u=>[[-10,54],[14+10*Math.sin(u*Math.PI*6),46+8*Math.cos(u*Math.PI*6),30]]
  }
  // O barrete sai e volta à cabeça com a mão direita. 0 é na cabeça, 1 diante do peito e 2 nas mãos do acólito.
@@ -165,7 +172,7 @@ function startMass(){
  o.tomba=.085*tropeco;o.cabeca=.2*tropeco;o.erro=a.erro>.22
  let mao=null
  if(a.gesto){a.gesto.t+=dt;let u=a.gesto.t/a.gesto.d;if(u>=1)a.gesto=null;else mao=maos17[a.gesto.n](u)}
- o.maos=o.objeto&&a.gesto?.n!=='incensa'&&a.gesto?.n!=='eleva'?null:mao
+ o.maos=o.objeto&&!['incensa','eleva','derrama'].includes(a.gesto?.n)?null:mao
  let reach=a.reach
  a.f.g.position.set(a.x,chao(a.x,a.z),a.z);a.f.g.rotation.y=a.a
  a.d=(a.d||0)+clamp((a.D||0)-(a.d||0),-dt*.6,dt*.6)
@@ -176,7 +183,7 @@ function startMass(){
  if(a.bt)barreteAnda(a,dt)
  if(reach)reach()
  }
- function salta(a){if(a.bt){o26(a).tira=a.bt.fim;barreteAnda(a,0)}if(a.rota.length){[a.x,a.z]=a.rota.at(-1);a.rota=[];let c=a.chega;a.chega=null;c?.()}a.face=null;a.a=a.A;a.k=a.K;a.b=a.B;a.p=a.P;a.gen=0}
+ function salta(a){if(a.bt){o26(a).tira=a.bt.fim;barreteAnda(a,0)}if(a.rota.length){[a.x,a.z]=a.rota.at(-1);a.rota=[];let c=a.chega;a.chega=null;c?.()}a.face=null;a.a=a.A;a.k=a.K;a.b=a.B;a.p=a.P;a.gen=0;if(a.rota.length&&(a.pulos=(a.pulos||0)+1)<9)salta(a);a.pulos=0}
 
  // Objetos sobre o altar, hóstia, cálice e fumaça do incenso.
  // A mesa é medida no próprio altar: altura do tampo e lugar da beirada. Assim nada fica solto no ar, em altar nenhum.
@@ -242,7 +249,7 @@ function startMass(){
  // Câmera única, que desliza entre os enquadramentos.
  const frente17=[...povo.map(p=>[p.f.g,p.bx]),...(quintal?[]:objs.filter(g=>g.visible&&g.userData.item.type.startsWith('banco')).map(g=>[g])),...(coro&&!coro.alto?coro.gente.map(p=>[p.f.g]):[])]
  const foco={w:10,x:0,y:1,z:z,s:-.71,u:.53,r:1},vista={...foco}
- const olha=(w,x,y,Z,s=-.72,u=.48,r=1)=>{Object.assign(foco,{w:Math.max(w*1.9,14),x,y,z:Z,s,u,r});if(vista.r!==r){Object.assign(vista,foco);coro?.mostra(r<0)}}
+ const olha=(w,x,y,Z,s=-.72,u=.48,r=1)=>{Object.assign(foco,{w:Math.max(w*1.9,innerWidth<innerHeight*.8?11.8:14),x,y,z:Z,s,u,r});if(vista.r!==r){Object.assign(vista,foco);coro?.mostra(r<0)}}
  function camera(dt){
  let k=1-Math.exp(-dt*2.6);for(let i in foco)vista[i]+=(foco[i]-vista[i])*k
  let r=innerWidth/innerHeight,w=vista.w*Math.min(1,r*1.55)*(innerHeight<520?1.34:1),h=w/r,{x,y,z:Z,s:lx,u:ly}=vista
@@ -303,7 +310,7 @@ function startMass(){
  }
  // Troca do missal: da Epístola para o Evangelho e de volta, com genuflexão no meio.
  let troca=0
- function fechaTroca(){if(!troca)return;poe(solene?sub:missalista,{objeto:null});livro(troca);troca=0}
+ function fechaTroca(){if(!troca)return;const q=solene?sub:missalista;q.chega=null;poe(q,{objeto:null});livro(troca);troca=0;if(!cantada)vai(q,-1.22,lado,{k:1,a:Math.PI});else if(solene)vai(q,-.72,z+.5,{a:Math.PI});else postos()}
  function trocaMissal(j){
  let quem=solene?sub:missalista;troca=j
  vai(quem,-j*(X+.55),z+.3,{a:Math.PI,v:2.3,chega:()=>{
@@ -325,9 +332,9 @@ function startMass(){
  const poePadre=(x,o={})=>vai(padre,x,o.a===0?z:zc,{a:Math.PI,...o})
  const atos={
  pe:()=>[[0,()=>{olha(8.8,0,0.72,pe-.1);posicao('joelhos');vai(padre,0,pe,{a:Math.PI,b:.12});vai(diac,.72,pe,{a:Math.PI,b:.1});vai(sub,-.72,pe,{a:Math.PI,b:.1});postos()}],[.18,()=>gesto(padre,'cruz',1.3)],[.42,()=>{fica(padre,{b:.62});gesto(padre,'peito',1.6);fica(diac,{b:.3});fica(sub,{b:.3})}],[.78,()=>{fica(padre,{b:.1});fica(diac,{b:.1});fica(sub,{b:.1})}]],
- kyrie:()=>[[0,()=>{olha(8.6,.1,0.62,z+.2);poePadre(0,{b:.5});fila()}],...(cantada?[[.16,()=>{fica(padre,{b:.1});levaTuribulo(false)}],[.34,()=>poePadre(-X*.9,{v:1.2})],[.38,()=>gesto(padre,'incensa',2.4)],[.62,()=>poePadre(X*.9,{v:1.5})],[.84,()=>levaTuribulo(true)]]:[[.3,()=>poePadre(X)],[.42,()=>gesto(padre,'cruz',1.2)],[.7,()=>poePadre(0,{p:.18})]])],
+ kyrie:()=>[[0,()=>{olha(8.6,.1,0.62,z+.2);if(cantada)poePadre(0,{b:.5});fila()}],...(cantada?[[.1,()=>{fica(padre,{b:.1});levaTuribulo(false)}],[.34,()=>poePadre(-X*.9,{v:1.2})],[.38,()=>gesto(padre,'incensa',2.4)],[.62,()=>poePadre(X*.9,{v:1.5})],[.84,()=>levaTuribulo(true)]]:[[.04,()=>gesto(padre,'cruz',1.2)],[.34,()=>poePadre(0,{p:.18})]])],
  gloria:()=>[[0,()=>{olha(8.2,0,0.67,z+.2);posicao('pe');poePadre(0);lados()}],[.2,()=>gesto(padre,'abre',1.3)],[.45,()=>{fica(padre,{p:.12,b:.16})}],[.6,()=>{for(let a of [padre,diac,sub])fica(a,{b:.4})}],[.8,()=>{for(let a of [padre,diac,sub])fica(a,{b:.05});gesto(padre,'cruz',1)}]],
- epistola:()=>[[0,()=>{olha(8.2,.35,0.62,z+.25);posicao('sentados');poePadre(X,{p:.12});if(solene){poe(sub,{objeto:'aberto',canta:true});vai(sub,X+.35,lado,{a:Math.PI});vai(diac,X+.72,z+.42,{a:-Math.PI/2-.6})}}],[.22,()=>fica(padre,{b:.12})],[.36,()=>{if(solene)poe(sub,{objeto:null,canta:false});trocaMissal(-1)}],[.72,()=>{poePadre(0,{b:.55})}]],
+ epistola:()=>[[0,()=>{olha(8.2,.35,0.62,z+.25);posicao('sentados');poePadre(X,{p:.12});if(solene){poe(sub,{objeto:'aberto',canta:true});vai(sub,X+.35,lado,{a:Math.PI});vai(diac,X+.72,z+.42,{a:-Math.PI/2-.6})}}],[.22,()=>fica(padre,{b:.12})],[.36,()=>{if(solene)poe(sub,{objeto:null,canta:false})}]],
  evangelho:()=>[[0,()=>{
  posicao('pe');olha(solene?8.4:8,-.45,0.67,z+.35)
  if(solene){poePadre(X,{a:-Math.PI/2-.35});poe(diac,{objeto:'evangeliario'});vai(diac,-.35,lado,{a:-Math.PI/2,chega:()=>{poe(diac,{objeto:null,canta:true})}});vai(sub,-1.5,lado,{a:Math.PI/2,chega:()=>poe(sub,{objeto:'aberto'})});poe(cero1,{objeto:'tocha'});poe(cero2,{objeto:'tocha'});vai(cero1,-1.75,lado-.55,{a:Math.PI/2});vai(cero2,-1.75,lado+.55,{a:Math.PI/2});vai(turif,.42,lado+.42,{a:-Math.PI/2})}
@@ -336,11 +343,8 @@ function startMass(){
  credo:()=>[[0,()=>{olha(8.4,0,0.67,z+.2);posicao('pe');for(let a of [cero1,cero2])poe(a,{objeto:null});poePadre(0);lados();postos(0)}],[.16,()=>gesto(padre,'abre',1.2)],[.46,()=>{for(let a of atores)if(a!==turif)genuflete(a);posicao('joelhos')}],[.66,()=>posicao('pe')],[.84,()=>gesto(padre,'cruz',1.1)]],
  ofertorio:()=>[[0,()=>{
  olha(7.8,.35,0.67,z+.2);posicao('sentados');poePadre(0);tiraVeu();naMesa()
- if(solene){vai(diac,.72,z+.08,{a:Math.PI});vai(sub,X+.9,z+.3,{a:Math.PI,chega:()=>{poe(sub,{veu:true,objeto:'velado'})}})}else fica(acol[0],{k:0})
- }],[.07,()=>oferece('oblata',1.9)],[.27,()=>{
- let [v,a]=cantada?[cero1,cero2]:acol
- poe(v,{objeto:'galheta'});poe(a,{objeto:'galheta'});vai(v,X+.62,z+.12,{a:-Math.PI/2,v:2});vai(a,X+1.15,z+.42,{a:-Math.PI/2-.3,v:2.3,por:[[.3,z+.9]]});poePadre(X*.72,{a:Math.PI/2})
- }],[.5,()=>{if(!cantada)oferece('calice',1.7)}],[.46,()=>{poePadre(0);if(solene){poe(sub,{objeto:'patena'});vai(sub,0,Math.max(pe,z+1.18),{a:Math.PI})}if(cantada)levaTuribulo(false)}],[.6,()=>{if(cantada)gesto(padre,'incensa',2.2);poe(cantada?cero2:acol[1],{objeto:'lavabo'})}],[.76,()=>{if(cantada)levaTuribulo(true);poePadre(X*.85,{a:Math.PI/2})}],[.92,()=>{for(let a of acol)if(['galheta','lavabo'].includes(a.f.opts.objeto))poe(a,{objeto:null});postos()}]],
+ if(solene){vai(diac,.72,z+.08,{a:Math.PI});vai(sub,X+.9,z+.3,{a:Math.PI,chega:()=>{poe(sub,{veu:true,objeto:'velado'})}})}else postos()
+ }],[.16,()=>oferece('oblata',2.1)],[.8,()=>{if(solene){poe(sub,{objeto:'patena'});vai(sub,0,Math.max(pe,z+1.18),{a:Math.PI})}}]],
  sanctus:()=>[[0,()=>{olha(8.2,0,0.67,z+.2);posicao('pe');poePadre(0,{p:.2});if(solene){vai(diac,.16,z+.6,{a:Math.PI})}postos(0);tochas.forEach(a=>poe(a,{objeto:'tocha'}))}],[.5,()=>{fica(padre,{p:0,b:.5});for(let a of [diac,...acol])fica(a,{b:.3});for(let i of [0,.22,.44])ring15(1320,.11,i);gesto(sineiro,'oferta',.9)}],[.66,()=>{posicao('joelhos');for(let a of acol)fica(a,{b:.08,k:a===turif?0:1});fica(diac,{b:.1})}],[.84,()=>{fica(padre,{b:.2});gesto(padre,'cruz',1)}]],
  pater:()=>[[0,()=>{olha(8.2,0,0.67,z+.2);posicao(cantada?'pe':'joelhos');poePadre(0,{p:.26});if(solene)fila({umeral:true})}],[.55,()=>{if(solene){poe(sub,{objeto:null,veu:false});vai(sub,.72,z+.08,{a:Math.PI})}}],[.75,()=>{fica(padre,{p:.05});gesto(padre,'cruz',1)}]],
  agnus:()=>[[0,()=>{posicao('joelhos');poePadre(0,{b:.42});gesto(padre,'peito',2.2);if(solene)lados({b:.3})}],...(solene?[[.52,()=>{vai(diac,.62,z+.04,{a:-Math.PI/2});fica(padre,{a:Math.PI/2,b:.12});gesto(padre,'oferta',1.4);gesto(diac,'oferta',1.4)}],[.76,()=>{fica(padre,{a:Math.PI});vai(diac,.72,z+.5,{a:Math.PI+1});vai(sub,-.1,z+.7,{a:Math.PI/2});gesto(diac,'oferta',1.2)}]]:[]),[.88,()=>fica(padre,{b:.34})]]
@@ -355,16 +359,16 @@ function startMass(){
  :[[0,()=>olha(9.4,0,.7,borda+1.4,-.72,.5)],[.5,()=>olha(10.6,0,.9,borda+1.8,-.66,.48)]]
 
  // O jogo comanda a cena: acerto vira gesto; erro faz o padre se atrapalhar.
- const abre=['abre','cruz','oferta','vira'],liturgia={score:0,n:0,form,cols:colunas17[form],falhas:falhas17[form]}
+ const liturgia={score:0,n:0,form,cols:colunas17[form],falhas:falhas17[form]}
  liturgia.parte=(k,dur)=>{
  R45?.parte?.(k,C45)
  coro?.titulo({epistola:'Epístola',evangelho:'Evangelho',pe:'Ao pé'}[k]||k)
  fechaTroca();padre.larga?.();let lista=(R45?.atos?.[k]?R45.atos[k]():atos[k]?atos[k]():atos45(k)).map(([u,f])=>[u*dur*CALMA43,f]);cena={t:0,d:1e9,lista}
  }
  liturgia.acerta=(l,ouro)=>{
- if(l===0){if(!padre.rota.length)gesto(padre,ouro?'abre':abre[Math.floor(Math.random()*4)],.6);padre.nod=1}
+ if(l===0){if(ouro&&!padre.rota.length&&!padre.f.opts.segura)gesto(padre,'abre',1.7);padre.nod=1}
  if(l===1)for(let a of acol)if(!a.rota.length)a.nod=2
- if(l===2){if(!cantada){if(!padre.rota.length)gesto(padre,'vira',.5)}else if(solene)for(let a of [diac,sub]){if(!a.rota.length){a.nod=2;gesto(a,'oferta',.6)}}if(cantada){let y=floor9(turif.x,turif.z);for(let i=0;i<3;i++)incenso(turif.x,y+.7+i*.1,turif.z);turif.nod=1}}
+ if(l===2){if(!cantada)padre.nod=1;else if(solene)for(let a of [diac,sub]){if(!a.rota.length){a.nod=2;gesto(a,'oferta',.6)}}if(cantada){let y=floor9(turif.x,turif.z);for(let i=0;i<3;i++)incenso(turif.x,y+.7+i*.1,turif.z);turif.nod=1}}
  }
  liturgia.erra=l=>{
  padre.erro=1;padre.gesto=null
@@ -373,13 +377,59 @@ function startMass(){
  let [a,b]=[X,.6];missal.rotation.z=.16;setTimeout(()=>missal.rotation.z=0,420)
  }
  missa17={atores,padre,acol,diac,sub,povo,liturgia,erra:liturgia.erra,get cena(){return cena}}
- const bloco=(lista,first,next)=>{lista=lista.filter(k=>!sem45.has(k));if(!lista.length)return next();film.innerHTML='';recitation(()=>{cena=null;next()},()=>{},null,Object.assign(liturgia,{lista,first}))}
+ /* Entre uma frase e outra o missal se recolhe, a fita diz a parte que vem e os acólitos fazem o seu serviço:
+ mudam o missal de lado, trazem as galhetas e lavam as mãos do padre. Um toque em Avançar passa adiante. */
+ const credX=X+.98,credZ=z+.62,serve=()=>solene?[acol[3]||cero1,cero2]:cantada?[cero1,cero2]:acol
+ // Vão à credência, voltam com as galhetas e ficam no canto da Epístola.
+ function buscaGalhetas(){
+ const [v,a]=serve()
+ vai(v,credX,credZ,{a:Math.PI/2,v:2.1,chega:()=>{poe(v,{objeto:'galheta'});vai(v,X+.42,z+.12,{a:-Math.PI/2,v:1.7})}})
+ vai(a,credX-.1,credZ+.5,{a:Math.PI/2,v:2.1,chega:()=>{poe(a,{objeto:'galheta'});vai(a,X+.86,z+.5,{a:-Math.PI/2-.35,v:1.7})}})
+ }
+ function voltaGalhetas(){for(const a of serve())vai(a,credX,credZ+(a===serve()[1]?.5:0),{a:Math.PI/2,v:2.1,chega:()=>{poe(a,{objeto:null});if(!cantada)vai(a,a===acol[0]?1.22:-1.22,lado,{k:1,a:Math.PI,v:2});else postos()}})}
+ // O padre leva o cálice até o canto da Epístola e o traz de volta.
+ function calicePadre(v){if(v)calice.visible=false;else naMesa();poe(padre,{pobre:!!prata,segura:v?{calice:[0,1.2,.34]}:null})}
+ const PASSA={
+ kyrie:()=>['Introito','O padre sobe ao altar e lê do lado da Epístola',cantada?1.8:3.2,[[0,()=>{olha(7.4,.2,.75,z+.2);if(!cantada)poePadre(X,{v:1.3})}]]],
+ gloria:()=>['Glória','O padre volta ao meio do altar',1.9,[[0,()=>{posicao('pe');poePadre(0)}]]],
+ epistola:()=>['Epístola','Os fiéis se sentam para escutar',2.5,[[0,()=>{olha(7.6,.4,.7,z+.3);posicao('sentados');poePadre(X,{p:.1})}]]],
+ evangelho:()=>['O missal muda de lado',solene?'O subdiácono leva o livro para o lado do Evangelho':'O acólito leva o livro para o lado do Evangelho',6.4,[[0,()=>{olha(6.1,0,.85,z+.35);fica(padre,{p:0});trocaMissal(-1)}],[.7,()=>poePadre(0,{b:.55,v:1.2})],[4.6,()=>{posicao('pe');poePadre(-X,{a:Math.PI+.42})}]]],
+ credo:()=>['Credo','Todos ficam de pé',1.9,[[0,()=>{posicao('pe');poePadre(0)}]]],
+ ofertorio:()=>['Ofertório','O padre descobre o cálice',2.8,[[0,()=>{olha(6.4,.1,.95,z+.1);posicao('sentados');poePadre(0)}],[1,()=>{tiraVeu();naMesa();gesto(padre,'oferta',1.2)}]]],
+ sanctus:()=>['Vinho e água','Os acólitos trazem as galhetas ao canto da Epístola',cantada?14.4:12.4,[
+ [0,()=>{olha(5.9,.75,.9,z+.25);buscaGalhetas()}],[.9,()=>calicePadre(true)],[1.2,()=>poePadre(X*.62,{a:Math.PI/2,v:1.2})],
+ [3.7,()=>gesto(serve()[0],'derrama',1.2)],[4.9,()=>gesto(serve()[1],'derrama',1)],[5.7,()=>poePadre(0,{v:1.3})],[5.9,()=>{const [v,a]=serve();vai(v,credX,credZ,{a:Math.PI/2,v:2.1,chega:()=>{poe(v,{objeto:null});vai(v,X+.42,z+.2,{a:-Math.PI/2,v:1.8})}});vai(a,credX-.1,credZ+.5,{a:Math.PI/2,v:2.1,chega:()=>{poe(a,{objeto:'lavabo'});vai(a,X+.72,z+.52,{a:-Math.PI/2-.5,v:1.8})}})}],
+ [6.9,()=>{calicePadre(false);oferece('calice',1.7)}],...(cantada?[[8.4,()=>{gesto(padre,'incensa',1.6);for(let i=0;i<5;i++)incenso(-.3+i*.15,1.3,z-.2)}]]:[]),
+ [cantada?10.4:8.8,()=>{titulo('Lavabo','Lavábo inter innocéntes manus meas');poePadre(X*.62,{a:Math.PI/2,v:1.5})}],[cantada?11.6:10,()=>{gesto(padre,'lava',1.9);gesto(serve()[1],'derrama',1.8);tone15(900,.5,'sine',.03);tone15(1200,.4,'sine',.02,.3)}],[cantada?13.4:11.6,()=>{voltaGalhetas();poePadre(0,{v:1.5})}]]],
+ pater:()=>['Pater Noster','O padre abre as mãos e reza a oração do Senhor',1.9,[[0,()=>poePadre(0,{p:.2})]]],
+ agnus:()=>['Agnus Dei','O padre bate três vezes no peito',1.9,[[0,()=>poePadre(0,{b:.3})]]]}
+ const entre=(k,fn)=>{
+ if(!PASSA[k]||R45?.atos?.[k])return fn()
+ fechaTroca();padre.larga?.();const [a,b,d,l]=PASSA[k]();titulo(a,b);const alto=innerWidth<innerHeight*.8;toca(d,l,()=>{fechaTroca();calice.visible||poe(padre,{segura:null});if(k==='sanctus'){naMesa();poe(padre,{segura:null});for(const q of serve())poe(q,{objeto:null})}fn()},{avanca:d>2.2,cada:()=>{foco.w=alto?6.9:9.6}})
+ }
+ const bloco=(lista,first,next)=>{
+ lista=lista.filter(k=>!sem45.has(k))
+ const passa=i=>{
+ if(i>=lista.length)return next()
+ const vai1=()=>{film.innerHTML='';recitation(()=>{cena=null;passa(i+1)},()=>{},null,Object.assign(liturgia,{lista:[lista[i]],first:first&&!i}))}
+ if(!i&&first){liturgia.combo=liturgia.fervor=0;return vai1()}entre(lista[i],vai1)
+ };passa(0)
+ }
+ // Abluções: vinho e água nos dedos do padre, e o missal volta para o lado da Epístola.
+ function ablucoes(next){
+ titulo('Abluções','Os acólitos servem o vinho e a água e devolvem o missal');olha(6,.5,.9,z+.3);posicao('joelhos');naMesa();poePadre(X*.45,{a:Math.PI/2-.35,v:1.4})
+ const [v,a]=serve(),leva=solene?sub:missalista
+ vai(v,credX,credZ,{a:Math.PI/2,v:2.2,chega:()=>{poe(v,{objeto:'galheta'});vai(v,X+.3,z+.14,{a:-Math.PI/2,v:1.8})}})
+ toca(cantada?9:8.6,[[3.1,()=>{gesto(v,'derrama',1.3);gesto(padre,'oferta',1.3)}],[1.2,()=>{if(leva!==v)trocaMissal(1)}],[4.8,()=>{poePadre(0,{b:.2});vai(v,credX,credZ,{a:Math.PI/2,v:2.1,chega:()=>{poe(v,{objeto:null});if(!cantada)vai(v,1.22,lado,{k:1,a:Math.PI,v:2});else postos()}})}],[6.6,()=>{poePadre(X,{p:.16});titulo('Oração final','O padre lê no missal, de novo do lado da Epístola')}]].sort((p,q)=>p[0]-q[0]),()=>{fechaTroca();poe(v,{objeto:null});next()},{avanca:true,cada:()=>{foco.w=innerWidth<innerHeight*.8?6.9:9.6}})
+ }
 
  // Procissão de entrada, na ordem de cada forma.
  const cortejo=!cantada?[[acol[0],-.34],[acol[1],.34],[padre,0]]:solene?[[turif,0],[cero1,-.36],[cero2,.36],[tochas[0],-.36],[tochas[1],.36],[mestre,0],[sub,0],[diac,0],[padre,0]]:[[turif,0],[cero1,-.36],[cero2,.36],[mestre,0],[padre,0]]
  function arruma(ordem,zs,passo){let Z=zs,last=null;return ordem.map(([a,x])=>{if(last!=null&&!(x>0&&last<0))Z+=passo;last=x;return [a,x,Z]})}
  if(cantada){poe(turif,{objeto:'turibulo'});for(let a of [cero1,cero2,...tochas])poe(a,{objeto:'tocha'})}
- poe(padre,{objeto:'velado'});poe(missalista,{objeto:'missal'})
+ poe(padre,{objeto:'velado'})
+ // O missal já está aberto na estante, do lado da Epístola: quem ajuda entra de mãos postas, à frente do padre.
+ livro(1)
  for(const g of objs)if(g.userData.sacristia26)g.userData.sacristia26.visible=false
  const forma45=()=>{
  let filas=arruma(cortejo,0,.82),fim=filas.at(-1)[2],topo=Math.max(base+1.2,fundo-fim)
@@ -393,23 +443,32 @@ function startMass(){
  const noBanco=v=>{if(solto)solto.visible=v}
  titulo('Procissão de entrada','Missa '+rite().title.toLowerCase())
  const chega0=solene?7.4:cantada?6.4:4.9,atraso=cantada?.9:0,entrada=chega0+7.4+atraso,guarda=cantada?mestre:acol[0],guardaFim=cantada?cero1:acol[0]
- // O ajudante leva o missal até a estante; na cantada, só depois disso ele recebe o barrete.
- const levaMissal=depois=>vai(missalista,X+.55,z+.3,{a:Math.PI,v:2.3,chega:()=>{poe(missalista,{objeto:null});livro(1);depois()}}),recebe=()=>vai(guarda,.74,pe+.02,{a:-Math.PI/2-.25,v:cantada?2.3:1.7})
+ const recebe=()=>vai(guarda,.74,pe+.02,{a:-Math.PI/2-.25,v:cantada?2.3:1.7})
  const chegaAltar=()=>{
  poe(padre,{objeto:null});poe(missalista,{objeto:null});if(!ladoMissal)livro(1)
  veu.visible=true;veu.scale.set(1,1,1);dobra=-1;veu.position.set(0,mesa+.135,corpoZ+.02)
  if(cantada)for(let a of [cero1,cero2,...tochas])poe(a,{objeto:null})
  }
  const veCoro=w=>coro.alto?olha(w+1,coro.x,coro.y+1.1,coro.z,.5,.3,-1):olha(w,coro.x,1,coro.z,-.62,.42)
+ const comeca=()=>{
+ if(!breve&&cantada&&temSedilia&&!sem45.has('gloria'))bloco(['pe','kyrie','gloria'],true,()=>assento(()=>bloco(['epistola','evangelho'],false,depoisEvangelho)))
+ else bloco(breve?['pe','kyrie','epistola','evangelho']:['pe','kyrie','gloria','epistola','evangelho'],true,depoisEvangelho)
+ }
+ // Nos dias em que já houve bênção e procissão, ninguém entra de novo: o padre troca a capa pela casula e a Missa começa ao pé do altar.
+ const semEntrada=()=>{
+ posicao('pe');poe(padre,{objeto:null,barrete:false,tira:null});padre.bt=null
+ if(cantada)poe(turif,{objeto:'turibulo'})
+ const lug=[[padre,0,pe],[diac,.72,pe],[sub,-.72,pe],[turif,Xt,lado+.12],[mestre,1.92,z+.16],[cantada?cero1:acol[0],1.24,lado],[cantada?cero2:acol[1],-1.24,lado]]
+ for(const [a,x,Z] of lug)if(a){a.x=x;a.z=Z;a.rota=[];a.chega=null;a.a=a.A=Math.PI;a.K=a.k=a.B=a.b=0}
+ chegaAltar();postos(0);Object.assign(vista,{w:12,x:0,y:1,z:pe+.4,s:-.71,u:.53});titulo('Começa a Santa Missa',R45?.k==='ramos'?'O padre troca a capa pela casula, já dentro da igreja':'O padre já está ao pé do altar');olha(6.8,0,.85,pe-.1,-.8,.45)
+ toca(3.2,[[1.3,()=>{for(const a of [padre,diac,sub])genuflete(a)}]],comeca,{avanca:true})
+ }
  const entra=()=>toca(entrada,[[.1,()=>{
  for(let [a] of cortejo)a.ritmo=1.2
  postos(0);let e=0;for(let a of [...acol,sub,diac])if(a)a.ritmo=1.35
  vai(sub,-.72,Math.max(pe,z+1),{a:Math.PI,v:1.3});vai(diac,.72,Math.max(pe,z+1),{a:Math.PI,v:1.3});vai(padre,0,pe,{a:Math.PI,v:1.2})
- }],[chega0-.5,()=>{titulo('Ao pé do altar','O padre descobre a cabeça e entrega o barrete');olha(6.4,.1,.85,pe-.1,-.95,.4);barrete(1);if(!cantada)recebe()}],[cantada?chega0-1.3:chega0+2.9,()=>levaMissal(cantada?recebe:()=>postos(0))],[chega0+.6,()=>{for(let a of atores)if(a!==turif&&a!==guarda&&a!==missalista&&!a.rota.length)genuflete(a)}],[chega0+2+atraso,()=>barrete(2,guarda)],[chega0+3.1+atraso,()=>{olha(8.8,0,.5,pe-.1);vai(guarda,temSedilia?sedX-.62:cantada?1.92:1.6,temSedilia?sedZ:z+.4,{a:Math.PI/2,v:1.8,chega:()=>{poe(guarda,{guarda:false});if(temSedilia)noBanco(true);postos(0)}})}],
- [chega0+3+atraso,()=>poePadre(0,{v:1.3,b:.1})],[chega0+4.7+atraso,()=>{chegaAltar();fica(padre,{b:.4})}],[chega0+5.6+atraso,()=>vai(padre,0,pe,{a:Math.PI,v:1.3})]],()=>{
- if(!breve&&cantada&&temSedilia&&!sem45.has('gloria'))bloco(['pe','kyrie','gloria'],true,()=>assento(()=>bloco(['epistola','evangelho'],false,depoisEvangelho)))
- else bloco(breve?['pe','kyrie','epistola','evangelho']:['pe','kyrie','gloria','epistola','evangelho'],true,depoisEvangelho)
- },{avanca:true})
+ }],[chega0-.5,()=>{titulo('Ao pé do altar','O padre descobre a cabeça e entrega o barrete');olha(6.4,.1,.85,pe-.1,-.95,.4);barrete(1);if(!cantada)recebe()}],[cantada?chega0-.4:chega0+2.9,()=>cantada?recebe():0],[chega0+.6,()=>{for(let a of atores)if(a!==turif&&a!==guarda&&a!==missalista&&!a.rota.length)genuflete(a)}],[chega0+2+atraso,()=>barrete(2,guarda)],[chega0+3.1+atraso,()=>{olha(8.8,0,.5,pe-.1);vai(guarda,temSedilia?sedX-.62:cantada?1.92:1.6,temSedilia?sedZ:z+.4,{a:Math.PI/2,v:1.8,chega:()=>{poe(guarda,{guarda:false});if(temSedilia)noBanco(true);postos(0)}})}],
+ [chega0+3+atraso,()=>poePadre(0,{v:1.3,b:.1})],[chega0+4.7+atraso,()=>{chegaAltar();fica(padre,{b:.4})}],[chega0+5.6+atraso,()=>vai(padre,0,pe,{a:Math.PI,v:1.3})]],comeca,{avanca:true})
  for(const m of root.children)if(m.userData.cena30)m.visible=false
  // Primeiro o coro entoa o Introito; depois entra a procissão.
  const inicia45=()=>{
@@ -482,7 +541,9 @@ function startMass(){
  if(qual)posse=clamp(posse+(solta?-1:1)*dt/.8,0,1);if(solta&&posse<=0){if(qual==='c')naMesa();else noCorporal(true);qual=null;solta=false;poe(padre,{segura:null})}
  let ok=!!qual,c=qual==='c',u=subida
  // Nas palavras, inclinado e com os cotovelos junto do altar; na elevação, os braços sobem até todos verem.
- if(ok)leva(c?'calice':'hostia',posse,[0,alturaMesa+(c?.25:.17)*(1-u)+(c?1.94-alturaMesa:2.02-alturaMesa)*u,.4-.1*u+.05*Math.sin(u*Math.PI)],{...(c?{inclina:-.16*fala}:{}),...(benze>0&&posse>=1?{so:[1]}:{})})
+ // O corpo se endireita, inclina-se um pouco para trás e os olhos acompanham a hóstia e o cálice.
+ padre.f.opts.ergue=ok?.34*suave(u*1.3-.2):0;if(ok&&u>.05)padre.B=padre.b=Math.max(-.07,.18*(1-u*2.2))
+ if(ok)leva(c?'calice':'hostia',posse,[0,alturaMesa+(c?.25:.17)*(1-u)+(c?1.8-alturaMesa:1.83-alturaMesa)*u,.4-.02*u+.04*Math.sin(u*Math.PI)],{...(c?{inclina:-.16*fala}:{}),...(benze>0&&posse>=1?{so:[1]}:{})})
  else poe(padre,{segura:null})
  // Uma pequena cruz sobre a oferenda, com a mão direita.
  if(benze>0&&posse>=1){const w=1-benze,v=w<.5?[0,.12-.24*w]:[.09-.18*(w-.5)*2,.05];padre.f.reach(1,.02+v[0],alturaMesa+(c?.5:.36)+(w<.5?v[1]:.02),.36)}
@@ -494,7 +555,7 @@ function startMass(){
  const volta=c=>[c[0]-1.75,()=>pousa()],prende=(c,q)=>[c[0]+.12,()=>pega(q)],desce=c=>[c[2]+.08,()=>pousa()],joelho=c=>[[c[0]-1,()=>genuflete(padre)],[c[2]+.12,()=>genuflete(padre)]]
  toca(fim,[[.4,()=>fica(padre,{b:.2})],[.9,()=>pega('h',.2)],[2.7,()=>palavras('Hoc est enim Corpus meum')],[h0-.9,()=>titulo('Elevação da Hóstia','Os acólitos erguem a barra da casula')],volta(h),...joelho(h),prende(h,'h'),desce(h),
  [h[2]+1.45,()=>pega('c',.2)],[h[2]+3.2,()=>palavras('Hic est enim Calix Sánguinis mei')],[c0-.9,()=>titulo('Elevação do Cálice','A mão direita no nó, a esquerda sob o pé')],volta(cc),...joelho(cc),prende(cc,'c'),desce(cc)].sort((a,b)=>a[0]-b[0]),()=>{
- bell.end();bells15=Math.round(bell.got()*3/6);padre.reach=null;poe(padre,{barra:0,segura:null,apoia:false});naMesa();noCorporal(true);for(let a of acol.concat(diac||[]))a.reach=null
+ bell.end();poe(padre,{ergue:0});bells15=Math.round(bell.got()*3/6);padre.reach=null;poe(padre,{barra:0,segura:null,apoia:false});naMesa();noCorporal(true);for(let a of acol.concat(diac||[]))a.reach=null
  if(!solene)postos();else{vai(diac,.16,z+.6,{a:Math.PI});vai(turif,Xt,lado+.12,{a:Math.PI-.5})}
  bloco(breve?['pater']:['pater','agnus'],false,comunga)
  },{cada:t=>{
@@ -540,7 +601,7 @@ function startMass(){
  }
  toca(um.at(-1)+7.4,[[.35,()=>gesto(padre,'abre',.9)],[1.2,()=>{serve=true}],...lugar.flatMap((x,i)=>[[um[i]-(i?1.55:1.7),()=>{vez=i;tem=false;vai(padre,x,zp,{a:0,b:.1,v:1.5});vai(ajuda,junto(x).x,junto(0).z,{a:-.78,v:1.5})}],[um[i]-.7,()=>{tem=true;fica(padre,{b:cancelo?.36:.24})}],[um[i]+.4,()=>{tem=false;fica(padre,{b:.08})}],[um[i]+.72,()=>{if(i<lugar.length-1)volta(i)}]]),[um.at(-1)+.9,()=>{padre.reach=ajuda.reach=null;poe(padre,{segura:null});poe(ajuda,{segura:null});volta(lugar.length-1);poePadre(0);titulo('Ação de graças','Quem comungou volta ao lugar e reza de joelhos');olha(8.4,.1,.55,zp+1.1,-.9,.5)}]],()=>{
  padre.reach=ajuda.reach=null;poe(padre,{segura:null,canonico:false});poe(ajuda,{segura:null});poe(turif,{objeto:'turibulo'})
- despede()
+ ablucoes(despede)
  },{avanca:true,cada:t=>{dar=0;for(let c of um)dar=Math.max(dar,suave((t-c+.5)/.5)-suave((t-c-.45)/.45))}})
  }
  // Ite missa est, bênção, Último Evangelho e saída.
@@ -555,19 +616,20 @@ function startMass(){
  function sai45(saida){
  const t9=0,guarda=cantada?mestre:acol[0]
  toca(saida-5.4,[[t9,()=>{poePadre(0,{v:1.7});vai(guardaFim,temSedilia?sedX-.62:1.6,temSedilia?sedZ:z+.4,{a:Math.PI/2,v:2.2,chega:()=>{noBanco(false);poe(guardaFim,{guarda:true})}})}],
- [t9+.9,()=>{poe(padre,{objeto:'velado'});veu.visible=calice.visible=false;vai(missalista,(ladoMissal||-1)*(X+.55),z+.3,{a:Math.PI,v:2.6,chega:()=>{poe(missalista,{objeto:'missal'});livro(0);vai(missalista,-1.15,pe+(solene?.5:.1),{a:Math.PI,v:2.2})}});vai(padre,0,pe,{a:Math.PI,v:1.4});for(let a of [diac,sub])vai(a,a===diac?.8:-.8,pe,{a:Math.PI});poe(guardaFim,{guarda:true});noBanco(false);vai(guardaFim,.74,pe+(solene?.5:.02),{a:-Math.PI/2-.25,v:2.2});olha(6.4,.1,.85,pe-.1,-.95,.4)}],
+ [t9+.9,()=>{poe(padre,{objeto:'velado'});veu.visible=calice.visible=false;vai(missalista,-1.15,pe+(solene?.5:.1),{a:Math.PI,v:2.2});vai(padre,0,pe,{a:Math.PI,v:1.4});for(let a of [diac,sub])vai(a,a===diac?.8:-.8,pe,{a:Math.PI});poe(guardaFim,{guarda:true});noBanco(false);vai(guardaFim,.74,pe+(solene?.5:.02),{a:-Math.PI/2-.25,v:2.2});olha(6.4,.1,.85,pe-.1,-.95,.4)}],
  [t9+2.3,()=>{for(let a of [padre,diac,sub])genuflete(a)}],[t9+3.5,()=>{titulo('Procissão de saída','O padre recebe o barrete e se cobre');poe(guardaFim,{guarda:false});barrete(0)}],
- [t9+4.9,()=>{olha(8.6,0,.6,z+.9,-.7,.46);let volta=cortejo.map(q=>q[0]);if(cantada)for(let a of [cero1,cero2,...tochas])poe(a,{objeto:'tocha'});poe(padre,{objeto:'velado'});poe(missalista,{objeto:'missal'});livro(0);veu.visible=calice.visible=false
+ [t9+4.9,()=>{olha(8.6,0,.6,z+.9,-.7,.46);let volta=cortejo.map(q=>q[0]);if(cantada)for(let a of [cero1,cero2,...tochas])poe(a,{objeto:'tocha'});poe(padre,{objeto:'velado'});veu.visible=calice.visible=false
  let filas=arruma(cortejo,0,.8),fim=filas.at(-1)[2];for(let [a,x,Z] of filas)vai(a,x,fundo+1.2-Z,{a:0,v:1.6,espera:filas.findIndex(q=>q[0]===a)*.34,por:[[x,base+.5]]})}]],acaba,{avanca:true})
  }
  function acaba(){
+ Vestes48.fim(associacao);if(bandeira48)discard(bandeira48)
  filmToken++;missa17=null;cam.near=.1;cinema=false;film.remove();document.body.classList.remove('hudless')
  discard(veu);discard(missal);for(let g of peças26)discard(g)
  for(let m of peças){m.geometry.dispose();m.material.dispose()}for(let p of fumo)p.m.material.dispose();nevoa.dispose()
  if(R45?.fim)return R45.fim(()=>results(R45.pts?Math.round(5*R45.pts/R45.max):hits,quintal,presentes));results(hits,quintal,presentes)
  }
  // Tudo o que as cerimônias especiais usam desta Missa.
- var C45={padre,acol,diac,sub,povo,leigos,atores,coro,extras:extras45,depois:depois45,film,ator,vai,poe,fica,genuflete,gesto,posicao,toca,titulo,olha,postos,lados,fila,poePadre,bloco,noCorporal,naMesa,livro,incenso,acaba:()=>acaba(),missa:()=>{forma45();inicia45()},veCoro,
+ var C45={padre,acol,diac,sub,povo,leigos,atores,coro,extras:extras45,depois:depois45,film,ator,vai,poe,fica,genuflete,gesto,posicao,toca,titulo,olha,postos,lados,fila,poePadre,bloco,noCorporal,naMesa,livro,incenso,acaba:()=>acaba(),missa:()=>semEntrada(),veCoro,
  z,zc,altarZ,borda,base,pe,fundo,mesa,corpoZ,piso,X,sedX,sedZ,beira,lado,cancelo,quintal,cantada,solene,mestre,turif,cero1,cero2,tochas,chao,calice,hostia,veu,missal,peças:peças26,get tempo(){return tempo},foco,vista,liturgia,suave,salta,chegaAltar:()=>chegaAltar(),limpa:()=>limpa(),
  refazAltar(){if(quintal)return;if(altar45)discard(altar45);start();furniture('altar');altar45=bake(0,z-1.57);altar45.position.y=piso;return altar45},get altar(){return altar45}}
  if(R45){R45.c=C45;ferramentas45(C45,R45);R45.monta?.(C45);R45.abre?.(C45)}

@@ -28,7 +28,7 @@ function voltar26(n,prioridade=[],recruta=false){
  s.flock+=ganhos
  if(v.ativos.length===100&&!v.concluida){
  v.concluida=true;award(100,25,0)
- note('As 100 famílias voltaram! +100 XP e +25 pontos dos fiéis.')
+ note('As 100 famílias voltaram! +100 de zelo e +25 de estima dos fiéis.')
  }
  return ganhos
 }
@@ -42,7 +42,7 @@ function meta26(){
 }
 function progresso26(){
  const n=s.ch.volta26.ativos.length
- return '<div class="volta26"><b>'+meta26()+'</b><progress value="'+n+'" max="100"></progress>'+(n===100?'Meta cumprida. A comunidade pode continuar crescendo.':'Visite as famílias, reforme a casinha e celebre a Missa. Ao reunir as 100, ganhe 100 XP e 25 pontos dos fiéis.')+'</div>'
+ return '<div class="volta26"><b>'+meta26()+'</b><progress value="'+n+'" max="100"></progress>'+(n===100?'Meta cumprida. A comunidade pode continuar crescendo.':'Visite as famílias, reforme a casinha e celebre a Missa. Ao reunir as 100, ganhe 100 de zelo e 25 de estima dos fiéis.')+'</div>'
 }
 function melhorias26(){
  if(!s.own)return 0

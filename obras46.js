@@ -45,7 +45,7 @@ const preco46=(k,i=ob46(k).n)=>discount14(ETA46[k].e[i][2])
 function tranca46(k){
  const o=ob46(k),i=o.n;if(i>11)return 'fim';if(o.obra)return 'obra';if(livre13())return ''
  if(k==='colegio'){if(!o.lib)return 'Só com a ajuda de um benfeitor.';if(!terra46('c1')||!terra46('c2'))return 'Faltam os terrenos: compre e quite os dois lotes do colégio.'}
- else if(!terra46('s1'))return 'Falta o terreno: compre e quite o Sítio da Serra.'
+ else if(!terra46('s1'))return 'Falta o terreno: compre e quite o Sítio da Nascente.'
  const nv=[1,12,16][Math.floor(i/4)];if(i%4===0&&i&&level()<nv)return 'O nível '+(i/4+1)+' pede o padre no nível '+nv+'.'
  if(k==='seminario'&&i===4&&g46().aulas<10)return 'Dê 10 aulas aos rapazes para abrir o nível 2 ('+g46().aulas+' até agora).'
  if(k==='seminario'&&i===8&&g46().aulas<25)return 'Dê 25 aulas aos rapazes para abrir o nível 3 ('+g46().aulas+' até agora).'

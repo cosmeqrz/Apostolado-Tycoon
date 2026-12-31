@@ -221,7 +221,7 @@ function maosDe(o,p,J,out,palmas){
  if(o.alvos)for(const i of [0,1])if(o.alvos[i]){const [x,y,z]=o.alvos[i];marca(i?-1:1,[-x,y,z],o.apoia?{ponta:[i?.2:-.2,.02,1],palma:[0,-1,.05],forca:1,curva:.06,pinca:o.canonico?1:0}:{ponta:[i?.25:-.25,.45,1],palma:[i?1:-1,.25,0],forca:1,curva:.35})}
 }
 function ator(kind,id=0,parent=root,extra=false){
- const padre=kind===1||kind===3||kind>4,server=kind===2,p=kind>4?E.visitantes[kind-5].p:padre?E.estado().padre:E.fiel(id)
+ const padre=kind===1||kind===3||kind>4,server=kind===2,p=kind>4?E.visitantes[kind-5].p:padre?E.estado().padre:server?E.fiel(id):Vestes48.pessoa(id,E.fiel(id))
  const g=new T.Group(),bob=new T.Group(),head=new T.Object3D();parent.add(g);g.add(bob)
  const escala=(server?1.7:padre?1.86:1.78*p.altura)/ALTO;bob.scale.setScalar(escala)
  const opts={barrete:false,covered:!extra&&!padre&&!server&&(room||cinema||yard()),descoberto:kind===0||!padre&&!server&&(room||cinema&&!extra),role:kind===5?'diacono':kind===6?'subdiacono':padre||p.clero?'padre':server?'acolito':'fiel',fase:kind===1||kind>4?6:0,...E.roupa(),comungante:kind===4&&id===0&&!extra,conf:kind===3&&cinema}
@@ -230,7 +230,7 @@ function ator(kind,id=0,parent=root,extra=false){
  const pulso={},palmas={},alvo={},giro={olha:0,baixa:0,q:0}
  const suaviza=(a,b,dt,v)=>a+(b-a)*(1-Math.exp(-dt*v))
  function atualiza(t,perto){
- const cont=[opts.barrete,opts.tira,opts.guarda,opts.celular,opts.canonico,opts.chapeu,opts.descoberto,opts.objeto,opts.veu,opts.barra,opts.erro,opts.covered,opts.veiling,opts.kn,opts.walk,opts.phase,opts.bow,opts.spread,opts.sit,opts.tomba,opts.cabeca,opts.pray,opts.talk,opts.maos?.join(),targets.join(),head.rotation.y,opts.look,opts.agacha,opts.semChapeu,opts.cabo&&[...opts.cabo.de,...opts.cabo.ate].map(x=>x.toFixed(3)).join(),opts.segura&&Object.entries(opts.segura).map(([k,v])=>k+(v.map?v.map(x=>x.toFixed(3)):v)).join()].map(v=>typeof v==='number'?Math.round(v*60):v).join('/')
+ const cont=[opts.barrete,opts.tira,opts.guarda,opts.celular,opts.canonico,opts.chapeu,opts.descoberto,opts.objeto,opts.veu,opts.barra,opts.erro,opts.covered,opts.veiling,opts.kn,opts.walk,opts.phase,opts.bow,opts.spread,opts.sit,opts.tomba,opts.cabeca,opts.ergue,opts.pray,opts.talk,opts.maos?.join(),targets.join(),head.rotation.y,opts.look,opts.agacha,opts.semChapeu,opts.cabo&&[...opts.cabo.de,...opts.cabo.ate].map(x=>x.toFixed(3)).join(),opts.segura&&Object.entries(opts.segura).map(([k,v])=>k+(v.map?v.map(x=>x.toFixed(3)):v)).join()].map(v=>typeof v==='number'?Math.round(v*60):v).join('/')
  const parado=cont===chave;if(!parado){chave=cont;calma=t}
  // Quem está parado continua respirando, mas com menos frequência.
  const folga=primeira?0:t-calma<.6?extra?.03:kind===0?.045:0:kind===0||extra?.16:.05
@@ -251,7 +251,7 @@ function ator(kind,id=0,parent=root,extra=false){
  }
  o.maosEm=em;o.palmas=palmas;alma.palmas=palmas;alma.alvo={...alvo};alma.cabo=opts.cabo
  const J=alma.veste(o)
- const olha=head.rotation.y+(opts.look||0)+(opts.walk?0:.13*sin(t*.43+semente)*(opts.kn>.3?.2:1)),baixa=(opts.bow||0)*.5+(prayer>.5&&!padre?.16:.05)*(kind===0&&opts.sit?.5:1)+(opts.comungante?-.4*(opts.kn||0):0)+(opts.kn>.5&&!opts.comungante?.12:0)+.025*sin(t*.9+semente)+(o.talk?.02*sin(t*9):0)
+ const olha=head.rotation.y+(opts.look||0)+(opts.walk?0:.13*sin(t*.43+semente)*(opts.kn>.3?.2:1)),baixa=(opts.bow||0)*.5-(opts.ergue||0)+(prayer>.5&&!padre?.16:.05)*(kind===0&&opts.sit?.5:1)+(opts.comungante?-.4*(opts.kn||0):0)+(opts.kn>.5&&!opts.comungante?.12:0)+.025*sin(t*.9+semente)+(o.talk?.02*sin(t*9):0)
  giro.olha=primeira?olha:suaviza(giro.olha,olha,dt,7);giro.baixa=primeira?baixa:suaviza(giro.baixa,baixa,dt,7)
  alma.cabeca(o,J,J.giro*.3+giro.olha,giro.baixa,(opts.cabeca||0)+.02*sin(t*.6+semente));alma.coisas(o,J,t)
  // Banco com altura fixa: o assento encontra o corpo em qualquer estatura.

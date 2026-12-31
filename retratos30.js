@@ -7,7 +7,7 @@ const Retratos30=(()=>{
  const indice=p=>por.get(p.seed)
  function quadro(i){
  const faixa=Math.floor(i/5),n=faixa===21?1:5
- return 'background-image:url(elenco/perfil32-'+faixa+'.webp);background-size:'+100*n+'% 100%;background-position:'+(i%5)*25+'% 50%'
+ return 'background-image:url(elenco/perfil48-'+faixa+'.webp);background-size:'+100*n+'% 100%;background-position:'+(i%5)*25+'% 50%'
  }
  function monta(p){
  const c=document.createElement('canvas')

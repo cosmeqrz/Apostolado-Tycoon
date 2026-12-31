@@ -163,7 +163,7 @@ function promote14(){
  tick()
 }
 function report14(r){
- return '<div class=post15>'+thumb15(r,'full')+'<div class=facts15><span><b>'+r.views+'</b>visitas</span><span><b>+'+r.fans+'</b>seguidores</span><span><b>+'+xp27(r.xp)+'</b>XP</span></div><p class=cap15>'+(r.gross?'Doações de '+cash(r.gross)+(r.fee?', com '+cash(r.fee)+' para Miguel':'')+'. No caixa: <b>+'+cash(r.net)+'</b>':'')+'</p></div>'
+ return '<div class=post15>'+thumb15(r,'full')+'<div class=facts15><span><b>'+r.views+'</b>visitas</span><span><b>+'+r.fans+'</b>seguidores</span><span><b>+'+xp27(r.xp)+'</b>de zelo</span></div><p class=cap15>'+(r.gross?'Doações de '+cash(r.gross)+(r.fee?', com '+cash(r.fee)+' para Miguel':'')+'. No caixa: <b>+'+cash(r.net)+'</b>':'')+'</p></div>'
 }
 
 // Câmera: fotografa a cena atual e guarda uma imagem pequena.

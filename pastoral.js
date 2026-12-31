@@ -24,4 +24,4 @@ function makePlan7(){
  const nivel=nivel21(),ordem=nivel?[0,2,3,1,4,5]:[0,3,2,4],de=nivel?4:3
  return {requests:ordem.map((_,k)=>ordem[(k+s.day)%ordem.length]).slice(0,de).sort((a,b)=>a-b).map(i=>requests[i]),nivel}
 }
-const showPay=([d,x,h])=>[d?cash(d):'',x?'+'+x+' XP':'',h?'+'+h+' pts':''].filter(Boolean).map(textoXP27).join('　')||'Sem recompensa'
+const showPay=([d,x,h])=>[d?cash(d):'',x?'+'+x+' de zelo':'',h?'+'+h+' pts':''].filter(Boolean).map(textoXP27).join('　')||'Sem recompensa'

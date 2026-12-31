@@ -1,4 +1,3 @@
-const dica36=(dedo,mouse)=>matchMedia('(pointer:coarse)').matches?dedo:mouse
 // Zoom e movimento da vista por toque, iguais em todos os modos de jogo.
 const meio36=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2,n:Math.hypot(a.x-b.x,a.y-b.y)})
 const botoes36=()=>'<div class=lupa36>'+[['zoom-in','Aproximar'],['zoom-out','Afastar'],['scan','Ver tudo']].map(([k,n])=>'<button type=button aria-label="'+n+'">'+icon(k)+'</button>').join('')+'</div>'
@@ -19,7 +18,7 @@ function aplica36(){
  const W=innerWidth,H=innerHeight,k=Math.max(0,cam.zoom-1)/2
  desvio36.x=clamp(desvio36.x,-W*k,W*k);desvio36.y=clamp(desvio36.y,-H*k,H*k)
  cam.setViewOffset(W,H,desvio36.x,desvio36.y,W,H);dirty=true
- if(!volta36){volta36=document.createElement('button');volta36.type='button';volta36.className='volta36';volta36.innerHTML=icon('scan')+'<span>Ver tudo</span>';volta36.setAttribute('aria-label','Ver a cena inteira');volta36.onclick=()=>{lente43('cena').k=1;solta36()};document.body.append(volta36)}
+ if(!volta36){volta36=document.createElement('button');volta36.type='button';volta36.className='volta36';volta36.innerHTML=icon('scan')+'<span>Ver tudo</span>';volta36.setAttribute('aria-label','Ver a cena inteira');volta36.onclick=()=>{lente43('cena').k=1;solta36()};document.body.append(volta36);icons()}
 }
 function lupa36(f,x,y){
  const z=clamp(cam.zoom*f,.5,3.8),k=z/cam.zoom,X=x-innerWidth/2,Y=y-innerHeight/2

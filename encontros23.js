@@ -147,9 +147,11 @@ const CENAS23={
  quadro(t,dt,A){if(Math.random()<dt*4)A.fumaca(0,1.7,0,1);const g=Math.max(0,Math.min(1,(t-4.6)/1.4)),sent=Math.sin((t-6)*.38)>=0||t<14?1:-1;A.giro=(A.giro||0)+dt*.42*g*sent
  for(const p of A.gente)if(p.roda){const a=p.roda[0]+A.giro,X=Math.cos(a)*p.roda[1],Z=Math.sin(a)*p.roda[1];if(g>0){p.faz='danca';p.mira=null;p.a=Math.atan2(-Math.sin(a)*sent,Math.cos(a)*sent);p.passo+=dt*6;p.x=X;p.z=Z}}
  if(t>4.6)Object.assign(A.foco,{w:10.4});if(t>13)Object.assign(A.foco,{w:7.6,x:2.6,z:-1.8,y:1.1})}},
- 'Festa da padroeira':{dura:21,falas:[[0,'O andor de Santa Luzia sai da capela, coberto de flores.'],[6.5,'Os fiéis seguem com velas e cantam a ladainha.'],[14,'“Santa Luzia, rogai por nós.”']],papos:3,
+ 'Festa da padroeira':{dura:21,falas:[[0,'O andor sai da capela, coberto de flores.'],[6.5,'Os fiéis seguem com velas e cantam a ladainha.'],[14,'Os fiéis acompanham o andor.']],papos:3,
  monta(A){gramado23();start();for(let i=0;i<46;i++)for(let j=0;j<3;j++)B(-13.5+i*.6+(j%2)*.3,.012,.5+(j-1)*.62,.58,.03,.6,[0xd6c29a,0xcdb68b,0xdcc9a4][(i+j)%3]);for(let i=0;i<8;i++){const x=-10.5+i*3;poste23(x,-1.6,3);poste23(x,2.7,3);varal23([x,-1.6],[x,2.7],3,9)}for(let i=0;i<120;i++){const x=random()*26-13,z=.5+(random()-.5)*1.7;O(x,.04,z,.11,.02,.09,pick([0xf6ecd2,0xd86b6b,0xe9b7c0]))}bake()
- const andor=A.objeto(()=>{B(0,1.42,0,1.05,.09,1.35,0x7a4e2e,true);for(const j of [-1,1])B(j*.42,1.38,0,.07,.07,3,0x9b6b3a,true);B(0,1.54,0,.8,.16,1,0xf6ecd2,true);for(let i=0;i<30;i++){const a=i*.2095;G(Math.cos(a)*.47,1.56+(i%3)*.03,Math.sin(a)*.6,.17,.16,.17,[0xfaf3e6,0xe9909a,0xd4525c,0x7f9a55][i%4])}B(0,1.68,0,.46,.14,.46,0xe0b04a,true);imagem19('maria',0,1.75,0,.62);for(const [x,z] of [[-.36,.46],[.36,.46],[-.36,-.46],[.36,-.46]]){C(x,1.8,z,.05,.34,.05,0xfdf6e0);flame15(x,2.02,z,.6)}});root.add(andor);A.andor=andor
+ const pd=padroeiro45()
+ this.falas=[[0,'O andor de '+pd.n+' sai da capela, coberto de flores.'],[6.5,'Os fiéis seguem com velas e cantam a ladainha.'],[14,pd.k==='coracao'?'Sagrado Coração de Jesus, eu confio em Vós!':pd.n+', rogai por nós.']]
+ const andor=A.objeto(()=>Acervo48.andor(pd,.12));root.add(andor);A.andor=andor
  const X0=-3.5,anda=(p,dx,dz)=>Object.assign(p,{dx,dz,a:Math.PI/2,rota:[[30,dz]],v:.72});A.x=X0
  anda(A.pessoa('coroinha',X0+4.2,-.05,1.57,'',{i:0}),4.2,-.05).f.opts.objeto='tocha';anda(A.pessoa('coroinha',X0+4.2,1.05,1.57,'',{i:1}),4.2,1.05).f.opts.objeto='tocha';anda(A.pessoa('celebrante',X0+2.9,.5,1.57,'reza'),2.9,.5).f.opts.barrete=true
  for(const [x,z] of [[1.25,.08],[1.25,.92],[-1.25,.08],[-1.25,.92]])anda(A.pessoa(A.quem(A.homem),X0+x,z,1.57,'carrega',{ombro:z>.5?1:-1,descoberto:true}),x,z)

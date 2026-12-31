@@ -87,7 +87,7 @@ function sessao26(v,p,o,dt,now){
  fala26();const n=q.gente.length;let img='';try{img=revela26(q.foto,q.A,q.gente)}catch(e){console.warn(e)}
  const f=document.createElement('i');f.className='flash26';document.body.append(f);setTimeout(()=>f.remove(),700);tone15(2100,.04,'square',.05);tone15(1300,.06,'square',.05,.07)
  foto26.dia===s.day||Object.assign(foto26,{dia:s.day,n:0});const vale=foto26.n++<3;if(vale){award(3,1,0);for(const g of q.gente)gainSpirit(s.ch.people[g.id],1);save()}
- if(img)polaroid26(img,n>1?'O grupo com o padre':nome+' e o padre',vale?textoXP27('+3 XP • +1 ponto'):'');q.brilho=1;muda('depois')
+ if(img)polaroid26(img,n>1?'O grupo com o padre':nome+' e o padre',vale?textoXP27('+3 de zelo • +1 ponto'):'');q.brilho=1;muda('depois')
  }
  }else if(q.fase==='depois'){
  if(q.t>1.2&&!q.solto){q.solto=true;if(q.foto){q.foto.gesto17=null;q.foto.celular=false}p.celular=false;p.gesto17=null;for(const g of q.gente)g.aceno=1}

@@ -63,7 +63,7 @@ function ensaio20(){
  }
  function fim(){
  spend(custoEnsaio20);c.ensaios++;c.dia=s.day;conclui41('coro');const e=erros>4?1:erros>1?2:3;award(8+e*4,2+e,10);for(const j of vozes20())gainSpirit(s.ch.people[j],2+e);done();sound15('win')
- coro23(()=>sheet15('v15-small',c.ensaios===3?'O coro está pronto!':'Bom ensaio!','<div class=estrelas20>'+[1,2,3].map(q=>'<i class="'+(q<=e?'on':'')+'">'+icon('star')+'</i>').join('')+'</div>'+card(c.ensaios<3?c.ensaios+' de 3 ensaios':c.ensaios===3?'A Missa cantada foi liberada':'Mais fervor para os cantores','+'+(8+e*4)+' XP • +'+(2+e)+' pontos dos fiéis')+btn('Continuar',()=>D.close(),'gold')))
+ coro23(()=>sheet15('v15-small',c.ensaios===3?'O coro está pronto!':'Bom ensaio!','<div class=estrelas20>'+[1,2,3].map(q=>'<i class="'+(q<=e?'on':'')+'">'+icon('star')+'</i>').join('')+'</div>'+card(c.ensaios<3?c.ensaios+' de 3 ensaios':c.ensaios===3?'A Missa cantada foi liberada':'Mais fervor para os cantores','+'+(8+e*4)+' de zelo • +'+(2+e)+' de estima dos fiéis')+btn('Continuar',()=>D.close(),'gold')))
  }
  canta()
 }

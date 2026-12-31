@@ -143,11 +143,11 @@ function devolve27(){
  if(cinema||workshopActive||studio)return
  D.close();if(!room){room=true;[ac,az]=spawn12();rebuild()}dest=[];goal=null;home();hud()
  if(naSacristia27){discard(naSacristia27);naSacristia27=null}
- cena27('devolve',()=>{award(4,2,0,0);hud();sound15('good');note('O Santíssimo voltou ao sacrário. +4 XP e +2 pontos dos fiéis.')})
+ cena27('devolve',()=>{award(4,2,0,0);hud();sound15('good');note('O Santíssimo voltou ao sacrário. +4 de zelo e +2 de estima dos fiéis.')})
 }
 function pedeVolta27(xp,pts){
  if(!reserva27())return false
- sheet15('v15-small','A capela está limpa',card('Traga as hóstias de volta','A âmbula ficou na sacristia, com as velas acesas. Leve o Santíssimo ao sacrário para terminar a limpeza.')+(xp?card('+'+xp+' XP • +'+pts+' pontos dos fiéis','Limpeza concluída'):'')+btn('Levar de volta ao sacrário',devolve27,'gold')+btn('Fazer depois',()=>D.close(),''));return true
+ sheet15('v15-small','A capela está limpa',card('Traga as hóstias de volta','A âmbula ficou na sacristia, com as velas acesas. Leve o Santíssimo ao sacrário para terminar a limpeza.')+(xp?card('+'+xp+' de zelo • +'+pts+' de estima dos fiéis','Limpeza concluída'):'')+btn('Levar de volta ao sacrário',devolve27,'gold')+btn('Fazer depois',()=>D.close(),''));return true
 }
 
 // ---------- Exposição: o padre escolhe quando fazer ----------
@@ -162,6 +162,6 @@ function repoe27(){
  D.close();if(!room){room=true;[ac,az]=spawn12();rebuild()}dest=[];goal=null;home();hud()
  cena27('repoe',()=>{
  const ja=s.ch.bencaoDia===s.day;if(!ja){s.ch.bencaoDia=s.day;award(6,3,0);for(const p of crowd16.list)gainSpirit(s.ch.people[p.id],2);save()}
- hud();note(ja?'O Santíssimo voltou ao sacrário.':'Bênção do Santíssimo dada. +6 XP e +3 pontos.')
+ hud();note(ja?'O Santíssimo voltou ao sacrário.':'Bênção do Santíssimo dada. +6 de zelo e +3 pontos.')
  })
 }

@@ -7,10 +7,10 @@ const Foto32=(()=>{
  }
  function desenha(g,p,fundo){
  const n=Elenco.hash(p.seed)>>>0,rand=k=>((n>>>k)&31)/31
- const ang=(rand(0)-.5)*1.72,ab=p.cabeca===3?.481:p.cabeca===4?.413:p.crianca?.41:.345+rand(8)*.042
+ const ang=(rand(0)-.5)*1.49,ab=p.cabeca===3?.481:p.cabeca===4?.413:p.crianca?.41:.35+rand(8)*.04
  const f=document.createElement('canvas');f.width=f.height=384
  const sacerdote=p.seed==='antonio'||p.clero||String(p.seed).startsWith('pe-')
- Elenco.render3d(f,{...p,sorriso:sacerdote?.005:.004+rand(11)*.009,olhar:-ang*.0038},{portrait:true,covered:false,angle:ang,role:sacerdote?'padre':'fiel',fase:0,alturaFoto:.53+rand(4)*.924,virar:-ang*.49+(rand(17)-.5)*.25,inclinar:(rand(21)-.5)*.29,baixar:-.07-rand(4)*.09+(rand(12)-.5)*.09,enquadrar:ab,centroY:p.cabeca>=3?-.014:-.026})
+ Elenco.render3d(f,{...p,sorriso:sacerdote?.004:.002+rand(11)*.0085,olhar:-ang*.0031},{portrait:true,covered:false,angle:ang,role:sacerdote?'padre':'fiel',fase:0,alturaFoto:.23+rand(4)*.91,virar:-ang*.52+(rand(17)-.5)*.25,inclinar:(rand(21)-.5)*.29,baixar:-.039-rand(4)*.074+(rand(12)-.5)*.09,enquadrar:ab,centroY:p.cabeca>=3?-.014:-.026})
  g.save()
  if(fundo){
  const w=fundo.width,h=fundo.height,k=Math.min(w,h)*.69

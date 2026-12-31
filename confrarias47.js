@@ -5,10 +5,10 @@ const CONF47={
  ms:{zelo:['Zelar pela capela','hammer','Obras 8% mais baratas e conserto da capela pela metade.',{p:1,d:4}],terco:['Terço dos homens','circle-dot','Homens que não rezavam voltam para a Missa.',{p:1.6,f:.12}],fe:['Defender a fé','shield','Estudam a doutrina e respondem com caridade.',{x:3.2,p:.6}]}},
  apostolado:{n:'Apostolado da Oração',quem:'Casais, viúvas, homens e mulheres',ic:'heart',fita:'#b0303c',lema:'Advéniat regnum tuum',tr:'Venha a nós o vosso reino',se:()=>'',
  d:'Fita vermelha e o Coração de Jesus no peito. Oferecem o dia inteiro a Deus, com tudo o que ele traz.',
- ms:{sextas:['Primeiras sextas-feiras','calendar-heart','Esmolas 10% maiores, e 25% às sextas.',{p:1.4}],doentes:['Rezar com os enfermos','bed','Comunhão aos doentes rende 30% mais pontos.',{p:2}],lares:['O Sagrado Coração nos lares','house','Visitam famílias e trazem gente de volta.',{p:1,f:.12}]}},
+ ms:{sextas:['Primeiras sextas-feiras','calendar-heart','Esmolas 10% maiores, e 25% às sextas.',{p:1.4}],doentes:['Rezar com os enfermos','bed','Comunhão aos doentes rende 30% mais estima.',{p:2}],lares:['O Sagrado Coração nos lares','house','Visitam famílias e trazem gente de volta.',{p:1,f:.12}]}},
  filhas:{n:'Pia União das Filhas de Maria',quem:'Moças solteiras',ic:'flower-2',fita:'#79a9d8',lema:'Ecce ancílla Dómini',tr:'Eis aqui a serva do Senhor',se:()=>s.ch.volta26.ativos.length>=25||livre13()?'':'Reúna 25 famílias',
  d:'Vestido branco e fita azul-clara. Imitam a pureza e a alegria de Nossa Senhora.',
- ms:{altar:['Flores e toalhas do altar','flower','Flores e limpeza pela metade, e +10% de XP nas Missas.',{p:1}],maes:['Ajudar as mães com o catecismo','book-open','As crianças chegam mais preparadas.',{p:1.6,x:1.4}],novena:['Novenas de casa em casa','music','Cada novena traz alguém novo.',{p:1,f:.12}]}},
+ ms:{altar:['Flores e toalhas do altar','flower','Flores e limpeza pela metade, e +10% de zelo nas Missas.',{p:1}],maes:['Ajudar as mães com o catecismo','book-open','As crianças chegam mais preparadas.',{p:1.6,x:1.4}],novena:['Novenas de casa em casa','music','Cada novena traz alguém novo.',{p:1,f:.12}]}},
  cruzada:{n:'Cruzada Eucarística',quem:'Crianças',ic:'sun',fita:'#d9a02f',lema:'Reza, comunga, sacrifica-te, sê apóstolo',tr:'As quatro regras do cruzado',se:()=>(cont41().tipo[4]||0)>=2||livre13()?'':'Avalie 2 crianças para a Primeira Comunhão',
  d:'Pequenos soldados de Nosso Senhor, com a cruz no peito. Anotam cada oração e cada sacrifício.',
  ms:{tesouro:['Tesouro espiritual','sparkles','Orações e sacrifícios anotados no caderno.',{x:4}],amigos:['Convidar os amigos','users','Cada criança traz outra, e a outra traz os pais.',{p:.8,f:.14}],padres:['Rezar pelos sacerdotes','church','O padre ganha 10 de energia toda semana.',{x:1.6,p:1.2}]}}}
@@ -16,7 +16,7 @@ const conf47=()=>s.ch.conf47??={g:{},fila:[],dia:-1,ult:-1}
 const ativa47=(k,m)=>s.ch?.conf47?.g[k]?.m===m
 const obra47=()=>ativa47('mariana','zelo')?.08:0
 const aberta47=()=>feito43('confraria')||livre13()||Object.keys(conf47().g).length>0
-const fita47=(k,cls='')=>'<i class="fita47 '+cls+'" style="--f:'+CONF47[k].fita+'">'+icon(CONF47[k].ic)+'</i>'
+const fita47=(k,cls='')=>Insignias48.emblema(k,cls)
 
 /* ---------- Quem pede para entrar ---------- */
 // [quem, 'm' ou 'h' ou 'c', nome, o que diz, onde pode entrar, por que]
@@ -63,7 +63,7 @@ function funda47(k){
 }
 const missoes47=(k,fn,at)=>'<div class=miss47>'+Object.entries(CONF47[k].ms).map(([m,[n,ic,d]])=>btn(icon(ic)+'<span><b>'+n+'</b><small>'+d+'</small></span>'+(at===m?icon('check'):''),()=>fn(m),at===m?'on':'')).join('')+'</div>'
 const premio47=(k,g)=>{const e=CONF47[k].ms[g.m][3],q=.4+g.z/125;return {x:Math.round((e.x||0)*g.n*q),p:Math.round((e.p||0)*g.n*q),d:Math.round((e.d||0)*g.n*q),f:Math.floor((e.f||0)*g.n*q)}}
-const texto47=p=>[p.x&&'+'+xp27(Math.round(p.x*.6))+' XP',p.p&&'+'+xp27(p.p)+' pontos',p.d&&'+'+cash(p.d),p.f&&'+'+p.f+(p.f===1?' família':' famílias')].filter(Boolean).join(' • ')
+const texto47=p=>[p.x&&'+'+xp27(Math.round(p.x*.6))+' de zelo',p.p&&'+'+xp27(p.p)+' de estima',p.d&&'+'+cash(p.d),p.f&&'+'+p.f+(p.f===1?' família':' famílias')].filter(Boolean).join(' • ')
 let sel47=null
 function confrarias47(k){
  if(k!==undefined)sel47=k;const c=conf47();chega47();let b=''
@@ -72,8 +72,8 @@ function confrarias47(k){
  const i=sel47,g=c.g[i],C=CONF47[i],reu=s.day-g.reu>=10,muda=s.day-g.mud>=7||g.mud===g.d
  b+='<div class=entra47>'+fita47(i,'grande')+'<b>“'+C.lema+'”</b><small>'+C.tr+'</small></div><div class=facts15><span>'+icon('users')+'<b>'+g.n+'</b>membros</span><span>'+icon('flame')+'<b>'+g.z+'%</b>fervor</span></div><p class=lead43>Todo domingo: '+(texto47(premio47(i,g))||'bons frutos')+'.</p>'
  +(reu?btn(icon('message-circle')+'Reunir a confraria',()=>reuniao47(i),'gold'):'<p class=lead43>A próxima reunião com o padre é em '+(10-s.day+g.reu)+((10-s.day+g.reu)===1?' dia':' dias')+'.</p>')
- +'<h3>Missão</h3>'+missoes47(i,m=>{if(m===g.m)return;if(!muda)return note('Dê uma semana à missão atual antes de mudar.');g.m=m;g.mud=s.day;soma41('missoes47');sound15('good');save();confrarias47()},g.m)+btn('Voltar',()=>confrarias47(null),'')
- return sheet15('v15-small v47c',C.n,b)
+ +Vestes48.controle(i)+'<h3>Missão</h3>'+missoes47(i,m=>{if(m===g.m)return;if(!muda)return note('Dê uma semana à missão atual antes de mudar.');g.m=m;g.mud=s.day;soma41('missoes47');sound15('good');save();confrarias47()},g.m)+btn('Voltar',()=>confrarias47(null),'')
+ sheet15('v15-small v47c',C.n,b);Vestes48.mostra(i);return
  }
  sel47=null
  b+='<div class=lista47>'+Object.entries(CONF47).map(([i,C])=>{const g=c.g[i],t=C.se();return g?btn(fita47(i)+'<span><b>'+C.n+'</b><small>'+C.ms[g.m][0]+' • '+g.n+' membros</small><u><i style="width:'+g.z+'%"></i></u></span>'+(s.day-g.reu>=10?'<em>Reunir</em>':icon('chevron-right')),()=>confrarias47(i)):btn(fita47(i,'falta')+'<span><b>'+C.n+'</b><small>'+(t?'Libera com: '+t:C.quem)+'</small></span>'+(t?icon('lock'):'<em>Fundar</em>'),()=>t?note('Libera com: '+t+'.'):funda47(i),t?'off15':'')}).join('')+'</div><p class=lead43>Cada fiel entra em uma confraria só. Fundar custa '+cash(40)+', para as fitas e as medalhas.</p>'

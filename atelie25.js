@@ -5,7 +5,7 @@ const tem25=t=>s.items.filter(a=>a.type===t)
 function falta25(k){
  if(livre13()||k==='atelie'&&tem25('oficina').length||k==='loja'&&tem25('lojinha').length)return ''
  if(k==='atelie')return h43().teresa?'':'Uma artesã vai procurar o padre'
- const [l,g]=libera25[k];return !unlocked(l)?'Nível '+l+' do padre':s.stage<g?'Igreja no nível '+(g+1):''
+ const [l,g]=libera25[k];return !unlocked(l)?'Grau '+l+' do padre':s.stage<g?'Igreja no nível '+(g+1):''
 }
 const trava25=k=>k==='oficina'?falta25('atelie'):k==='lojinha'?falta25('loja'):''
 const segundo25=k=>['oficina','lojinha'].includes(k)&&s.items.some(a=>a.type===k)&&!(s.stock[k]>0)?(k==='oficina'?'Você já tem um ateliê. Evolua o que já existe.':'Você já tem uma lojinha. Evolua a que já existe.'):''
@@ -163,7 +163,7 @@ const tempo25=t=>t>=60?Math.floor(t/60)+' min '+String(Math.round(t%60)).padStar
 const custa25=k=>Object.entries(peca25[k][1]).map(([m,n])=>'<u class="'+(at25().mat[m]<n?'falta':'')+'">'+n+' '+(m==='ouro'?n>1?'folhas de ouro':'folha de ouro':m==='tinta'?n>1?'tintas':'tinta':m)+'</u>').join(' ')
 // O que falta para liberar cada parte, item por item.
 function requis25(k){
- if(k==='atelie')return '<ul class=requis25>'+[['Quite a chácara',!!s.own&&!story14().debt],['Padre no nível 5',level()>=5],['Converse com a artesã que vai escrever para a capela',!!h43().teresa]].map(([t,ok])=>'<li class="'+(ok?'ok':'')+'">'+icon(ok?'check':'x')+t+'</li>').join('')+'</ul>'
+ if(k==='atelie')return '<ul class=requis25>'+[['Quite a chácara',!!s.own&&!story14().debt],['Padre no grau 5',level()>=5],['Converse com a artesã que vai escrever para a capela',!!h43().teresa]].map(([t,ok])=>'<li class="'+(ok?'ok':'')+'">'+icon(ok?'check':'x')+t+'</li>').join('')+'</ul>'
  const [l,g]=libera25[k],n=livre13()?99:level(),r=[['Padre no nível '+l+(n<l?' (está no '+n+')':''),n>=l],['Igreja: '+levels[g]+(s.stage<g&&!livre13()?' (hoje: '+levels[s.stage]+')':''),livre13()||s.stage>=g]]
  if(k==='atelie')r.push([cash(defs.oficina[3])+' para a construção',canPay(defs.oficina[3])])
  if(k==='loja')r.push([cash(defs.lojinha[3])+' para a construção',canPay(defs.lojinha[3])])

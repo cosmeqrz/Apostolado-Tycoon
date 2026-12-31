@@ -1,7 +1,8 @@
 // Agenda da capela: horários das Missas, visitas e passagem dos dias.
 const acolytes15=[5,16,23,40,8,34],nivelAcolito17=k=>1+(k>>1)
 const hours15=['07h','09h30','11h','16h','19h'],clock15=[7,9.5,11,16,19],slotOf15=[-1,0,1,3,4],visitClock15=[9.5,11,14,16,19,20.5]
-const crowd15={wd:[0,-3,-4,2,6],sun:[-8,0,3,-4,4]}
+// À noite, com as tarefas do dia feitas, vem mais gente. Ao meio-dia, quase ninguém consegue sair.
+const crowd15={wd:[.85,.7,.38,.65,1.3],sun:[.86,1,.5,.72,1.18]}
 let bells15=0
 const women15=new Set([1,3,6,7,10,12,14,17,19,20,22]),woman15=i=>women15.has(i%25)
 const isSunday15=d=>d%7===0
@@ -46,10 +47,10 @@ function turnout(d=s.day){
  if(d===0&&!s.masses)return Math.min(8,s.flock)
  let sun=isSunday15(d),fest=ready()&&!!feast(d),p=mean(),r=d===s.day?s.ch.returning||0:0
  let percent=fest?Math.min(100,62+p*.34+r):sun?Math.min(92,(ready()?28:26)+p*.2+r):Math.min(30,4+p*.1+r*.5)
- percent+=melhorias26()*(sun||fest?2:1) + crowd15[sun||fest?'sun':'wd'][massAt15(d).h]
+ percent=(percent+melhorias26()*(sun||fest?2:1))*crowd15[sun||fest?'sun':'wd'][massAt15(d).h]
  const estimativa=Math.round(s.flock*(percent+rank14('mentor')*5)/100)+rite().extra
  // As primeiras famílias formam o núcleo que acompanha o padre aos domingos.
- return Math.min(s.flock,Math.max(rite().servers+1,sun||fest?8+s.ch.rep:0,estimativa))
+ return Math.min(s.flock,Math.max(rite().servers+1,sun||fest?Math.round((8+s.ch.rep)*crowd15.sun[massAt15(d).h]):0,estimativa))
 }
 
 // Folha com classe própria. Mantém a rolagem quando a mesma tela é redesenhada.
@@ -101,7 +102,7 @@ function monthGrid15(){
 }
 function dayPanel15(d){
  let rec=s.ch.journal[d],mass=eventAt(d),now=d===s.day,{h,m}=massAt15(d),title=date(d).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}),html='<section class=panel15><div class=row><div><small>'+(now?'Hoje':d<s.day?'Dia encerrado':'Em '+(d-s.day)+(d-s.day===1?' dia':' dias'))+'</small><h3>'+title+'</h3></div>'+(feast(d)&&ready()?'<span class=badge15>'+icon('star')+feast(d)+'</span>':'')+'</div>'
- if(rec)html+='<p>'+icon('church')+rec.title+'</p><div class=facts15><span><b>'+rec.n+'</b>presentes</span><span><b>'+cash(rec.donation)+'</b>esmolas</span><span><b>+'+xp27(rec.xp)+'</b>XP</span></div>'
+ if(rec)html+='<p>'+icon('church')+rec.title+'</p><div class=facts15><span><b>'+rec.n+'</b>presentes</span><span><b>'+cash(rec.donation)+'</b>esmolas</span><span><b>+'+xp27(rec.xp)+'</b>de zelo</span></div>'
  else if(d<s.day)html+='<p>Sem Missa neste dia.</p>'
  else if(mass){
  html+='<div class=pick15><span>Horário</span><div>'+hours15.map((t,i)=>btn(t,()=>{setMass15(d,{h:i});calendarPage()},i===h?'on':'')).join('')+'</div></div><div class=pick15><span>Como</span><div>'+[['play','Celebrar'],['sim','Resumir']].map(([k,n])=>btn(icon(k==='sim'?'fast-forward':'church')+n,()=>{setMass15(d,{m:k});calendarPage()},m===k?'on':'')).join('')+'</div></div>'

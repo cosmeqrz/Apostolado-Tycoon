@@ -58,8 +58,8 @@ function fim22(como=''){
  for(const w of cena22.gente)gainSpirit(s.ch.people[w.id],4)
  save();placaSabado22();if(room&&!studio&&!cinema&&!workshopActive){montaSabado22();crowdReset16()}hud()
  // Com o jogador na capela, o pedido para trazer as hóstias aparece logo; de longe, fica no próximo passo.
- if(!reserva27())return note('Capela limpa'+como+'! +'+xp+' XP • +'+pts+' pontos.')
- if(como||!room||studio||cinema||workshopActive||D.open)note('Capela limpa'+como+'! +'+xp+' XP • +'+pts+' pontos. Falta levar as hóstias de volta ao sacrário.')
+ if(!reserva27())return note('Capela limpa'+como+'! +'+xp+' de zelo • +'+pts+' pontos.')
+ if(como||!room||studio||cinema||workshopActive||D.open)note('Capela limpa'+como+'! +'+xp+' de zelo • +'+pts+' de estima. Falta levar as hóstias de volta ao sacrário.')
  else pedeVolta27(xp,pts)
 }
 
@@ -161,7 +161,7 @@ const target22=target;target=function(){
 let avisei22=-1
 const services22=services;services=function(){
  if(suja22()&&required()&&avisei22!==s.day&&!s.ch.faxina){avisei22=s.day
- return sheet15('v15-small','A capela está suja',card('Ninguém limpou no sábado','Com a capela suja, as esmolas, o XP e os pontos desta Missa caem bastante.')+btn(icon('sparkles')+'Limpar agora',comeca22,'gold')+btn('Celebrar assim mesmo',()=>{D.close();services22()},''))}
+ return sheet15('v15-small','A capela está suja',card('Ninguém limpou no sábado','Com a capela suja, as esmolas, o zelo e a estima desta Missa caem bastante.')+btn(icon('sparkles')+'Limpar agora',comeca22,'gold')+btn('Celebrar assim mesmo',()=>{D.close();services22()},''))}
  if(s.ch.faxina&&suja22()&&required())return note('Termine a limpeza antes da Missa.')
  return services22()
 }

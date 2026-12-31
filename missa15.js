@@ -5,9 +5,9 @@ function massChoice(){
  if(!dev13&&!required())return planner()
  setup8()
  let f=rite(),en=livre13()?0:f.energy+(solemn()?6:0),h=massAt15().h
- sheet15('v15-mass',special()||'Missa livre','<div class=pick15><span>Horário</span><div>'+hours15.map((t,i)=>btn(t,()=>{setMass15(s.day,{h:i});massChoice()},i===h?'on':'')).join('')+'</div></div><div class=forms15>'+forms.map((v,i)=>{
+ sheet15('v15-mass',special()||'Missa livre','<div class=pick15><span>Horário</span><div>'+hours15.map((t,i)=>btn(t+povoHora48(s.day,i),()=>{setMass15(s.day,{h:i});if(!troca48)massChoice()},i===h?'on':'')).join('')+'</div></div><div class=forms15>'+forms.map((v,i)=>{
  let open=permitted(i)
- return btn(icon(open?['book-open','music','crown'][i]:'lock')+'<b>'+v.title+'</b><small>'+(open?v.servers+' acólitos'+(i===2?' e 2 padres':''):!unlocked(i+1)?'Nível '+(i+1):!coroPronto20()?'Falta o coro':i===2&&!ready()?'Pede a capela':'Só em '+proxima17())+'</small>',()=>{if(!open&&unlocked(i+1)&&!coroPronto20()&&mestraVem20())return coroMenu20();if(!open)return note(!unlocked(i+1)?v.title+' libera no nível '+(i+1)+'.':!coroPronto20()?'Esta Missa precisa de um coro ensaiado.':!ready()?'A Missa solene precisa da capela restaurada.':'A Missa solene fica para as festas e o primeiro domingo do mês, quando os padres convidados podem vir. A próxima é em '+proxima17()+'.');s.form=i;s.ch.crew=[];save();massChoice()},s.form===i?'on':open?'':'off')
+ return btn(icon(open?['book-open','music','crown'][i]:'lock')+'<b>'+v.title+'</b><small>'+(open?v.servers+' acólitos'+(i===2?' e 2 padres':''):!unlocked(i+1)?'Grau '+(i+1):!coroPronto20()?'Falta o coro':i===2&&!ready()?'Pede a capela':'Só em '+proxima17())+'</small>',()=>{if(!open&&unlocked(i+1)&&!coroPronto20()&&mestraVem20())return coroMenu20();if(!open)return note(!unlocked(i+1)?v.title+' libera no grau '+(i+1)+'.':!coroPronto20()?'Esta Missa precisa de um coro ensaiado.':!ready()?'A Missa solene precisa da capela restaurada.':'A Missa solene fica para as festas e o primeiro domingo do mês, quando os padres convidados podem vir. A próxima é em '+proxima17()+'.');s.form=i;s.ch.crew=[];save();massChoice()},s.form===i?'on':open?'':'off')
  }).join('')+'</div><p class=feitio17>'+feitio17[s.form||0]+'<i>'+[1,2,3].map(k=>'<u class="'+(k<=(s.form||0)+1?'on':'')+'"></u>').join('')+'<small>'+['Fácil','Média','Difícil'][s.form||0]+'</small></i></p><div class=facts15><span>'+icon('users')+'<b>'+turnout()+'</b>fiéis</span><span>'+icon('zap')+'<b>'+en+'</b>energia</span><span>'+icon('coins')+'<b>'+cash(litcost()+(h===4?2:0))+'</b>na conta</span></div>'+
  btn(icon('church')+(today('conf')?'Continuar a celebração':'Celebrar'),()=>{
  if(!livre13()&&s.ch.energy<en)return note('Falta energia. Escolha uma forma mais simples ou resuma a Missa.')
@@ -32,13 +32,15 @@ function recitation(next,paint,video=null,rito=null){
  const box=document.createElement('section');box.className='cadence rite15'+(video?' video15':'');document.body.append(box)
  box.innerHTML=(video?'<b class=live15>REC</b>':'')+'<canvas></canvas><div class=verse15><small>'+(video?'Gravação':['Missa rezada','Missa cantada','Missa solene'][s.form||0])+'</small><b><span></span></b>'+(rito?'<em></em>':'')+'</div><div class=meter15><span>'+(video?'Ritmo':'Fervor')+'</span><i><u></u></i></div><div class=combo15></div><div class=call15></div><div class=keys15>'+['A','S','D'].map((t,i)=>'<button data-lane="'+i+'" aria-label="Coluna '+t+'"><kbd>'+t+'</kbd>'+(rito?'<span>'+rito.cols[i]+'</span>':'')+'</button>').join('')+'</div>'+btn15sound()
  let c=box.querySelector('canvas'),g=c.getContext('2d'),buttons=[...box.querySelectorAll('.keys15 button')],verse=box.querySelector('.verse15 b'),gauge=box.querySelector('.meter15 u'),chain=box.querySelector('.combo15'),call=box.querySelector('.call15')
- let combo=0,score=0,hit=0,n=video?video.notes:0,notes=[],starts=[],t=!rito||rito.first?3.1:2.3,W,H,cx,lane,top,line,step=2,fervor=0,shown=0,sparks=[],waves=[],press=[0,0,0]
+ let combo=rito?.combo||0,score=0,hit=0,n=video?video.notes:0,notes=[],starts=[],t=!rito||rito.first?3.1:1.9,W,H,cx,lane,top,line,step=2,fervor=rito?.fervor||0,shown=rito?.fervor||0,sparks=[],waves=[],press=[0,0,0]
  let start=performance.now(),paused=0,last=start,form=rito?.form||0,dedo37=matchMedia('(pointer:coarse)').matches,ease=video?video.ease:rank14('mentor')*.006+[.045,.02,0][form]+(dedo37?.03:0),travel=[2.3,2,1.75][form],holds=[null,null,null]
  if(rito){
  // Rezada: notas soltas e calmas. Cantada: notas longas. Solene: longas, duplas e bem mais juntas.
- let per=[5,7,9][form],beat=[[1.06,.9,1.12,.86],[.84,.64,.9,.56],[.66,.52,.76,.44]][form],i=0
+ let per=[5,7,9][form],beat=[[1.06,.9,1.12,.86],[.84,.64,.9,.56],[.66,.52,.76,.44]][form],i=rito.base||0
  rito.lista.forEach((k,part)=>{
  starts.push(t-.9)
+ // A frase inteira: uma nota para cada sílaba, sem parar no meio.
+ per=silabas26[k].split(' ').length
  for(let q=0;q<per;q++,i++){
  let v=211+i*13+part*37+s.day*5+form*81,l=Math.floor(daily7(v)*3),a=notes.at(-1);if(a&&notes.at(-2)?.l===l&&a.l===l)l=(l+1)%3
  step=clamp(step+[-2,-1,1,2,1,-1][Math.floor(daily7(v+400)*6)],0,8)
@@ -47,7 +49,7 @@ function recitation(next,paint,video=null,rito=null){
  else if(form===2&&i%8===5)notes.push({t,l:(l+1+Math.floor(daily7(v+9)*2))%3,f:mode15[Math.min(8,step+2)],gold:false,part,gemea:true})
  t+=beat[Math.floor(daily7(v+800)*4)]
  }
- t+=.55})
+ t+=.55});rito.base=i
  n=notes.length
  }else for(let i=0;i<n;i++){
  step=clamp(step+[-2,-1,1,2,1,-1][Math.floor(daily7(210+i+(video?.seed||0))*6)],0,8);if(i===n-1)step=4
@@ -79,7 +81,7 @@ function recitation(next,paint,video=null,rito=null){
  function miss(l){if(l!=null){rito?.erra(l);livro?.erro(l)}combo=0;fervor=Math.max(0,fervor-.13);chain.classList.remove('on')}
  // Vale a hora em que o dedo encostou, mesmo que o aparelho esteja ocupado desenhando a cena.
  function strike(i,quando){
- let now=clock();if(quando&&!paused)now=clamp((quando-start)/1000,now-.18,now)
+ if(quando)quando-=relogioT.fora();let now=clock();if(quando&&!paused)now=clamp((quando-start)/1000,now-.18,now)
  press[i]=1;aperta37(i,'toca37')
  if(now<1.2)return
  // Com duas figuras ao alcance, vale a da coluna tocada e, depois, a mais próxima da linha.
@@ -175,7 +177,7 @@ function recitation(next,paint,video=null,rito=null){
  if(now<notes.at(-1).t+(notes.at(-1).len||0)+1)return requestAnimationFrame(run)
  window.removeEventListener('keydown',key);window.removeEventListener('keyup',keyOff);window.removeEventListener('pointerup',solta);window.removeEventListener('pointercancel',solta);window.removeEventListener('resize',fit);document.removeEventListener('visibilitychange',vis);drone15(false);box.remove()
  fervor15*=.6
- if(rito){rito.score+=score;rito.n+=n;prayer=clamp(Math.round(rito.score/rito.n),0,100)}else prayer=Math.min(100,Math.round(score/n))
+ if(rito){rito.score+=score;rito.n+=n;rito.combo=combo;rito.fervor=fervor;prayer=clamp(Math.round(rito.score/rito.n),0,100)}else prayer=Math.min(100,Math.round(score/n))
  next()
  }
  box.rite15={notes,clock,strike,release}
@@ -243,8 +245,8 @@ function results(hits,out,n,sim=false){
  let cta=r.next==='offer'?'Ouvir Dona Helena':r.next==='network'?'Falar com Miguel':'Continuar'
  sheet15('v15-result'+(stars===3?' glory':''),first?'Santa Luzia reabriu!':sim?'Missa resumida':'Depois da Missa',
  (sim?'':'<div class=stars15>'+[0,1,2].map(k=>'<i class="'+(k<stars?'on':'')+'" style="animation-delay:'+(.25+k*.28)+'s">'+icon('star')+'</i>').join('')+'</div>')+
- (r.suja?'<p class=warn15>'+icon('triangle-alert')+'Capela suja: esmolas, XP e pontos bem menores. No sábado, comece a limpeza.</p>':'')+
- '<div class=facts15><span>'+icon('users')+'<b data-up='+n+'>'+n+'</b>fiéis</span><span>'+icon('coins')+'<b data-up='+r.donation+'>'+r.donation+'</b>esmolas</span><span>'+icon('sparkles')+'<b data-up='+xp27(r.xp)+'>'+xp27(r.xp)+'</b>XP</span><span>'+icon('heart')+'<b data-up='+xp27(r.points)+'>'+xp27(r.points)+'</b>pontos</span></div>'+
+ (r.suja?'<p class=warn15>'+icon('triangle-alert')+'Capela suja: esmolas, zelo e estima bem menores. No sábado, comece a limpeza.</p>':'')+
+ '<div class=facts15><span>'+icon('users')+'<b data-up='+n+'>'+n+'</b>fiéis</span><span>'+icon('coins')+'<b data-up='+r.donation+'>'+r.donation+'</b>esmolas</span><span>'+icon('sparkles')+'<b data-up='+xp27(r.xp)+'>'+xp27(r.xp)+'</b>de zelo</span><span>'+icon('heart')+'<b data-up='+xp27(r.points)+'>'+xp27(r.points)+'</b>pontos</span></div>'+
  (sim?'':'<div class=marks15>'+[['music','Orações',r.rhythm/100],['bell','Sineta',bells15/3],...(big?[['message-circle','Sermão',hits/5]]:[]),['shirt','Paramentos',Math.min(1,vestScore/24)],['flame','Altar',prep17]].map(([ic,t,v])=>'<div>'+icon(ic)+'<span>'+t+'</span><i><u style="width:'+Math.round(v*100)+'%"></u></i></div>').join('')+'</div>'+who.map((w,k)=>'<div class=com15>'+avatar15(w,'mini')+'<p><b>'+w+'</b> '+talk[k]+'</p></div>').join(''))+
  (r.retornos?'<p class=story>+'+r.retornos+(r.retornos===1?' família':' famílias')+' após a Missa · '+meta26()+'</p>':'')+
  (first?'<p class=story>“Hoje os nossos fiéis voltaram para casa.” Helena sorri na última fileira.</p>':'')+

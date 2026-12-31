@@ -46,4 +46,4 @@ function chapterDoor(){
  if(room)return stagePlace(false)
  walk(...door(),()=>stagePlace(false,true))
 }
-function stats6(){let c=s.ch;modal('O apostolado',card(priest,c.xp+' XP • '+c.energy+'/'+energy14()+' de energia. Dormir recupera a energia.')+card('100 famílias • '+mean()+'% de disposição',c.points+' pontos dos fiéis. Distribua seus pontos no menu Progresso.')+card(cash(s.funds),'As esmolas da Missa e das visitas sustentam o apostolado.')+btn('Ver as famílias',()=>families())+btn('Recursos de teste',settings,''))}
+function stats6(){let c=s.ch;modal('O apostolado',card(priest,c.xp+' de zelo • '+c.energy+'/'+energy14()+' de energia. Dormir recupera a energia.')+card('100 famílias • '+mean()+'% de disposição',c.points+' de estima dos fiéis. Use em Crescer no ofício.')+card(cash(s.funds),'As esmolas da Missa e das visitas sustentam o apostolado.')+btn('Ver as famílias',()=>families())+btn('Recursos de teste',settings,''))}

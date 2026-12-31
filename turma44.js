@@ -28,7 +28,7 @@ const abertas44=()=>{
 }
 const chance44=(k,id)=>{const g=h44().g[id],t=tarefas44[k];return Math.round(clamp(42+nivelT44(g)*10+(t[1]===id?26:0)-t[3]*6,20,97))}
 const estr44=n=>'<i class=nv44>'+[1,2,3,4,5].map(i=>'<u class="'+(i<=n?'on':'')+'"></u>').join('')+'</i>'
-function premio44(p){return [p.x&&'+'+xp27(Math.round(p.x*1.5))+' XP',p.p&&'+'+xp27(p.p)+' pontos',p.d&&'+'+cash(p.d),p.f&&'+'+p.f+(p.f===1?' fiel':' fiéis')].filter(Boolean).join(' • ')}
+function premio44(p){return [p.x&&'+'+xp27(Math.round(p.x*1.5))+' de zelo',p.p&&'+'+xp27(p.p)+' de estima',p.d&&'+'+cash(p.d),p.f&&'+'+p.f+(p.f===1?' fiel':' fiéis')].filter(Boolean).join(' • ')}
 let abaT44='tarefas',pick44=null
 function turma44(aba){
  if(aba)abaT44=aba;const h=h44(),g=h.g,tem=Object.keys(g);if(!tem.length)abaT44='gente';let b=''

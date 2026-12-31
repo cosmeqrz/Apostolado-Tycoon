@@ -1,0 +1,18 @@
+.pad48{display:inline-block;flex:none;width:62px;height:78px;border:2px solid #ab854d;box-shadow:0 0 0 2px #493127;background-size:306% 306%;border-radius:24px 24px 6px 6px}
+.pad48.destaque48{width:min(48vw,190px);height:auto;aspect-ratio:4/5;border-radius:78px 78px 10px 10px;margin:8px auto}
+.pad45 button:has(.pad48){padding:9px;gap:13px;min-height:100px}
+.fita47.brasao48{background:none!important;box-shadow:none!important;overflow:visible!important;display:inline-grid;place-items:center}
+.fita47.brasao48 img{width:100%!important;height:100%!important;object-fit:contain;border-radius:0!important;filter:drop-shadow(0 1px 1px #40201b45)}
+.vestes48{background:linear-gradient(109deg,#ddd2bc,#f6efdd);border:1px solid #c2ac84;padding:5px 12px 5px 0;border-radius:15px;display:flex;align-items:center;font-size:14px}
+.vestes48 canvas{width:35%;min-width:0;max-width:118px}.vestes48 p{margin:6px 0 12px}.vestes48 button{font-size:13px!important;line-height:1.2;white-space:normal!important}
+.acervo48{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,42%),1fr));gap:10px;padding:12px 0}
+.acervo48 button{display:flex;flex-direction:column;justify-content:flex-start;align-items:center;border:1px solid #cec0a6;background:#f4eede;padding:8px;border-radius:10px;gap:8px;color:#443324;line-height:1.22;font:600 14px Georgia,serif;position:relative}
+.acervo48 canvas,.acervo48 .pad48,.acervo48.fotos i{width:100%;height:auto;display:block;position:static;margin:0}
+.acervo48 button.amp48{grid-column:1/-1;background:#e9dfcb}
+.acervo48 .amp48>*{max-width:min(310px,100%)}
+.acervo48.vidro canvas{border-radius:50% 50% 0 0/25.8% 25.8% 0 0}
+.acervo48.fotos i{aspect-ratio:1;border-radius:50%}
+.acervo48.trajes button>div{width:26%;max-width:98px;position:absolute;left:4%;top:6%}
+.acervo48.trajes canvas{max-width:68%;max-height:50vh;object-fit:contain}
+.acervo48.trajes button>div canvas{max-width:100%}
+.abas41.menu48{display:flex;flex-wrap:wrap;gap:5px;overflow:visible}.abas41.menu48 button{padding:9px 10px;min-width:0;flex:auto}

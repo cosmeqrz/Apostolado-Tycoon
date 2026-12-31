@@ -3,7 +3,7 @@ const lugares20=()=>studio.pincel.vagas??=(benchSlots15().filter(([x,z])=>!issue
 function pincel20(k){
  const t=studio,lock=bloqueado13(defs[k][6]),de=selected11()
  if(lock)return note('Libera no nível '+(defs[k][6]+1)+' da igreja. Amplie a construção.')
- if(k==='estacionamento'&&!unlocked(3))return note('Libera no nível 3 do padre.')
+ if(k==='estacionamento'&&!unlocked(3))return note('Libera no grau 3 do padre.')
  if(trava25(k)||segundo25(k))return note(trava25(k)?'Libera com: '+trava25(k)+'.':segundo25(k))
  if(!canPay(total11()+price15(k)))return note('Faltam '+cash(total11()+price15(k)-s.funds)+' para esta peça.')
  if(t.pincel?.a.type===k&&!de){larga20();ui11();return render11()}

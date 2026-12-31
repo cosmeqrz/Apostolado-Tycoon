@@ -174,7 +174,7 @@ const price15=k=>s.stock[k]>0?0:discount14(defs[k][3])
 function add15(k){
  let t=studio,lock=bloqueado13(defs[k][6])
  if(lock)return note('Libera no nível '+(defs[k][6]+1)+' da igreja. Amplie a construção.')
- if(k==='estacionamento'&&!unlocked(3))return note('Libera no nível 3 do padre.')
+ if(k==='estacionamento'&&!unlocked(3))return note('Libera no grau 3 do padre.')
  if(trava25(k)||segundo25(k))return note(trava25(k)?'Libera com: '+trava25(k)+'.':segundo25(k))
  if(!canPay(total11()+price15(k)))return note('Faltam '+cash(total11()+price15(k)-s.funds)+' para esta peça.')
  if(isBench15({type:k}))return addBench15(k)

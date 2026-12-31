@@ -1,7 +1,7 @@
 // Agenda viva: os pedidos chegam pelo celular, o padre propõe dia e hora na própria conversa, e a agenda guarda
 // também os compromissos dele: aulas, palestras, ensaios, festas e retiros. O dia marcado trava os horários.
 const niveis28=[3,6,10],ajuda28=()=>livre13()?2:niveis28.filter(n=>level()>=n).length
-const proxima28=l=>{const n=ajuda28();return n<3&&!livre13()?'<p class=ajuda28>'+icon('lock')+'<span>No nível '+niveis28[n]+' do padre: '+l[n]+'</span></p>':''}
+const proxima28=l=>{const n=ajuda28();return n<3&&!livre13()?'<p class=ajuda28>'+icon('lock')+'<span>No grau '+niveis28[n]+' do padre: '+l[n]+'</span></p>':''}
 const horas41=[8,9.5,11,14,16,17.5,19]
 const ag41=()=>{const a=s.ch.ag41??={};a.c??=[];a.ped??=[];a.rep??=[];a.n??=1;a.dia??=-1;return a}
 const cont41=()=>{const c=s.ch.cont41??={};c.tipo??={};c.as??={};c.ev??={};return c},soma41=(k,n=1)=>{const c=cont41();c[k]=(c[k]||0)+n}
@@ -66,7 +66,7 @@ function escolhe41(o){
  let h='<div class=dias41 data-keep=dias>'+dias.map(d=>{const v=vagas(d),f=feast(d)&&ready();return btn('<small>'+weekNames15[d%7]+'</small><b>'+date(d).getDate()+'</b><i>'+(v?f?icon('star'):'':'cheio')+'</i>',()=>{a.dia=d;sound15('tick');o.muda()},(d===a.dia?'on':'')+(v?'':' cheio'))}).join('')+'</div>'
  if(n>=7){const ok=cabe41(a.dia,8,7);return h+'<p class=lead41>'+cap41(dia41(a.dia,true))+'</p>'+(ok?btn(icon('calendar-check')+'Reservar o dia inteiro',()=>o.pega(a.dia,8),'gold'):'<p class=cheio41>'+icon('lock')+'Este dia já tem compromisso. Escolha outro dia.</p>')}
  const bons=o.bons&&ajuda28()>0?o.bons(a.dia):null
- h+='<p class=lead41>'+cap41(dia41(a.dia,true))+'</p><div class=horas41>'+horas41.map(t=>{const q=ocupa41(a.dia,t),p=passou41(a.dia,t),ok=cabe41(a.dia,t,n);return ok?btn('<time>'+hora21(t)+'</time><span>Livre</span>',()=>o.pega(a.dia,t),bons?.includes(t)?'bom':''):'<div class="'+(q?'tem':'')+'"><time>'+hora21(t)+'</time><span>'+(q?.missa?icon('church')+'Santa Missa':q?icon(iconeC41(q))+(q.k==='visita'?quem41(q).split(' ')[0]:nomeC41(q)):p?'Já passou':'Sem tempo seguido')+'</span></div>'}).join('')+'</div>'
+ h+='<p class=lead41>'+cap41(dia41(a.dia,true))+'</p><div class=horas41>'+horas41.map(t=>{const q=ocupa41(a.dia,t),p=passou41(a.dia,t),ok=cabe41(a.dia,t,n);return ok?btn('<time>'+hora21(t)+'</time><span>'+(t>=17.5&&!o.n?'Todos em casa':'Livre')+'</span>',()=>o.pega(a.dia,t),bons?.includes(t)?'bom':''):q?.missa&&d48mov(a.dia)?btn('<time>'+hora21(t)+'</time><span>'+icon('church')+'Santa Missa <u>mudar</u></span>',()=>mudaMissa48(a.dia,o.muda),'tem missa48'):'<div class="'+(q?'tem':'')+'"><time>'+hora21(t)+'</time><span>'+(q?.missa?icon('church')+'Santa Missa':q?icon(iconeC41(q))+(q.k==='visita'?quem41(q).split(' ')[0]:nomeC41(q)):p?'Já passou':'Sem tempo seguido')+'</span></div>'}).join('')+'</div>'
  return h+(vagas(a.dia)?'':'<p class=cheio41>'+icon('calendar-x')+'Dia cheio. Tente outro dia.</p>')
 }
 
@@ -95,7 +95,14 @@ frame15=function(bar,body,cls){
 }
 
 /* ---------- Sair para as visitas do dia ---------- */
-const visitas41=()=>doDia41(s.day).filter(c=>c.k==='visita'&&!c.feito)
+// O exame é na capela, e a direção espiritual, na chácara: quem vem é o fiel. O resto o padre faz na cidade.
+const aqui48=c=>c.k==='visita'&&(c.q.tipo===4&&ready()||c.q.tipo===3&&s.own&&!c.q.fora)
+const lugar48=c=>c.k!=='visita'?'':!aqui48(c)?'Na casa da família':c.q.tipo===4?'Na capela':'Na chácara'
+const visitas41=()=>doDia41(s.day).filter(c=>c.k==='visita'&&!c.feito&&!aqui48(c))
+function recebe48(c){
+ if(cinema)return;if(!livre13()&&s.ch.energy<energia41)return note('Falta energia. Remarque ou descanse.')
+ D.close();cena39({k:0,N:1,faces:[Elenco.retrato(Elenco.fiel(c.q.id))],ids:[c.q.id],id:c.q.id,tipo:c.q.tipo,nv:nivel39()},r=>{if(r){paga41(c,r);volta41([c])}else hud()})
+}
 const energia41=8
 function designPlan(){renova41();return {requests:doDia41(s.day).filter(c=>c.k==='visita').map(c=>({...c.q,pos:1,hora:c.hs[0]}))}}
 raiseMenu=function(){
@@ -114,7 +121,7 @@ function passeio28(){
  D.close();vai()
 }
 function paga41(c,r){
- const p=s.ch.people[c.q.id],got=c.q.amounts.map((v,i)=>visitValue14(v,i,1));got[1]+=[0,0,2,4][r.est];c.feito=1;c.est=r.est;c.got=got
+ const p=s.ch.people[c.q.id],got=c.q.amounts.map((v,i)=>visitValue14(v,i,1));if(c.hs[0]>=17.5)got[0]=Math.round(got[0]*1.35);got[1]+=[0,0,2,4][r.est];c.feito=1;c.est=r.est;c.got=got
  award(got[1],got[2],energia41,got[0]);gainSpirit(p,6+r.est);p.visits++;s.ch.returning=Math.min(25,s.ch.returning+(c.q.tipo===3?5:1)+(r.pulou?0:1));c.gente=visit14(1,[c.q.id]);s.ch.clock=Math.max(s.ch.clock||0,c.hs[0]+1)
  soma41('visitas');const t=cont41().tipo;t[c.q.tipo]=(t[c.q.tipo]||0)+1;const a=ag41();a.ped=a.ped.filter(q=>q.id!==c.p);if(!visitas41().length&&!today('rota')){s.done.push('rota');s.ch.rotas=(s.ch.rotas||0)+1}save()
 }
@@ -149,7 +156,7 @@ const conclui41=k=>{const c=doDia41(s.day).find(c=>c.k===k&&!c.feito);if(c){c.fe
 function faz41(c){
  if(c.d!==s.day)return detalhe41(c)
  if(antes47(c))return
- if(c.k==='visita')return passeio28()
+ if(c.k==='visita')return aqui48(c)?recebe48(c):passeio28()
  if(c.k==='aula'){const m=media14();if(m.draft){note('Publique primeiro o vídeo pronto.');return phone15('rede')}m.as=c.as||0;net15='novo';return phone15('rede')}
  if(c.k==='coro')return ensaio20()
  return realiza41(c)
@@ -215,7 +222,7 @@ dayPanel15=function(d){
  if(t===mh)return '<div class="bl41 missa"><time>'+hora21(t)+'</time><span>'+icon(rec?'check':'church')+'<b>'+(rec?rec.title.split(' • ')[0]:mass==='Missa do dia'?'Santa Missa':mass)+'</b>'+(rec?'<small>'+rec.n+' presentes • '+cash(rec.donation)+'</small>':'<small>Cerca de '+turnout(d)+' fiéis</small>')+'</span></div>'
  const c=ag41().c.find(c=>c.d===d&&c.hs.includes(t));if(c)return c.hs[0]!==t?'':btn('<time>'+hora21(t)+'</time><span>'+icon(c.feito?'check':iconeC41(c))+'<b>'+nomeC41(c)+'</b><small>'+(c.feito?'Cumprido':c.falta?'Não aconteceu':c.k==='visita'?quem41(c):c.hs.length>3?'O dia inteiro':c.ev&&!c.com?'Falta preparar':'Tudo certo')+'</small></span>'+(now&&!c.feito?icon('play'):icon('chevron-right')),()=>detalhe41(c),'bl41 tem '+c.k+(c.feito?' feito':''))
  if(!livre41(d,t))return d<s.day||passou41(d,t)?'':'';return btn('<time>'+hora21(t)+'</time><span>Livre</span>'+icon('plus'),()=>{novoC41=null;pick41=null;compromisso41({d,h:t})},'bl41 livre')}).join('')+'</div>'
- if(!rec&&mass&&d>=s.day)x+='<details class=missa41><summary>'+icon('church')+'Horário e forma da Missa</summary><div class=pick15><span>Horário</span><div>'+hours15.map((t,i)=>btn(t,()=>{setMass15(d,{h:i});calendarPage()},i===h?'on':'')).join('')+'</div></div><div class=pick15><span>Como</span><div>'+[['play','Celebrar'],['sim','Resumir']].map(([k,n])=>btn(icon(k==='sim'?'fast-forward':'church')+n,()=>{setMass15(d,{m:k});calendarPage()},m===k?'on':'')).join('')+'</div></div>'+btn(icon('refresh-cw')+(isSunday15(d)||feast(d)?'Usar em todos os domingos':'Usar em todos os dias de semana'),()=>{repeatMass15(d);calendarPage()},'ghost15 wide15')+'</details>'
+ if(!rec&&mass&&d>=s.day)x+='<details class=missa41><summary>'+icon('church')+'Horário e forma da Missa</summary><div class=pick15><span>Horário</span><div>'+hours15.map((t,i)=>btn(t+povoHora48(d,i),()=>{setMass15(d,{h:i});if(!troca48)calendarPage()},i===h?'on':'')).join('')+'</div></div><div class=pick15><span>Como</span><div>'+[['play','Celebrar'],['sim','Resumir']].map(([k,n])=>btn(icon(k==='sim'?'fast-forward':'church')+n,()=>{setMass15(d,{m:k});calendarPage()},m===k?'on':'')).join('')+'</div></div>'+btn(icon('refresh-cw')+(isSunday15(d)||feast(d)?'Usar em todos os domingos':'Usar em todos os dias de semana'),()=>{repeatMass15(d);calendarPage()},'ghost15 wide15')+'</details>'
  if(due14(d))x+='<p class=warn15>'+icon('coins')+'Parcela da chácara • '+cash(semanal14())+'</p>'
  x+='<div class=acts15>'
  if(d>=s.day)x+=btn(icon('calendar-plus')+'Marcar compromisso',()=>{novoC41=null;pick41=null;compromisso41({d})},now&&required()?'':'gold')
@@ -225,7 +232,7 @@ dayPanel15=function(d){
  return x+'</div></section>'
 }
 const muda41=setMass15;setMass15=function(d,ch){
- if(ch.h!=null&&ch.h!==massAt15(d).h){const t=clock15[ch.h],c=ag41().c.find(c=>c.d===d&&!c.falta&&c.hs.some(h=>Math.abs(h-t)<1));if(c&&c.hs.length<4)return note('Às '+hora21(t)+' o padre já tem: '+nomeC41(c)+'.')}
+ if(ch.h!=null&&ch.h!==massAt15(d).h){const t=clock15[ch.h],c=ag41().c.find(c=>c.d===d&&!c.falta&&c.hs.some(h=>Math.abs(h-t)<1));if(c&&c.hs.length<4)return conflito48(d,ch,c,t)}
  return muda41(d,ch)
 }
 

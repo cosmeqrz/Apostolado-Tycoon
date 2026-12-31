@@ -1,3 +1,4 @@
+const dica36=(dedo,mouse)=>matchMedia('(pointer:coarse)').matches?dedo:mouse
 const T=THREE,V=T.Vector3,scene=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,.1,500),gl=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'})
 $('#view').append(gl.domElement);gl.setPixelRatio(Math.min(1.6,devicePixelRatio));gl.shadowMap.enabled=true;gl.shadowMap.type=T.PCFSoftShadowMap;gl.shadowMap.autoUpdate=false;gl.setClearColor(0xa7bc8b)
 const sun=new T.DirectionalLight(0xfff1d3,2.08),ambient=new T.HemisphereLight(0xfff6e9,0xffe1bb,1.64)

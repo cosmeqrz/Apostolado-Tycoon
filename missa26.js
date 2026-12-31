@@ -2,10 +2,10 @@
 // gregoriano descem com as sílabas do latim até a roseta da sua coluna, logo acima do botão.
 // A folha fica no centro, embaixo, e baixa: o altar e o padre continuam à vista por cima dela.
 const silabas26={
- pe:'In tro í bo ad al tá re De i',kyrie:'Ký ri e e lé i son Chri ste',gloria:'Gló ri a in ex cél sis De o',
- epistola:'Lé cti o E pí sto læ be á ti',evangelho:'Gló ri a ti bi Dó mi ne',credo:'Cre do in u num De um Pa trem',
- ofertorio:'Sú sci pe san cte Pa ter om ní',sanctus:'San ctus San ctus San ctus Dó mi nus',
- pater:'Pa ter no ster qui es in cæ lis',agnus:'A gnus De i qui tol lis pec cá'}
+ pe:'In tro í bo ad al tá re De i',kyrie:'Ký ri e e lé i son',gloria:'Gló ri a in ex cél sis De o',
+ epistola:'Lé cti o E pí sto læ',evangelho:'Gló ri a ti bi Dó mi ne',credo:'Cre do in u num De um',
+ ofertorio:'Sú sci pe san cte Pa ter',sanctus:'San ctus San ctus San ctus',
+ pater:'Pa ter no ster qui es in cæ lis',agnus:'A gnus De i do na no bis pa cem'}
 const tintas26=[['#a32b22','#d9604f'],['#23507f','#5b8fc4'],['#3d6a35','#7fae68']]
 // No toque, o botão mostra a mesma figura que desce na sua coluna.
 const sinal37=['<svg viewBox="0 0 24 24"><path d="M12 2 22 12 12 22 2 12Z"/></svg>','<svg viewBox="0 0 24 24"><circle cx=12 cy=12 r=9.5 /></svg>','<svg viewBox="0 0 24 24"><rect x=3 y=3 width=18 height=18 rx=3 /></svg>']

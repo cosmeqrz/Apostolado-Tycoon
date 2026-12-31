@@ -150,7 +150,7 @@ function mutirao20(etapa){
  sai();const tempo=(performance.now()-inicio)/1000,estrelas=erros>6?1:erros>2||tempo>210?2:3,xp=24+estrelas*6,pts=2+estrelas
  spend(custo43(etapa+1));award(xp,pts,20);s.ch.rep++;if(ready())s.ch.from=s.day+1;const retorno=reforma26();delete s.ch.arruma
  stagePlace(false,true);sound15('level')
- sheet15('v15-small',etapa?'Paredes novas':'Casa arrumada','<div class=estrelas20>'+[1,2,3].map(i=>'<i class="'+(i<=estrelas?'on':'')+'">'+icon('star')+'</i>').join('')+'</div>'+card(etapa?'A casinha ganhou cor':'O altar está pronto',(etapa?'A casa está pronta para a primeira Missa. Convide as famílias.':'As cadeiras estão no lugar e a sacristia já serve. Agora falta pintar.'))+retorno+card('+'+xp+' XP • +'+pts+' pontos dos fiéis',cash(custo43(etapa+1,1))+' em material'+(livre13()?'':' • −20 de energia'))+btn(etapa?'Ver a agenda':'Próxima etapa',etapa?planner:repair,'gold')+btn('Ver a casinha',()=>D.close(),''))
+ sheet15('v15-small',etapa?'Paredes novas':'Casa arrumada','<div class=estrelas20>'+[1,2,3].map(i=>'<i class="'+(i<=estrelas?'on':'')+'">'+icon('star')+'</i>').join('')+'</div>'+card(etapa?'A casinha ganhou cor':'O altar está pronto',(etapa?'A casa está pronta para a primeira Missa. Convide as famílias.':'As cadeiras estão no lugar e a sacristia já serve. Agora falta pintar.'))+retorno+card('+'+xp+' de zelo • +'+pts+' de estima dos fiéis',cash(custo43(etapa+1,1))+' em material'+(livre13()?'':' • −20 de energia'))+btn(etapa?'Ver a agenda':'Próxima etapa',etapa?planner:repair,'gold')+btn('Ver a casinha',()=>D.close(),''))
  }
  ui.onpointerdown=e=>{
  if(e.target.closest('button'))return

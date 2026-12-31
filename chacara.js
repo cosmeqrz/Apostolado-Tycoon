@@ -162,14 +162,14 @@ function events11(){
  let bonus=(name==='Festa junina'&&date().getMonth()===5)||(name==='Festa da padroeira'&&date().getMonth()===11&&date().getDate()===13)
  let n=Math.min(s.flock,t==='casa'?l*5:t==='retiro'?l*14:[30,65,115][l],Math.round(18+mean()*.29+l*11+(best('parque')+best('estacionamento')+2)*3+(bonus?22:0)))
  let proceeds=n*pay,points=Math.ceil(n/(t==='retiro'?1.5:3)),people=Math.ceil(n/22)
- h+=card(name+' • '+n+' participantes','Custo '+cash(cost)+' • arrecadação '+cash(proceeds)+' • energia '+en+'<br>+'+points+' pontos dos fiéis • +'+people+' novos fiéis'+(bonus?' • data especial':''))+
+ h+=card(name+' • '+n+' participantes','Custo '+cash(cost)+' • arrecadação '+cash(proceeds)+' • energia '+en+'<br>+'+points+' de estima dos fiéis • +'+people+' novos fiéis'+(bonus?' • data especial':''))+
  (!used?btn('Realizar '+name,()=>{
  if(!dev13&&today('encontro'))return
  if(!canPay(cost)||!livre13()&&s.ch.energy<en)return note('Saldo ou energia insuficiente.')
  spend(cost);award(en,points,livre13()?0:en,proceeds);voltar26(people,[],true);s.done.push('encontro')
  for(let p of s.ch.people.slice(0,n))gainSpirit(p,2)
  s.ch.lastEvent={day:s.day,name,n,proceeds}
- done();encena23({...CENAS23[name],titulo:name},papos=>{if(papos){award(0,papos*2);done()}sound15('win');modal(name,card(n+' participantes','Entraram '+cash(proceeds)+' e '+people+' novos fiéis chegaram ao apostolado.'+(papos?'<br>'+papos+(papos===1?' conversa':' conversas')+' durante o encontro: +'+papos*2+' pontos.':''))+btn('Concluir',()=>D.close(),'gold')+(dev13?btn('Organizar outro',events11):''))})
+ done();encena23({...CENAS23[name],titulo:name},papos=>{if(papos){award(0,papos*2);done()}sound15('win');modal(name,card(n+' participantes','Entraram '+cash(proceeds)+' e '+people+' novos fiéis chegaram ao apostolado.'+(papos?'<br>'+papos+(papos===1?' conversa':' conversas')+' durante o encontro: +'+xp27(papos*2)+' de estima.':''))+btn('Concluir',()=>D.close(),'gold')+(dev13?btn('Organizar outro',events11):''))})
  },'gold'):'')
  }
  modal('Festas e retiros',h)

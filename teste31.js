@@ -58,7 +58,7 @@ function dias31(){
 }
 function relata31(){
  const t=studio,sel=t&&selected11(),cont={};for(const a of s.items)cont[a.type]=(cont[a.type]||0)+1
- return ['TERRA DE FÉ, relato do modo de teste','Versão: 0.47','Onde: '+(yard()?'quintal':room?'dentro da igreja':'terreno')+(t?', editor ('+t.view+', '+t.tab+')':'')+(cinema?', em cena':''),'Janela aberta: '+(D.open&&D.dataset.sheet!=='teste31'?D.querySelector('h2')?.textContent:'nenhuma'),'Data: '+fmt(s.day)+', forma da Missa '+s.form,
+ return ['TERRA DE FÉ, relato do modo de teste','Versão: 0.483','Onde: '+(yard()?'quintal':room?'dentro da igreja':'terreno')+(t?', editor ('+t.view+', '+t.tab+')':'')+(cinema?', em cena':''),'Janela aberta: '+(D.open&&D.dataset.sheet!=='teste31'?D.querySelector('h2')?.textContent:'nenhuma'),'Data: '+fmt(s.day)+', forma da Missa '+s.form,
  'Tela: '+innerWidth+'×'+innerHeight+', câmera '+[panX,panZ,span].map(v=>v.toFixed(1)).join('/'),sel?'Peça escolhida: '+sel.type+' em '+[sel.x,sel.z,sel.r].join('/'):'','Igreja: '+(s.blocks?'blocos '+JSON.stringify(s.blocks.map(b=>[b.k,b.x,b.z,b.w,b.d])):'modelo '+s.stage)+' '+JSON.stringify(s.design),'Peças: '+Object.entries(cont).map(([k,v])=>k+' '+v).join(', '),'Erros do navegador: '+(erros31.length?[...new Set(erros31)].slice(-6).join(' | '):'nenhum')].filter(Boolean).join('\n')
 }
 function foto31(){gl.render(scene,cam);const a=document.createElement('a');a.download='terra-de-fe-problema.jpg';a.href=gl.domElement.toDataURL('image/jpeg',.9);a.click()}

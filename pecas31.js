@@ -134,20 +134,24 @@ const antesRebuild31=rebuild
 rebuild=function(){ajustaVia31();return antesRebuild31.apply(this,arguments)}
 
 /* Desenho das peças */
-const atlasVia31=new Image(),telas31=new Map()
-atlasVia31.onload=()=>{for(const [n,t] of telas31)pintaEstacao31(n,t.cv,t.map);dirty=true;if(typeof studio!=='undefined'&&studio)render11()}
-atlasVia31.src='viasacra31.webp'
+const atlasVia31=[new Image(),new Image()],telas31=new Map()
+atlasVia31.forEach((img,i)=>{
+ img.onload=()=>{for(const [n,t] of telas31)if(Math.floor((n-1)/8)===i)pintaEstacao31(n,t.cv,t.map);dirty=true;if(typeof studio!=='undefined'&&studio)render11()}
+ img.src='arte48-'+i+'.webp'
+})
 function pintaEstacao31(n,cv,map){
- const c=cv.getContext('2d');c.fillStyle='#e9dcc0';c.fillRect(0,0,256,384)
- if(atlasVia31.naturalWidth){const w=atlasVia31.naturalWidth/5,h=atlasVia31.naturalHeight/3,i=n-1;c.drawImage(atlasVia31,i%5*w+1,(i/5|0)*h+1,w-2,h-2,0,0,256,320)}
- else{c.fillStyle='#b99a6c';c.fillRect(0,0,256,320);c.fillStyle='#5b3a22';c.fillRect(118,50,20,220);c.fillRect(60,100,136,20)}
- const g=c.createLinearGradient(0,320,0,384);g.addColorStop(0,'#f3e8cd');g.addColorStop(1,'#d9c59b');c.fillStyle=g;c.fillRect(0,320,256,64);c.fillStyle='#4a2f1a';c.fillRect(0,318,256,4);c.textAlign='center';c.textBaseline='middle';c.font='700 44px Georgia,serif';c.fillText(romanos31[n-1],128,354)
+ const c=cv.getContext('2d'),i=n-1,img=atlasVia31[Math.floor(i/8)]
+ c.fillStyle='#351e1b';c.fillRect(0,0,384,576)
+ if(img.naturalWidth){const w=img.naturalWidth/4,h=img.naturalHeight/2;c.drawImage(img,i%4*w+3,(Math.floor(i/4)%2)*h+3,w-6,h-6,7,7,370,492)}
+ for(const d of [2,6]){c.lineWidth=2;c.strokeStyle='#d6b668';c.strokeRect(d,d,384-2*d,576-2*d)}
+ c.fillStyle='#f8db8a';c.textAlign='center';c.font='bold 47px Georgia';c.fillText(romanos31[i],192,552)
+ for(const x of [65,319]){c.fillRect(x-33,533,66,2);c.save();c.translate(x,534);c.rotate(.785);c.fillRect(-6,-6,12,12);c.restore()}
  map.needsUpdate=true
 }
 function telaEstacao31(n){
  let t=telas31.get(n);if(t)return t.geo
- const cv=document.createElement('canvas');cv.width=256;cv.height=384;const map=new T.CanvasTexture(cv);map.colorSpace=T.SRGBColorSpace;map.anisotropy=4
- const geo=new T.PlaneGeometry();geo.userData.finish=new T.MeshLambertMaterial({map});t={cv,map,geo};telas31.set(n,t);pintaEstacao31(n,cv,map);return geo
+ const cv=document.createElement('canvas');cv.width=384;cv.height=576;const map=new T.CanvasTexture(cv);map.colorSpace=T.SRGBColorSpace;map.anisotropy=4
+ const geo=new T.PlaneGeometry();geo.userData.finish=new T.MeshBasicMaterial({map});t={cv,map,geo};telas31.set(n,t);pintaEstacao31(n,cv,map);return geo
 }
 const made31=[0x965831,0x603929,0xc49156],pedra31=[0xdec191,0x9a9188,0xf6ebd7],metal31=[0xd0a34e,0x976039,0xc2c6c8]
 function almofada31(x,y,z,w,h,c,b){B(x,y,z,w,h,.04,c,true);for(const j of [-1,1]){B(x+j*(w/2-.03),y,z+.026,.04,h-.03,.036,b);B(x,y+j*(h/2-.03),z+.026,w-.05,.04,.036,b)}}
@@ -176,6 +180,12 @@ function pecas31(t,a){
  const tipo=(a.style||1),m=[0x6b4227,0x6b4227,0xc79a45,0xe4d6bb][tipo],b=[0x8c5b35,0x8c5b35,0xe6c67e,0xfaf2e0][tipo],y=2.02
  B(0,y,.02,.56,.8,.05,m,true);put(telaEstacao31(a.n||1),0,y,.052,.46,.69,1,0xffffff)
  for(const j of [-1,1]){B(j*.252,y,.055,.05,.8,.035,b,true);B(0,y+j*.372,.055,.55,.05,.035,b,true);if(tipo>1)for(const k of [-1,1])O(j*.252,y+k*.372,.075,.075,.075,.03,leaf11)}
+ for(const j of [-1,1]){
+ B(.234*j,y,.08,.012,.739,.02,0xe2b65e);B(0,y+.353*j,.082,.485,.012,.02,0xe2b65e)
+ beam(j*.289,y+.402,.059,0,y+.486,.059,.019,m)
+ beam(j*.28,y+.41,.066,0,y+.49,.066,.007,0xdfb15d)
+ for(let q=0;q<14;q++)O(.262*j,y-.313+.048*q,.078,.019,.019,.018,0xc19654)
+ }
  // Todo quadro da Via Sacra leva uma cruz de madeira em cima.
  if(tipo>1)for(const j of [-1,1])O(j*.1,y+.43,.045,.15,.055,.035,b);cruz31(0,y+.51,.045,.2,0x5b3a22)
  return true}

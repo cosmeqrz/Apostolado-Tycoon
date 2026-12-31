@@ -4,7 +4,15 @@ const {db,Malha}=E,F=E.F3,{mix,unit,suave,faixa,add,sub,dot,lerp,norma,cor,tom,m
 const U=.0052,preto='#34343f',linho=cor('#f7f2e6'),ouro=cor('#d9a441'),prata=cor('#c9ced2'),cera=cor('#fbf4df'),couro=cor('#6d4326')
 // Medidas antigas das poses (em pontos, a partir do peito) para o espaço do tronco. A mão 1 é a direita.
 const ponto=m=>{const y=.5-(m[1]-15)*.0048,z=m[2]??20;return [-m[0]*U,y,y>.6?.2:.1+z*.0095]}
-const gola=(G,p,J,de,ate,f,c,uv)=>tronco(G,p,J,de,ate,f,3,20,c,uv,{dobra:.0001})
+function gola(G,p,J,de,ate,f,c,uv){
+ tronco(G,p,J,de,ate,f,4,24,c,uv,{dobra:.0001})
+ const [a,b]=F.corpoDe(p)(ate)
+ G.grade(4,24,(u,v,o)=>{
+ const t=u*TAU-PI,st=sin(t),ct=cos(t)
+ const q=J.no(Math.sign(st)*abs(st)**.86*mix(.027,a+f*.5,v),ate+.002*sin(PI*v),ct*mix(.027,b+f*.5,v)-.005*(1-v))
+ for(let i=0;i<3;i++)o[i]=q[i]
+ },c,uv,true)
+}
 function maos(G,p,J,o,quais=[-1,1]){
  const pele=cor(db.pele[p.pele])
  for(const j of quais){
@@ -14,9 +22,9 @@ function maos(G,p,J,o,quais=[-1,1]){
  }
 }
 function pescoco(G,p,J){
- const r=p.mulher?.043:p.crianca?.042:.052,k=cor(db.pele[p.pele])
+ const r=p.mulher?.040:p.crianca?.040:.048,k=cor(db.pele[p.pele])
  G.tubo([J.no(0,.5,-.01),J.pescoco,J.nuca,add(J.cabeca,[0,-.03,-.03])],
-  v=>[r*(1.22-.31*suave(v*1.63)+.13*v*v),r*(1.15-.19*v)],10,20,
+  v=>[r*(1.24-.385*suave(v*1.71)+.18*v*v),r*(1.15-.19*v)],10,20,
   (u,v)=>tom(k,.98-.38*faixa(.29,.78,v)-.08*sin(PI*v)*cos(u*TAU*3)))
 }
 function pernas(G,p,J,c,uv,r=1){for(const j of [-1,1]){const q=J.perna[j];G.tubo([add(q.hip,[0,.05,0]),lerp(q.hip,q.joelho,.35),lerp(q.hip,q.joelho,.93),lerp(q.joelho,q.pe,.08),lerp(q.joelho,q.pe,.5),q.pe],v=>{const k=(v<.45?mix(.088,.064,v/.45):mix(.064,.057,(v-.45)/.55))*r;return [k,k*1.04]},o13(G),12,c,uv,[1,0,0],.022)}}
@@ -25,7 +33,7 @@ function sapatos(G,p,J,c){for(const j of [-1,1])sapato(G,J.perna[j],c)}
 const branco=[1,1,1]
 
 function civil(G,p,J,o){
- const t=p.traje,vest=t===7||t===11,curta=[1,6,7,10,11].includes(t),casaco=[2,3,8,9].includes(t),L=G.leve,sem=(E.hash(p.seed)%60)*.1,pele=cor(db.pele[p.pele])
+ const t=p.traje,vest=t===7||t===11,curta=p.confraria!=='filhas'&&[1,6,7,10,11].includes(t),casaco=[2,3,8,9].includes(t),L=G.leve,sem=(E.hash(p.seed)%60)*.1,pele=cor(db.pele[p.pele])
  const k=unit(o.kn||0),st=unit(o.sit||0)
  if(p.mulher){
  // Saia abaixo do joelho, cintura marcada e barra que acompanha o passo.
@@ -46,8 +54,10 @@ function civil(G,p,J,o){
  }
  pescoco(G,p,J)
  const claro=[2,4,8,9,3].includes(t)?cor('#f3ecdc'):tom(cor(db.tecido[p.tecido]),1.06)
+ if(vest||t===6)gola(G,p,J,.54,.557,.008,p.confraria==='filhas'?linho:cor(db.tecido[p.tecido]))
  if(!vest&&t!==6)gola(G,p,J,.545,.58,.008,casaco||t===4?(u=>abs(u-.5)<.16?claro:tom(cor(db.tecido[p.tecido]),.86)):claro)
  if(p.gola===2&&p.mulher)gola(G,p,J,.516,.575,.026,cor(db.tecido[(p.tecido+3)%16]))
+ if(p.confraria)Vestes48.fita(G,p,J)
  maos(G,p,J,o)
 }
 function batina(G,p,J,o,topo=true,corta=0){

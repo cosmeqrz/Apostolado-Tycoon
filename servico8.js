@@ -3,8 +3,10 @@ const forms=[
  {title:'Cantada',servers:4,crew:'Quatro acólitos e schola',energy:24,cost:[9,6,4,3],extra:9},
  {title:'Solene',servers:6,crew:'Seis acólitos, schola, diácono e subdiácono',energy:36,cost:[14,10,16,12],extra:17}]
 // O começo é ligeiro, e cada nível pede um pouco mais que o anterior. Quem já tinha nível não perde.
-const sobe47=(()=>{const l=[0];let p=90;for(let k=1;k<80;k++){l.push(l[k-1]+p);p=k<9?p+30:Math.round(p*1.16/10)*10}return l})()
-const level=()=>{const x=s.ch.xp;let k=1;while(x>=sobe47[k])k++;return Math.max(k,s.ch.nv47??=1+Math.floor(x/180))}
+const sobe47=(()=>{const l=[0];let p=90;for(let k=1;k<80;k++){l.push(l[k-1]+p);p=k<9?p+45:Math.round(p*1.18/10)*10}return l})()
+const level=()=>{const x=s.ch.xp;let k=1;while(x>=sobe47[k])k++;if(!s.ch.nv48){s.ch.nv48=1;let v=1,t=0,p=90;while(x>=(t+=p)&&v<79){p=v<9?p+30:Math.round(p*1.16/10)*10;v++}
+ s.ch.nv47=Math.max(s.ch.nv47||1,x?v:1)}
+ return Math.max(k,s.ch.nv47)}
 const passo47=()=>{const n=level(),de=sobe47[n-1],max=sobe47[n]-de;return {max,tem:Math.max(0,Math.min(max,s.ch.xp-de)),falta:sobe47[n]-s.ch.xp}}
 const unlocked=l=>livre13()||level()>=l
 const rite=()=>forms[s.form||0],sum8=a=>a.reduce((n,v)=>n+v,0),electric=['Eletricidade','Velas','Flores e adornos','Desgaste'],litcost=()=>sum8(rite().cost)

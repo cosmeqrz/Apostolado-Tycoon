@@ -190,7 +190,7 @@ function portal19(z){
  // O vidro fica preso só pela borda: nenhuma madeira corta o desenho.
  put(moldura19(w,0,[[-.075,0],[-.075,.05],[-.02,.07],[.0,.07],[.0,0]]),0,h+.06,-.335,1,1,1,madeira19[d.portacor||0],true)
  }
- for(const j of [-1,1])local12(j*(w/2-.02),.02,-.02,0,()=>local12(0,0,0,j<0?-1.2:3.2,()=>folha19(w/2-.01,h,b===3,j)))
+ for(const j of [-1,1])local12(j*(w/2-.02),.02,-.02,0,()=>folha48(j<0?-1.2:3.2,j<0?0:Math.PI,()=>folha19(w/2-.01,h,b===3,j)))
  B(0,.015,-.2,w+.1,.03,.5,0xcdbb99,true)
  })
 }

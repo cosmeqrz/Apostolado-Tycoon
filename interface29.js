@@ -15,7 +15,7 @@ const Painel29=(()=>{
  const item=(k,label,badge=0)=>'<button class="dk15 k-'+k+(k==='dia'?' next15':'')+'" aria-label="'+label+'" data-pop="'+k+'" onclick="dock15(\''+k+'\')"><s>'+icon(icones[k])+(badge?'<em>'+badge+'</em>':'')+'</s><span>'+label+'</span></button>'
  const porta=s.own&&!yard()?acao(icon(room?'arrow-left':inHouse?'house':'church')+'<span>'+(room?'Sair para a chácara':inHouse?'Entrar na casinha':'Entrar na igreja')+'</span>',room?'Sair para a chácara':inHouse?'Entrar na casinha':'Entrar na igreja',chapterDoor,'door15'):''
  return '<header class="top15"><div class=quem29>'+
- acao(anel(xp.tem/xp.max)+Elenco.retrato(Elenco.estado().padre,'big')+'<i>'+level()+'</i>','Padre Antônio, nível '+level()+', '+xp.tem+' de '+xp.max+' XP',()=>dock15('padre'),'padre29')+
+ acao(anel(xp.tem/xp.max)+Elenco.retrato(Elenco.estado().padre,'big')+'<i>'+level()+'</i>','Padre Antônio, grau '+level()+', '+xp.tem+' de '+xp.max+' de zelo',()=>dock15('padre'),'padre29')+
  acao('<b><span class=longa29>'+data+'</span><span class=curta29>'+curta+'</span></b><small>'+icon(part)+place+'</small>','Calendário • '+data,planner,'chip-day15')+'</div>'+
  '<div class=res15>'+
  acao(icon('coins')+'<b>'+saldo+'</b>','Finanças • '+(livre?'dinheiro ilimitado':cash(s.funds)),accounts,'fundos29')+
