@@ -95,9 +95,10 @@ frame15=function(bar,body,cls){
 }
 
 /* ---------- Sair para as visitas do dia ---------- */
-// O exame é na capela, e a direção espiritual, na chácara: quem vem é o fiel. O resto o padre faz na cidade.
+// O exame é na capela. A direção espiritual também, até a casa da chácara ter varanda. Quem vem é o fiel. O resto o padre faz na cidade.
+const temVaranda48=()=>s.items.some(a=>a.type==='casa'&&(a.lv||0)>0)
 const aqui48=c=>c.k==='visita'&&(c.q.tipo===4&&ready()||c.q.tipo===3&&s.own&&!c.q.fora)
-const lugar48=c=>c.k!=='visita'?'':!aqui48(c)?'Na casa da família':c.q.tipo===4?'Na capela':'Na chácara'
+const lugar48=c=>c.k!=='visita'?'':!aqui48(c)?'Na casa da família':c.q.tipo===4||!temVaranda48()?'Na capela':'Na varanda da chácara'
 const visitas41=()=>doDia41(s.day).filter(c=>c.k==='visita'&&!c.feito&&!aqui48(c))
 function recebe48(c){
  if(cinema)return;if(!livre13()&&s.ch.energy<energia41)return note('Falta energia. Remarque ou descanse.')

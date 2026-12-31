@@ -65,7 +65,15 @@ function blocked(x,z){if(yard())return Math.abs(x)>8.6||Math.abs(z)>8.5||z<-.22&
 }
 // Durante uma busca de caminho os obstáculos não mudam e são medidos uma única vez.
 let solids=null
+// Se uma obra ou uma peça cobriu o lugar onde o padre estava, ele passa para o ponto livre mais próximo.
+function livre48(){
+ if(yard()||!blocked(ac,az)||!blocked(Math.round(ac*2)/2,Math.round(az*2)/2))return
+ const [px,pz]=room?spawn12():door(),vai=(x,z)=>{if(blocked(x,z))return false;ac=x;az=z;dest=[];return true}
+ if(Math.hypot(px-ac,pz-az)<7&&vai(px,pz))return
+ for(let r=.5;r<14;r+=.5)for(let k=0;k<16;k++)if(vai(Math.round((ac+Math.cos(k*Math.PI/8)*r)*2)/2,Math.round((az+Math.sin(k*Math.PI/8)*r)*2)/2))return
+}
 function walk(x,z,after=null){
+ livre48()
  solids=s.items.filter(a=>inside(a)===room&&!passable11.includes(a.type))
  try{measured11(()=>findPath(x,z,after))}finally{solids=null}
 }

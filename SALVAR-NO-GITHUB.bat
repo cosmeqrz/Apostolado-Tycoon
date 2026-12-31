@@ -26,7 +26,7 @@ echo Guardando os arquivos do jogo...
 if errorlevel 1 goto erro
 "%GIT%" diff --cached --quiet
 if not errorlevel 1 goto abre
-"%GIT%" commit -q -m "Terra de Fe %date%"
+"%GIT%" commit -q -m "Terra de Fe 0.485 %date%"
 if errorlevel 1 goto erro
 echo.
 echo Commit feito!
