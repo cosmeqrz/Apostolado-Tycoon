@@ -1,6 +1,6 @@
 // Tela inicial: missão, recursos e poucos botões. Cada botão abre uma janelinha no próprio lugar.
 let pop15=''
-const levelBar15=()=>'<div class=lvl15><b>Nível '+level()+'</b><progress max=180 value="'+s.ch.xp%180+'"></progress></div>'
+const levelBar15=()=>'<div class=lvl15><b>Nível '+level()+'</b><progress max='+passo47().max+' value="'+passo47().tem+'"></progress><small>Faltam '+passo47().falta+' XP</small></div>'
 function goals14(){
  let a=story14()
  if(!s.own&&s.masses)return ['Juntar a entrada da chácara',cash(s.funds)+' de '+cash(entrada14()),canPay(entrada14())?proposal:today('rota')?nextDay:raiseMenu,s.funds/entrada14(),canPay(entrada14())?'Falar com Helena':today('rota')?'Avançar o dia':'Visitar famílias']

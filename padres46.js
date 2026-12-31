@@ -19,9 +19,9 @@ Object.assign(DIAL43,{
 benfeitor:{t:'O benfeitor',quem:'Comendador Olavo',papel:'Dono de fábrica, viúvo',voz:150,dados:()=>({k:{val:12000,dias:60,m:14,v:10,t:3},trata:0,nego:0}),nos:{
  inicio:{f:['Bom dia, padre. Olavo Brandão. Viajei quatro horas para ver se é verdade o que dizem da sua capela.','A minha Celeste queria fundar um colégio católico. Morreu sem ver. Eu tenho o dinheiro, mas não tenho confiança em ninguém.'],r:[['Vamos rezar pela dona Celeste, antes de falar em dinheiro.','reza',c=>{c.trata+=2}],['Conte-me como era o colégio que ela queria.','sonho',c=>{c.trata++}],['E quanto o senhor pretende doar?','seco']]},
  reza:{f:['…','Faz tempo que ninguém reza comigo, padre. Obrigado.'],r:[['Que escola ela sonhava?','sonho']]},
- sonho:{f:'Catecismo toda manhã, latim, matemática de verdade e criança brincando no pátio. Nada de moda. Colégio que forma santo.',r:[['É exatamente o que falta aqui.','prova'],['Posso lhe mostrar as crianças do nosso catecismo.','prova',c=>{c.trata++}]]},
+ sonho:{f:'Catecismo toda manhã, latim, matemática de verdade e criança brincando no pátio. Nada de moda. Colégio que forma santo.',r:[['É exatamente o que falta aqui.','prova'],['Posso lhe apresentar as crianças que vão fazer a Primeira Comunhão.','prova',c=>{c.trata++}]]},
  seco:{f:'O senhor vai direto ao ponto. Os que me enganaram também iam.',r:[['Tem razão. Perdoe-me. Fale-me da sua esposa.','sonho'],['Então me ponha à prova.','prova']]},
- prova:c=>({f:['Pois eu quero ver obra, não promessa. Em '+c.k.dias+' dias, celebre '+c.k.m+' Missas, visite '+c.k.v+' famílias e ensine '+c.k.t+' turmas de catecismo.','E nenhuma parcela atrasada. Quem não cuida do pouco não cuida do muito. Se cumprir, eu dou '+cash(c.k.val)+' para o colégio.'],r:pede46b(c)}),
+ prova:c=>({f:['Pois eu quero ver obra, não promessa. Em '+c.k.dias+' dias, celebre '+c.k.m+' Missas, visite '+c.k.v+' famílias e prepare '+c.k.t+' crianças para a Primeira Comunhão, em casa ou em aula.','E nenhuma parcela atrasada. Quem não cuida do pouco não cuida do muito. Se cumprir, eu dou '+cash(c.k.val)+' para o colégio.'],r:pede46b(c)}),
  tempo:c=>({f:'Está bem. '+c.k.dias+' dias. Pressa nunca fez parede reta.',r:pede46b(c)}),
  mais:c=>({f:'Hum… Pela Celeste. Chego a '+cash(c.k.val)+', se o colégio tiver uma capela com o nome dela no pórtico.',r:pede46b(c)}),
  menos:c=>({f:'Doze Missas, então. Mas nas visitas eu não mexo. Pastor tem que cheirar a ovelha.',r:pede46b(c)}),
@@ -76,7 +76,7 @@ function pede46b(c){
  if(!c.uC&&c.trata>1)t('Um colégio completo custa mais do que isso.','mais',c=>{c.k.val+=2000;c.uC=1;c.nego++},'Doação maior')
  r.push(['Aceito a prova.','fim']);return r
 }
-const benf46=()=>{const b=g46().benf;if(!b)return null;const p=[['Missas',s.masses-b.m0,b.m],['Visitas',(cont41().visitas||0)-b.v0,b.v],['Turmas de catecismo',(cont41().tipo[4]||0)+(cont41().catec46||0)-b.t0,b.t]].map(q=>[q[0],Math.max(0,Math.min(q[1],q[2])),q[2]]);const div=story14().arrears>0||Object.values(h43().lotes).some(l=>l?.atraso>0);return {...b,p,div,feito:p.every(q=>q[1]>=q[2])&&!div}}
+const benf46=()=>{const b=g46().benf;if(!b)return null;const p=[['Missas',s.masses-b.m0,b.m],['Visitas',(cont41().visitas||0)-b.v0,b.v],['Crianças avaliadas e aulas',(cont41().tipo[4]||0)+(cont41().catec46||0)-b.t0,b.t]].map(q=>[q[0],Math.max(0,Math.min(q[1],q[2])),q[2]]);const div=story14().arrears>0||Object.values(h43().lotes).some(l=>l?.atraso>0);return {...b,p,div,feito:p.every(q=>q[1]>=q[2])&&!div}}
 
 /* ---------- Padres de visita ---------- */
 // De tempos em tempos passa um padre. Ele ajuda por um dia, e o padre Antônio decide a espórtula.

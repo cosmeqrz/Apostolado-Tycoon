@@ -112,6 +112,8 @@ function casula(S,p,J,o){
  for(let n=0;n<3;n++)for(let i=5;i<R;i++){const Y=col.map(l=>l[i][1]),Z=col.map(l=>l[i][2]);for(let j=0;j<=C;j++){const a=max(0,j-1),b=min(C,j+1),k=faixa(4,9,i),l=col[j][i];l[1]=mix(Y[j],(Y[a]+Y[j]+Y[b])/3,k);l[2]=max(mix(Z[j],(Z[a]+Z[j]+Z[b])/3,k),n<2?0:fora(l[0],l[1],abs(l[0])+.02))}}
  S.grade(R,C,(u,v,q)=>{
  const [x,y,z]=col[Math.round(u*C)][Math.round(v*(R-1))];let P=J.no(x,max(y,-.02),lado*z);if(y<-.02)P=[P[0],P[1]+y+.02,P[2]]
+ // Na elevação, os acólitos seguram a barra de trás: o pano sobe e se afasta do corpo.
+ if(lado<0&&o.barra){const k=o.barra*faixa(.22,-.34,y);P=[P[0]*(1+.12*k),P[1]+.2*k*k,P[2]-.27*k]}
  q[0]=P[0];q[1]=P[1];q[2]=P[2]
  },branco)
  let k=base;for(let i=0;i<R;i++)for(let j=0;j<=C;j++,k++){const s=j/C*2-1,yy=i/(R-1)*(156+12*(1-s*s));S.U[k*2]=X(s*(hx(yy)-.6)*lado)+(lado<0?.5:0);S.U[k*2+1]=Y(1+yy)}
@@ -123,7 +125,8 @@ function casula(S,p,J,o){
  const an=[];for(let i=0;i<R;i++){const v=i/(R-1),y=mix(.585,-.36,v**.95),h=M(max(y,.12)),P=y>0?J.no(0,y,0):add(J.bacia,[0,y,0]),ab=.02+.05*v,e=junta(F.envolve(v<.03?[]:br,[h[0]+ab,h[1]+ab+.01],P[1],P),y<.1&&J.pano?J.pano(P[1]):null,faixa(.1,0,y));an.push([P,e,v,y])}
  S.grade(R,C,(u,v,q)=>{
  const [P,e,w,y]=an[Math.round(v*(R-1))],t=u*TAU-PI,c=cos(t),st=sin(t),lados=st*st,on=1+.05*faixa(.25,1,w)*(.6*cos(7*t)+.4*cos(11*t+1)),x=st*e[1]*on,z=c*e[3]*on
- q[0]=e[0]+x;q[1]=P[1]+lados*lados*.17*faixa(.35,1,w)-.05*(1-lados)*faixa(.6,1,w);q[2]=e[2]+z
+ const g=o.barra&&c<0?o.barra*faixa(.45,1,w)*suave(-c*1.4):0
+ q[0]=e[0]+x;q[1]=P[1]+lados*lados*.17*faixa(.35,1,w)-.05*(1-lados)*faixa(.6,1,w)+.2*g*g;q[2]=e[2]+z-.25*g
  },branco,null,true)
  let k=base;for(let i=0;i<R;i++)for(let j=0;j<=C;j++,k++){const t=j/C*TAU-PI,f=abs(t)<=PI/2,x=f?t/(PI/2)*62:(t>0?PI-t:-PI-t)/(PI/2)*-62;S.U[k*2]=X(x)+(f?0:.5);S.U[k*2+1]=Y(2+i/(R-1)*182)}
  }

@@ -52,7 +52,7 @@ function messages15(){
  app15='msg'
  let b=inbox15(),open=today('rede')?0:1
  let row=(av,name,text,f,dot,time)=>btn(av+'<span><b>'+name+'</b><small>'+text+'</small></span><em>'+(time||'')+(dot?'<u>'+dot+'</u>':'')+'</em>',f,dot?'new':'')
- let html=fase20()<2?'':row('<span class="ava15 group">'+icon('users')+'</span>','Obras de caridade',previa28(),()=>{thread15='rede';chat15()},open,'08:10')
+ let html=fase20()<2?'':row('<span class="ava15 group">'+icon('users')+'</span>','Obras de misericórdia',previa28(),()=>{thread15='rede';chat15()},open,'08:10')
  for(let c of chats15()){let p=s.ch.people[c.id],a=b.talk[c.k];html+=row(avatar15(p.name),p.name,a!=null?a===0?c.talk[2]:'Você: '+c.talk[1][a]:c.talk[0],()=>{thread15=c.k;chat15()},a!=null?0:1,c.k?'07:42':'08:25')}
  if(mestraVem20())html+=row(Elenco.retrato(Elenco.fiel(mestra20)),'Cecília, professora de canto',!coro20()?'Padre, posso ensinar alguns fiéis a cantar?':coro20().dia===s.day?'Até o próximo ensaio!':'O coro espera pelo ensaio.',coroMenu20,coro20()||s.ch.viuCoro?0:1,'08:50')
  if(story14().invited)html+=row(avatar15('Miguel Rocha'),'Miguel',s.ch.media.active?s.ch.media.draft?'O vídeo ficou pronto. Vamos publicar?':'Padre, qual será o próximo vídeo?':'Padre, posso ajudar com os vídeos?',()=>phone15('rede'),phoneNews15(),'09:03')
@@ -80,7 +80,7 @@ function social15(){
  let m=media14(),a=story14(),list=posts15(),invited=a.invited||livre13()
  if(post15)return showPost15(post15)
  let head='<div class=cover15></div><div class=prof15>'+Elenco.retrato(Elenco.estado().padre,'huge')+'<div class=nums15><span><b>'+(m.rounds+(m.photos?.length||0))+'</b>posts</span><span><b>'+m.followers+'</b>seguidores</span><span><b>'+m.views+'</b>visitas</span></div></div><div class=bio15><b>Padre Antônio</b><small>@padreantonio</small><p>'+(s.own?'Chácara Santa Luzia':'Vale do Cedro')+' • Missa tradicional</p></div>'
- if(invited&&!m.active)head+='<div class=offer15>'+avatar15('Miguel Rocha')+'<div><b>Miguel</b><p>Padre, minha avó está acamada e sente falta dos sermões. Posso gravar vídeos do senhor? Os dois primeiros são de graça. Depois fico com 15% das doações.</p>'+btn('Conversar com Miguel',()=>{D.close();conversa43('miguel')},'gold')+'</div></div>'
+ if(invited&&!m.active)head+='<div class=offer15>'+avatar15('Miguel Rocha')+'<div><b>Miguel</b><p>Padre, eu rezo com o senhor desde o começo e quero ajudar o apostolado a crescer. Posso cuidar da página e gravar os sermões? Assim a minha avó, que está acamada, também escuta.</p>'+btn('Conversar com Miguel',()=>{D.close();conversa43('miguel')},'gold')+'</div></div>'
  head+=avisos43()
  let tabs=m.active?[['posts','grid-3x3'],['novo','video'],['team','users'],['studio','lamp']]:[['posts','grid-3x3']]
  if(!tabs.some(t=>t[0]===net15))net15='posts'

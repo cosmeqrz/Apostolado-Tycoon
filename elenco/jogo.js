@@ -11,14 +11,14 @@ function geracao(){
  if(geral?.marca!==marca)geral={marca,lista:E.povo(gente.map((p,i)=>({id:i,nome:p.name,mulher:woman15(i),...(!acolytes15.includes(i)&&i%9===4?{crianca:true}:{})})))}
  return geral.lista
 }
-const jovens44={'Clara Nunes':34,'Rogério Sales':44,'Marina Duarte':27,'Júlia Campos':19,'Cecília Prado':29,'Lúcia Amaral':33,'Ademar Silva':51,'Tobias Nunes':38,'Teresa Monteiro':36}
-const velhos43={'Dona Alzira':68,'Vicente Prado':72,'Seu Nicolau':61,'Joaquim Ribeiro':74,'Dona Lourdes':70,'Seu Benedito':76,'Dona Zulmira':71,'Doutor Aurélio':63,'Dona Rosa':72,'Dona Quitéria':66,'Seu Anselmo':64,'Seu Firmino':70,'Comendador Olavo':71,'Padre Inácio':74,'Cônego Eusébio':77}
+const jovens44={'Osvaldo Teles':54,'Anselmo Prado':49,'Dário Quintela':45,'Tião Moreira':52,'Celeste Ramires':34,'Vera Assunção':28,'Eugênio Falcão':41,'Marlene Sampaio':47,'Paulo Teixeira':23,'Rogério e Inês Prado':38,'Cecília Moura':19,'Durval Pimenta':41,'Ernesto Vilela':38,'Regina Fontes':25,'Tadeu Lacerda':16,'Odete Carvalhal':39,'Lídia Sampaio':24,'Judite Neves':21,'Clara Nunes':34,'Rogério Sales':44,'Marina Duarte':27,'Júlia Campos':19,'Cecília Prado':29,'Lúcia Amaral':33,'Ademar Silva':51,'Tobias Nunes':38,'Teresa Monteiro':36}
+const velhos43={'Juvenal Barreto':68,'Iracema Leal':63,'Raimundo Sales':61,'Leonor Braga':90,'Amélia Siqueira':67,'Clemente Barros':62,'Moacir Dantas':64,'Dona Alzira':68,'Vicente Prado':72,'Seu Nicolau':61,'Joaquim Ribeiro':74,'Dona Lourdes':70,'Seu Benedito':76,'Dona Zulmira':71,'Doutor Aurélio':63,'Dona Rosa':72,'Dona Quitéria':66,'Seu Anselmo':64,'Seu Firmino':70,'Comendador Olavo':71,'Padre Inácio':74,'Cônego Eusébio':77}
 // Outros padres e os rapazes com vocação.
 const clero46={'Padre Estêvão':[41,2],'Padre Rafael':[28,0],'Frei Bernardo':[57,3],'Padre Tomé':[48,1]},rapaz46=n=>typeof RAP46!=='undefined'&&RAP46.includes(n)
 function fiel(id){
  let info=s.ch.people[id],nome=info?.name||String(id),v=estado().variacao[id]||0,renda=estado().veus?.[id],k=id+'|'+nome+'|'+v+'|'+JSON.stringify(renda)
  if(cache.has(k))return cache.get(k)
- let mulher=info?woman15(id):/^(Maria|Ana|Helena|Clara|Beatriz|Dona|Rosa|Laura|Lúcia|Cecília|Marina|Teresa)\b/i.test(nome)
+ let mulher=info?woman15(id):/^(Maria|Ana|Helena|Clara|Beatriz|Dona|Rosa|Laura|Lúcia|Cecília|Marina|Teresa|Marlene|Iracema|Celeste|Vera|Leonor|Regina|Odete|Lídia|Judite|Amélia|Júlia)\b/i.test(nome)
  let p=info&&!v?{...geracao()[id]}:E.sorteia(id,nome,{mulher,...(info&&!acolytes15.includes(id)&&id%9===4?{crianca:true}:{})},'v'+v)
  let k9=info?acolytes15.indexOf(id):-1
  if(k9>=0)Object.assign(p,{idade:17+id%8,cabelo:[1,0,5,2,6,1][k9],barba:0,fios:[1,0,1,7,2,3][k9],pele:[1,2,5,6,0,1][k9],oculos:k9===1||k9===4?1:0,cabeca:0,acessorio:1,altura:1,crianca:false})

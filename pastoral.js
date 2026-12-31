@@ -1,18 +1,18 @@
 const slots7=['09h30','11h','14h','16h','19h'],locations7=[0,3,9,15,17,19],types7=[
- ['Idoso em casa','Pediu confissão e Comunhão.',[0,15,6],'heart-handshake'],
- ['Hospital','Um doente pediu a Comunhão.',[0,27,0],'hospital'],
+ ['Idoso em casa','Pediu confissão e Comunhão.',[24,15,6],'heart-handshake'],
+ ['Hospital','Um doente pediu a Comunhão.',[18,24,2],'hospital'],
  ['Bênção da casa','A família quer ajudar na reforma.',[58,0,2],'utensils'],
- ['Família afastada','Pediu direção espiritual para voltar à Missa.',[0,6,12],'house'],
- ['Catecismo das crianças','Ensinar as orações à turma da Primeira Comunhão.',[40,12,3],'book-open'],
- ['Procissão','Levar Nossa Senhora pelas ruas.',[45,9,4],'users']]
+ ['Família afastada','Pediu direção espiritual para voltar à Missa.',[42,8,10],'house'],
+ ['Primeira Comunhão','Os pais ensinaram em casa e pedem que o padre avalie as crianças.',[34,14,5],'book-open'],
+ ['Sagrado Coração','A família quer entronizar o Sagrado Coração de Jesus na sala.',[48,10,5],'heart']]
 // No começo os pedidos são os de uma capela pequena.
 const cedo20=[
- ['Doente em casa','Pediu confissão e Comunhão.',[0,15,6],'heart-handshake'],
- ['Hospital','Um doente pediu a Comunhão.',[0,27,0],'hospital'],
+ ['Doente em casa','Pediu confissão e Comunhão.',[24,15,6],'heart-handshake'],
+ ['Hospital','Um doente pediu a Comunhão.',[18,24,2],'hospital'],
  ['Bênção da casa','A família quer ajudar na reforma.',[58,0,2],'house-plus'],
- ['Família afastada','Pediu direção espiritual para voltar à Missa.',[0,6,12],'house'],
- ['Catecismo das crianças','Ensinar as orações à turma da Primeira Comunhão.',[40,12,3],'book-open'],
- ['Procissão','Levar Nossa Senhora pelas ruas.',[45,9,4],'users']]
+ ['Família afastada','Pediu direção espiritual para voltar à Missa.',[42,8,10],'house'],
+ ['Primeira Comunhão','Os pais ensinaram em casa e pedem que o padre avalie as crianças.',[34,14,5],'book-open'],
+ ['Sagrado Coração','A família quer entronizar o Sagrado Coração de Jesus na sala.',[48,10,5],'heart']]
 function daily7(n){let x=Math.sin((s.day+7)*127.1+n*311.7)*43758.5453;return x-Math.floor(x)}
 function makePlan7(){
  let early=daily7(1)<.5?0:2,late=daily7(2)<.5?3:4

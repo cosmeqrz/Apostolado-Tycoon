@@ -2,7 +2,7 @@
 const nivT44=[0,3,8,15,25]
 const cand44={
  ademar:{n:'Ademar Silva',of:'Motorista',ic:'bus',d:'Leva as crianças à escola e busca quem mora longe.',c:14,se:()=>s.ch.kombi44?'':'Precisa da Kombi da capela'},
- cecilia:{n:'Cecília Prado',of:'Catequista',ic:'book-open',d:'Ensina o Catecismo de São Pio X às crianças.',c:12,se:()=>unlocked(4)?'':'Padre no nível 4'},
+ cecilia:{n:'Cecília Prado',of:'Catequista',ic:'book-open',d:'Ajuda os pais a ensinar o Catecismo de São Pio X.',c:12,se:()=>unlocked(4)?'':'Padre no nível 4'},
  tobias:{n:'Tobias Nunes',of:'Sacristão',ic:'bell',d:'Cuida das velas, das alfaias e do altar.',c:10,se:()=>casaMissas43()>=3||livre13()?'':'Depois de 3 Missas na capela'},
  lucia:{n:'Lúcia Amaral',of:'Secretária',ic:'pen-line',d:'Escreve às famílias e organiza as contas.',c:12,se:()=>unlocked(6)?'':'Padre no nível 6'},
  tomas:{n:'Bento Moraes',of:'Pedreiro',ic:'hammer',d:'Conserta, levanta muro e arruma cerca.',c:13,se:()=>unlocked(5)?'':'Padre no nível 5'}}
@@ -12,12 +12,12 @@ const nivelT44=g=>nivT44.filter(n=>(g.xp||0)>=n).length
 const tarefas44={
  escola:['Levar as crianças à escola','ademar',1,1,{x:10,p:3,f:1},'As crianças chegaram antes do sinal.',()=>!!s.ch.kombi44],
  idosos:['Buscar os idosos para a Missa','ademar',1,2,{x:12,p:4,f:2},'Dona Alzira veio no banco da frente, rezando o terço.',()=>!!s.ch.kombi44],
- cestas:['Levar cestas às famílias','ademar',2,2,{x:16,p:9,f:1},'Ninguém ficou sem o almoço de domingo.'],
- primeira:['Turma da Primeira Comunhão','cecilia',3,3,{x:26,p:10,f:3},'Doze crianças já sabem o ato de contrição.'],
+ cestas:['Levar bons livros às famílias','ademar',2,2,{x:16,p:9,f:1},'Cada casa ficou com um catecismo e uma vida de santo.'],
+ primeira:['Ajudar os pais com o catecismo','cecilia',3,3,{x:26,p:10,f:3},'Seis famílias já estudam o catecismo depois do jantar.'],
  latim:['Ensinar as respostas em latim','cecilia',2,2,{x:18,p:7},'“Et cum spíritu tuo!” Saiu bonito.'],
  castical:['Polir cálices e castiçais','tobias',1,1,{x:9,p:4},'O altar brilhou na luz das velas.'],
  alfaias:['Lavar e passar as alfaias','tobias',2,2,{x:15,p:7},'Toalhas de linho, brancas como a neve.'],
- compras:['Comprar o material da Missa','tobias',1,2,{x:8,p:2},'Vinho puro, trigo e velas de cera.',()=>!compra44()],
+ compras:['Comprar o material da Missa','tobias',1,2,{x:8,p:2},'Vinho puro, hóstias e velas de cera.',()=>!compra44()],
  cartas:['Escrever às famílias afastadas','lucia',2,2,{x:16,p:5,f:3},'Três famílias responderam no mesmo dia.'],
  rifa:['Organizar uma rifa','lucia',3,3,{x:18,p:3,d:160},'Todos os números foram vendidos.'],
  cerca:['Consertar a cerca','tomas',2,1,{x:12,p:5},'Nenhuma galinha foge mais.',()=>s.own],
@@ -53,8 +53,8 @@ function volta44t(){
  const h=h44(),l=h.novas;if(!l?.length)return;delete h.novas;save()
  sheet15('v15-small v44',l.length>1?'Os ajudantes voltaram':cand44[l[0].id].n.split(' ')[0]+' voltou','<div class=turma43>'+l.map(o=>'<div class=vai44>'+avatar15(cand44[o.id].n)+'<span><b>'+tarefas44[o.k][0]+'</b><small>“Salve Maria, padre! '+(o.ok?tarefas44[o.k][5]:'Não saiu tudo como eu queria, mas aprendi.')+'”</small>'+(o.sobe?'<strong>'+cand44[o.id].n.split(' ')[0]+' subiu para o nível '+nivelT44(h.g[o.id])+'!</strong>':'')+'</span><em class="'+(o.ok?'ok':'')+'">'+(o.ok?premio44(tarefas44[o.k][4]):'Metade do prêmio')+'</em></div>').join('')+'</div>'+btn(icon('list-checks')+'Dar novas tarefas',()=>turma44('tarefas'),'gold')+btn('Fechar',()=>D.close(),''))
 }
-// A catequista pode cuidar do catecismo no lugar do padre.
-function manda44(c){const g=h44().g.cecilia;return g&&!g.t&&!g.folga&&nivelT44(g)>=2?btn(icon('users')+'Mandar Cecília no seu lugar',()=>{const en=s.ch.energy;paga41(c,{est:Math.min(3,nivelT44(g)-1),pulou:1});s.ch.energy=en;g.xp++;sound15('good');save();D.close();visita39?.J.pinta?.();note('Cecília foi ensinar as crianças.')},''):''}
+// A catequista pode acompanhar a família no lugar do padre.
+function manda44(c){const g=h44().g.cecilia;return g&&!g.t&&!g.folga&&nivelT44(g)>=2?btn(icon('users')+'Mandar Cecília no seu lugar',()=>{const en=s.ch.energy;paga41(c,{est:Math.min(3,nivelT44(g)-1),pulou:1});s.ch.energy=en;g.xp++;sound15('good');save();D.close();visita39?.J.pinta?.();note('Cecília foi ajudar a família com o catecismo.')},''):''}
 /* ---------- A escola e a Kombi ---------- */
 const precoKombi44=()=>discount14(650)
 function escola44(){

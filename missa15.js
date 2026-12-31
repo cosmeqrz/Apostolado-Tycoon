@@ -221,9 +221,11 @@ function bells15ring(film,times,janela=.28,ao=null){
  box.innerHTML='<i></i><span>'+icon('bell')+'</span><em>Toque a sineta</em>';film.append(box);icons()
  let ringEl=box.querySelector('i'),label=box.querySelector('em'),now=0
  function hit(e){
- e?.preventDefault?.();if(shut||i>=times.length||now<times[i]-.75)return
+ e?.preventDefault?.();if(shut||i>=times.length)return
+ // Tocar cedo demais não gasta o toque: só avisa que é preciso esperar o círculo fechar.
+ if(now<times[i]-Math.max(.6,janela+.12)){ring15(620,.05);label.textContent='Espere o círculo fechar';box.classList.remove('yes','nope');void box.offsetWidth;box.classList.add('cedo');return}
  let d=Math.abs(now-times[i]),ok=d<janela;ring15(ok?1320:760,ok?.24:.12);ao?.(ok);if(ok){got++;fervor15=Math.min(1,fervor15+.22)}
- label.textContent=ok?'No tempo!':'Quase';box.classList.remove('yes','nope');void box.offsetWidth;box.classList.add(ok?'yes':'nope');i++
+ label.textContent=ok?'No tempo!':'Quase';box.classList.remove('yes','nope','cedo');void box.offsetWidth;box.classList.add(ok?'yes':'nope');i++
  }
  if(assiste43.on)box.hidden=true
  const key=e=>{if(['Space','Enter','KeyS'].includes(e.code)&&!e.repeat)hit(e)}

@@ -99,6 +99,7 @@ function startMass(){
  }
  }else for(let row of [1.45,3.35,5.25])for(let j of [-.58,.58])for(let side of [-1,1])if(povo.length<Math.max(1,Math.min(12,presentes-s.ch.crew.length)))fiel(2.18*side+j,row-.11)
  const coro=coroMissa30(form,fundo)
+ confessa47(povo,leigos)
  function posicao(como){povo.forEach((p,i)=>{p.t=.1+((i*7)%11)*.12;p.S=como==='sentados'?1:0;p.K=como==='joelhos'?1:0;if(p.volta)Object.assign(p.volta,{S:p.S,K:p.K})})}
 
  // Atores: cada um recebe um destino e uma postura; andar, virar e ajoelhar seguem sempre o mesmo compasso.
@@ -283,7 +284,7 @@ function startMass(){
  film.querySelector('.skip15')?.remove()
  if(o.avanca){let b=document.createElement('button');b.className='skip15';b.innerHTML='Avançar '+icon('fast-forward');b.onclick=()=>{let c=cena;b.remove();if(!c)return;for(let q of c.lista.splice(0))q[1]();atores.forEach(salta);c.t=c.d;c.cada?.(c.d,0)};film.append(b);icons()}
  }
- const titulo=(a,b='')=>{coro?.titulo(a);film.innerHTML='<div class="navy ribbon">'+a+(b?'<small>'+b+'</small>':'')+'</div>'}
+ const titulo=(a,b='')=>{coro?.titulo(a);const sino=film.querySelector('.bell15');film.innerHTML='<div class="navy ribbon">'+a+(b?'<small>'+b+'</small>':'')+'</div>';if(sino)film.append(sino)}
 
  const Xt=solene?2.95:2.12
  // Lugares de cada ministro ao pé do altar.
@@ -462,17 +463,17 @@ function startMass(){
  const segunda=()=>bloco(breve?['ofertorio','sanctus']:['credo','ofertorio','sanctus'],false,consagra)
  function consagra(){
  titulo('Consagração',solene?'O subdiácono guarda a patena sob o véu':cantada?'O turiferário incensa o Santíssimo':'Os acólitos erguem a casula')
- olha(quintal?6.4:6.1,.05,1.2,z-.2,quintal?-1.7:-2.1,.74);posicao('joelhos')
+ olha(quintal?6.4:6.1,.05,quintal?1.45:1.2,z-.2,quintal?-.62:-2.1,quintal?.4:.74);posicao('joelhos')
  let [e,d]=cantada?(solene?[sub,diac]:[cero2,cero1]):[acol[1],acol[0]]
  vai(padre,0,zc,{a:Math.PI,b:.34})
- if(solene)vai(diac,.5,zc+.5,{k:1,a:Math.PI});else{vai(e,-.5,zc+.5,{k:1,a:Math.PI,v:2});vai(d,.5,zc+.5,{k:1,a:Math.PI,v:2});for(let a of [e,d])poe(a,{objeto:null})}
+ if(solene)vai(diac,.5,zc+.5,{k:1,a:Math.PI});else{vai(e,-.5,zc+.66,{k:1,a:Math.PI,v:2});vai(d,.5,zc+.66,{k:1,a:Math.PI,v:2});for(let a of [e,d])poe(a,{objeto:null})}
  if(turif)vai(turif,Xt,lado+.12,{k:1,a:Math.PI+.35})
  // Quem está de joelhos atrás do padre segura a barra da casula durante a elevação.
- let barra=(a,i)=>{if(a)a.reach=()=>{if(subida>.05&&a.k>.9&&!(a.erro>.2))a.f.reach(i,i?.3:-.3,.8,.27)}}
+ let barra=(a,i)=>{if(a)a.reach=()=>{if(subida>.03&&a.k>.9&&!(a.erro>.2))a.f.reach(i,i?.3:-.3,.62+.2*Math.min(1,subida*1.4),.24)}}
  barra(d,0);if(!solene)barra(e,1)
  // Três toques na hóstia e três no cálice: genuflexão, elevação, genuflexão.
  const passo=[1,.88,.78][form],h0=6.1,h=[0,1.7*passo,3.4*passo].map(t=>t+h0),c0=h[2]+6.7,cc=[0,1.7*passo,3.4*passo].map(t=>t+c0),fim=cc[2]+1.9
- const bell=bells15ring(film,[...h,...cc],[.28,.24,.2][form],ok=>{if(ok){gesto(sineiro,'oferta',.5);sineiro.nod=1}else sineiro.erro=1})
+ const bell=bells15ring(film,[...h,...cc],[.42,.36,.3][form],ok=>{if(ok){gesto(sineiro,'oferta',.5);sineiro.nod=1}else sineiro.erro=1})
  let subida=0,qual=null,fala=0,benze=0,posse=0,solta=false
  // Baixo, a hóstia fica sobre o corporal; no alto, à vista de todos. Os dedos levam o objeto.
  const alturaMesa=mesa-chao(0,zc)
@@ -493,7 +494,7 @@ function startMass(){
  const volta=c=>[c[0]-1.75,()=>pousa()],prende=(c,q)=>[c[0]+.12,()=>pega(q)],desce=c=>[c[2]+.08,()=>pousa()],joelho=c=>[[c[0]-1,()=>genuflete(padre)],[c[2]+.12,()=>genuflete(padre)]]
  toca(fim,[[.4,()=>fica(padre,{b:.2})],[.9,()=>pega('h',.2)],[2.7,()=>palavras('Hoc est enim Corpus meum')],[h0-.9,()=>titulo('Elevação da Hóstia','Os acólitos erguem a barra da casula')],volta(h),...joelho(h),prende(h,'h'),desce(h),
  [h[2]+1.45,()=>pega('c',.2)],[h[2]+3.2,()=>palavras('Hic est enim Calix Sánguinis mei')],[c0-.9,()=>titulo('Elevação do Cálice','A mão direita no nó, a esquerda sob o pé')],volta(cc),...joelho(cc),prende(cc,'c'),desce(cc)].sort((a,b)=>a[0]-b[0]),()=>{
- bell.end();bells15=Math.round(bell.got()*3/6);padre.reach=null;poe(padre,{segura:null,apoia:false});naMesa();noCorporal(true);for(let a of acol.concat(diac||[]))a.reach=null
+ bell.end();bells15=Math.round(bell.got()*3/6);padre.reach=null;poe(padre,{barra:0,segura:null,apoia:false});naMesa();noCorporal(true);for(let a of acol.concat(diac||[]))a.reach=null
  if(!solene)postos();else{vai(diac,.16,z+.6,{a:Math.PI});vai(turif,Xt,lado+.12,{a:Math.PI-.5})}
  bloco(breve?['pater']:['pater','agnus'],false,comunga)
  },{cada:t=>{
@@ -502,7 +503,7 @@ function startMass(){
  let up=(c)=>suave((t-c[0]-.22)/.75)-suave((t-c[2]+.55)/.6);subida=qual==='c'?up(cc):up(h)
  if(turif&&subida>.4&&!turif.gesto)gesto(turif,'incensa',1.1)
  foco.y=1.2+.35*subida;foco.w=(quintal?7.9:7.6)-.5*subida
- fervor15=Math.max(fervor15,subida*.7)
+ fervor15=Math.max(fervor15,subida*.7);poe(padre,{barra:[d,e].some(a=>a&&a.k>.9&&!(a.erro>.2))?Math.min(1,subida*1.4):0})
  }})
  }
  // Comunhão: os fiéis recebem de joelhos e na boca; o acólito segura a patena debaixo do queixo.

@@ -1,9 +1,6 @@
 // Regras das visitas, sem desenho: podem ser testadas sozinhas.
 const Enigmas41=(()=>{
  const baralha=(l,r)=>{l=[...l];for(let i=l.length;i>1;){const j=Math.floor(r()*i--);[l[i],l[j]]=[l[j],l[i]]}return l}
- /* A mesa da Comunhão: o crucifixo e as velas têm lugar certo; o resto muda de casa para casa. */
- const lados=['agua','copo','pano','flor','sino','livro']
- function mesa(nv,r){const n=Math.min(6,2+Math.floor(nv/2)),q=baralha(lados.slice(0,Math.max(3,n)),r).slice(0,n),pos=baralha([0,1,2,3,4,5],r).slice(0,n),fora=baralha(['remedio','xicara','oculos','radio','jornal'],r).slice(0,Math.min(4,2+Math.floor(nv/3)));return {itens:[['cruz','c'],['vela','e'],['vela','d'],...q.map((k,i)=>[k,pos[i]])],fora,tempo:Math.max(4,8-nv*.5+n*.4)}}
  /* Hora da visita: cada doente acorda, dorme e recebe o médico em horários próprios. */
  function hospital(nv,r){
  const n=Math.min(6,4+Math.floor(nv/2)),alvo=Math.min(n,3+Math.floor(nv/3)),quem=baralha([...Array(n).keys()],r).slice(0,alvo),T=46+alvo*6-nv,atende=3,anda=2.6
@@ -29,39 +26,36 @@ const Enigmas41=(()=>{
  }
  return {q:['reza','paciencia'],c:praticas.slice(0,5),tempo:25,sol:['terco']}
  }
- /* Orações em pedaços, para as crianças dizerem na ordem. */
- const oracoes=[
- ['O sinal da cruz',['Em nome do Pai,','e do Filho,','e do Espírito Santo.','Amém.']],
- ['Ave-Maria',['Ave, Maria,','cheia de graça,','o Senhor é convosco,','bendita sois vós','entre as mulheres,','e bendito é o fruto','do vosso ventre, Jesus.']],
- ['Santa Maria',['Santa Maria,','Mãe de Deus,','rogai por nós,','pecadores,','agora e na hora','da nossa morte.','Amém.']],
- ['Glória ao Pai',['Glória ao Pai,','e ao Filho,','e ao Espírito Santo.','Assim como era','no princípio,','agora e sempre,','Amém.']],
- ['Pai-Nosso',['Pai nosso,','que estais nos céus,','santificado seja','o vosso nome;','venha a nós','o vosso reino;','seja feita a vossa','vontade…']],
- ['O pão nosso',['O pão nosso','de cada dia','nos dai hoje;','perdoai-nos','as nossas dívidas…','não nos deixeis cair','em tentação,','mas livrai-nos do mal.']],
- ['Mistérios gozosos',['A Anunciação','A visita a Isabel','O nascimento de Jesus','A apresentação','Jesus no Templo']],
- ['Os mandamentos',['1º Amar a Deus','2º Não jurar em vão','3º Guardar os domingos','4º Honrar pai e mãe','5º Não matar','6º Guardar a castidade','7º Não furtar','8º Não mentir']],
- ['Salve-Rainha',['Salve, Rainha,','Mãe de misericórdia,','vida, doçura e','esperança nossa,','salve!','A vós bradamos,','os degredados','filhos de Eva.']],
- ['Santo Anjo',['Santo Anjo','do Senhor,','meu zeloso','guardador,','já que a ti me confiou','a piedade divina,','sempre me rege,','me guarda…']]]
- // Pedaços de número não valem como enigma: os mandamentos perdem o número na placa.
- function turma(nv,r,dia=0){const lista=nv<1?[0,1]:nv<3?[1,2,3,6]:nv<5?[2,3,4,6,8]:[4,5,7,8,9],a=lista[Math.floor(r()*lista.length)],b=lista.filter(i=>i!==a)[Math.floor(r()*(lista.length-1))];return [a,b].map(i=>{const [n,p]=oracoes[i],l=p.map(t=>t.replace(/^\dº /,''));return {nome:n,partes:l,ordem:baralha(l.map((_,k)=>k),r)}})}
- /* A ordem da procissão, descoberta pelas recomendações. */
- const grupos={cruz:'A cruz',criancas:'As crianças',coro:'O coro',irmas:'As Filhas de Maria',homens:'Os irmãos da confraria',andor:'O andor',padre:'O padre',povo:'O povo'}
- const verbo=k=>['criancas','irmas','homens'].includes(k)?'vão':'vai',art=k=>({cruz:'da cruz',criancas:'das crianças',coro:'do coro',irmas:'das Filhas de Maria',homens:'dos irmãos da confraria',andor:'do andor',padre:'do padre',povo:'do povo'})[k]
- function permuta(l){if(l.length<2)return [l];return l.flatMap((v,i)=>permuta([...l.slice(0,i),...l.slice(i+1)]).map(q=>[v,...q]))}
- const vale=(d,o)=>{const p=k=>o.indexOf(k);return d.t==='pos'?p(d.a)===(d.n<0?o.length-1:d.n):d.t==='antes'?p(d.a)<p(d.b):d.t==='logo'?p(d.a)===p(d.b)+1:Math.abs(p(d.a)-p(d.b))>1}
- function fila(nv,r){let m=null;for(let k=0;k<(nv>4?2:4);k++){const f=fila1(nv,r);if(!m||f.pistas.length<m.pistas.length)m=f}return m}
- function fila1(nv,r){
- const extra=baralha(['criancas','coro','irmas','homens'],r).slice(0,Math.min(4,1+Math.ceil(nv/2))),g=['cruz',...extra,'andor','padre','povo'],todas=permuta(g)
- // Bom senso da procissão: cruz na frente, povo atrás, padre junto do andor.
- const certo=baralha(todas,r).find(o=>o[0]==='cruz'&&o.at(-1)==='povo'&&o.indexOf('padre')===o.indexOf('andor')+1)
- const texto=d=>d.t==='pos'?grupos[d.a]+' '+verbo(d.a)+(d.n<0?' por último.':d.n===0?' à frente de todos.':' em '+(d.n+1)+'º lugar.'):d.t==='antes'?grupos[d.a]+' '+verbo(d.a)+' antes '+art(d.b)+'.':d.t==='logo'?grupos[d.a]+' '+verbo(d.a)+' logo atrás '+art(d.b)+'.':grupos[d.a]+' não '+(verbo(d.a)==='vão'?'ficam':'fica')+' ao lado '+art(d.b)+'.'
- const base=[{t:'pos',a:'cruz',n:0},{t:'logo',a:'padre',b:'andor'},{t:'pos',a:'povo',n:-1}],ops=[];for(const a of g)for(const b of g)if(a!==b){for(const t of ['antes','logo','longe']){const d={t,a,b};if(vale(d,certo)&&!base.some(q=>q.a===a&&q.b===b)&&!(t==='antes'&&(a==='cruz'||b==='povo'))&&!(t==='longe'&&(a==='povo'||b==='povo'||a==='cruz')))ops.push(d)}}
- let pistas=[...base],vivas=todas.filter(o=>pistas.every(d=>vale(d,o)))
- for(const d of baralha(ops,r)){if(vivas.length<2)break;const v=vivas.filter(o=>vale(d,o));if(v.length<vivas.length&&(d.t!=='logo'||r()<.5)){pistas.push(d);vivas=v}}
- for(const d of ops){if(vivas.length<2)break;const v=vivas.filter(o=>vale(d,o));if(v.length<vivas.length){pistas.push(d);vivas=v}}
- for(let i=pistas.length-1;i>=0;i--){const q=pistas.filter((_,k)=>k!==i);if(todas.filter(o=>q.every(d=>vale(d,o))).length===1)pistas=q}
- let ini;do ini=baralha(g,r);while(pistas.filter(d=>vale(d,ini)).length>pistas.length/2&&g.length>4)
- return {g,certo,ini,pistas:baralha(pistas,r).map(d=>({...d,txt:texto(d)}))}
+ /* Exame da Primeira Comunhão: o padre pergunta, a criança responde, e às vezes falta aprender alguma coisa. */
+ const perguntas=[
+ ['O que você vai receber na Comunhão?',['Jesus vivo: Corpo, Sangue, Alma e Divindade.','É o próprio Jesus. Parece pão, mas já não é pão.','Nosso Senhor, o mesmo que nasceu em Belém.'],['Um pãozinho abençoado.','Um pão que lembra Jesus.','Pão e Jesus, os dois juntos.'],'Vamos ensinar bem quem está na Hóstia, padre.'],
+ ['E se você tiver um pecado grave?',['Me confesso antes de comungar.','Primeiro peço perdão a Deus e me confesso com o padre.'],['Peço desculpa em casa e já posso comungar.','Comungo primeiro e confesso depois.','Conto só o que não me dá vergonha.'],'Vamos treinar o exame de consciência com calma.'],
+ ['Como se recebe a Comunhão?',['De joelhos e na boca, com as mãos postas.','Ajoelho, abro a boca e fico bem quieto.'],['Pego com a mão e vou andando.','Mastigo depressa e volto conversando.'],'Hoje mesmo mostramos em casa como se faz.'],
+ ['O que você faz depois de comungar?',['Fico em silêncio e agradeço a Jesus.','Volto, ajoelho e converso com Ele.'],['Saio correndo para brincar.','Olho para ver quem veio na Missa.'],'Vamos ensinar a ação de graças, padre.'],
+ ['O que é a Santa Missa?',['O Sacrifício de Jesus na Cruz, renovado no altar.','É o Calvário, só que sem derramar sangue.'],['Um encontro para cantar com os amigos.','Uma lembrança da Última Ceia.'],'Pode deixar, vamos explicar a Missa parte por parte.'],
+ ['Quantos deuses existem?',['Um só, em três Pessoas: Pai, Filho e Espírito Santo.','Um só Deus. E as Pessoas são três.'],['Três: o Pai, o Filho e o Espírito Santo.','Um só, e às vezes Ele se chama Jesus, às vezes Pai.'],'Vamos rever a Santíssima Trindade no catecismo.'],
+ ['Reze o final da Ave-Maria.',['Rogai por nós, pecadores, agora e na hora da nossa morte. Amém.'],['Rogai por nós, pescadores, agora e na hora da nossa sorte. Amém.','Rogai por nós, agora e sempre, Amém.'],'Vamos rezar o terço juntos todo dia até sair certinho.'],
+ ['Por que se fica em jejum antes?',['Para receber Jesus com respeito, antes de qualquer comida.','Para Ele ser o primeiro alimento.'],['Para sobrar fome para o café.','Não precisa, só não pode ir de barriga cheia.'],'Vamos explicar o jejum, padre.'],
+ ['Para que Deus nos criou?',['Para conhecer, amar e servir a Deus, e ir para o Céu.','Para amar a Deus aqui e ficar com Ele para sempre.'],['Para a gente ser feliz e fazer o que quiser.','Para cuidar dos bichos e das plantas.'],'Isso está na primeira página do catecismo. Vamos voltar a ela.'],
+ ['Quem é Nossa Senhora?',['A Mãe de Deus e nossa Mãe.','A Mãe de Jesus, que é Deus. Por isso é Mãe de Deus.'],['Uma deusa muito boa.','Uma santa igual às outras.'],'Vamos contar mais da vida de Nossa Senhora para ela.']]
+ const falasPais=['Nós ensinamos em casa, padre. O senhor pode avaliar?','Toda noite a gente estuda uma página do catecismo.','Já está na idade da razão, padre. Acho que está pronta.','Os avós ajudam com as orações. Veja se falta alguma coisa.','Ele quer muito comungar. Será que já entende?'.replace('Ele quer','Quer'),'A gente ensina, mas quem decide é o senhor.']
+ function exame(nv,r){
+ const N=nv<2?2:3,np=Math.min(5,3+Math.floor(nv/3)),falta=baralha([true,false,r()<.5],r).slice(0,N);if(!falta.includes(true))falta[0]=true;if(!falta.includes(false))falta[N-1]=false
+ const fila=baralha(perguntas,r),usa=baralha(falasPais,r);let k=0
+ return falta.map((f,i)=>{const p=[...Array(np)].map(()=>fila[k++%fila.length]),ruim=f?Math.floor(r()*np):-1;return {idade:7+Math.floor(r()*3),fala:usa[i],p:p.map(([q,bem,mal,pais],j)=>{const l=j===ruim?mal:bem;return {q,r:l[Math.floor(r()*l.length)],ok:j!==ruim,pais}})}})
  }
- return {baralha,mesa,hospital,queixas,praticas,cobre,plano,oracoes,turma,grupos,fila,vale}
+ /* Entronização: o lugar da imagem e a consagração, dita um pouco por cada um. */
+ const consagra=[
+ ['Sagrado Coração de Jesus,','nós Vos entregamos','esta casa','e esta família.','Reinai entre nós!'],
+ ['Coração de Jesus,','abençoai esta casa,','guardai nossos filhos,','ajudai nosso trabalho','e levai-nos ao Céu.'],
+ ['Senhor Jesus,','aqui sois o Rei.','Ficai conosco','na alegria','e na tristeza,','hoje e sempre.'],
+ ['Coração de Jesus,','fonte de bondade,','perdoai nossas faltas,','ensinai-nos a rezar,','uni a nossa família','e salvai-nos. Amém.'],
+ ['Rei desta casa,','a Vós consagramos','os que moram aqui,','os que estão longe','e os que já partiram.','Guardai a todos','no Vosso Coração.']]
+ function lar(nv,r){
+ const l=nv<2?consagra.slice(0,2):nv<5?consagra.slice(1,4):consagra.slice(2),partes=l[Math.floor(r()*l.length)]
+ const lugares=baralha(['tv','janela','porta','casaco','mesa'],r),ps=baralha(['Que ninguém troque a oração pela televisão.','Longe do sol, que desbota a imagem.','Que não fique escondida atrás da porta.','Longe dos casacos e das bolsas.'],r).slice(0,nv<2?3:nv<5?2:1)
+ return {lugares,partes,ordem:baralha(partes.map((_,k)=>k),r),pistas:['Que a família toda veja quando se senta para comer.',...ps]}
+ }
+ return {baralha,hospital,queixas,praticas,cobre,plano,perguntas,exame,consagra,lar}
 })()
 if(typeof module!=='undefined')module.exports=Enigmas41

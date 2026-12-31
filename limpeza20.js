@@ -32,7 +32,9 @@ function mutirao20(etapa){
  }
  function leva20(x,z){panX=clamp(panX+x,-6.5,4.5);panZ=clamp(panZ+z,-6,5.5);camera();dirty=true}
  const pinca=()=>{const [a,b]=[...dedos.values()];return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,n:Math.hypot(a.x-b.x,a.y-b.y)}}
- let gesto20=null
+ let gesto20=null,passeia=null
+ // Um dedo no vazio leva a vista pela casa.
+ const passeio20=e=>{passeia={x:e.clientX,y:e.clientY}}
  // O segundo dedo interrompe o que o primeiro fazia: a peça volta para onde estava.
  function solta20(){
  ponteiro=null;rastro=null;for(const b of bandeja.children)b.classList.remove('sobre')
@@ -103,7 +105,7 @@ function mutirao20(etapa){
  function soma(q){mg.clearRect(0,0,28,28);mg.drawImage(q.c,0,0,28,28);const d=mg.getImageData(0,0,28,28).data;let n=0;for(let i=3;i<d.length;i+=4)n+=d[i];return Math.max(1,n)}
  let rastro=null
  function esfrega(e){
- const k=fases[fase],lista=sujas20.filter(q=>q.nome===k),h=mira(e).intersectObjects(lista.map(q=>q.m))[0];if(!h){rastro=null;return}
+ const k=fases[fase],lista=sujas20.filter(q=>q.nome===k),h=mira(e).intersectObjects(lista.map(q=>q.m))[0];if(!h){rastro=null;return false}
  const q=lista.find(q=>q.m===h.object),x=h.uv.x*q.c.width,y=(1-h.uv.y)*q.c.height,R=(k==='chao'?.52:.46)*q.k
  const de=rastro&&rastro.q===q?rastro:{x,y},n=Math.max(1,Math.ceil(Math.hypot(x-de.x,y-de.y)/(R*.4)));q.g.globalCompositeOperation='destination-out'
  for(let i=1;i<=n;i++){const X=de.x+(x-de.x)*i/n,Y=de.y+(y-de.y)*i/n,g=q.g.createRadialGradient(X,Y,R*.45,X,Y,R);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');q.g.fillStyle=g;q.g.fillRect(X-R,Y-R,R*2,R*2)}
@@ -113,6 +115,7 @@ function mutirao20(etapa){
  if(!rastro||Math.hypot(x-rastro.x,y-rastro.y)>R*1.6){if(performance.now()-mede>140){tone15(k==='chao'?1500+Math.random()*500:700+Math.random()*200,.05,'triangle',.02)}}
  rastro={q,x,y};dirty=true
  if(performance.now()-mede>220)confere()
+ return true
  }
  function confere(){
  mede=performance.now();const k=fases[fase],l=sujas20.filter(q=>q.nome===k&&q.total);if(!l.length)return
@@ -120,13 +123,14 @@ function mutirao20(etapa){
  barra(1-falta/area);if(l.every(q=>q.limpa))proxima()
  }
  function cadeira(e){
- const p=noChao(e,.1);if(!p)return
- for(const q of marcas)if(!q.ok&&Math.hypot(q.x-p.x,q.z-p.z)<.33){
+ const p=noChao(e,.1);if(!p)return false;let achou=false
+ for(const q of marcas)if(!q.ok&&Math.hypot(q.x-p.x,q.z-p.z)<.33){achou=true
  q.ok=true;q.m.visible=false;combo++;nota(combo%9);const i=marcas.filter(m=>m.ok).length
  start();cadeira18(0,0,[0xf6f4ee,0xf6f4ee,0x7fa3b8,0xf6f4ee,0x8fae8d][i%5]);const g=bake(...pilha20),[X,Z]=pilha20
  move(u=>{g.position.set(X+(q.x-X)*u,.7*(1-u)+1.1*Math.sin(u*Math.PI),Z+(q.z-Z)*u);g.rotation.y=(1-u)*2.4},.34,()=>{poeira(q.x,.05,q.z,2);sound15('place')})
  barra(i/marcas.length);if(i===marcas.length){pilhaG20&&(pilhaG20.visible=false);proxima()}
  }
+ return achou
  }
  function monta(i,b){
  if(feitoFase)return
@@ -151,12 +155,12 @@ function mutirao20(etapa){
  ui.onpointerdown=e=>{
  if(e.target.closest('button'))return
  ui.setPointerCapture(e.pointerId);dedos.set(e.pointerId,{x:e.clientX,y:e.clientY})
- if(dedos.size>1){solta20();gesto20=dedos.size===2?pinca():null;return}
+ if(dedos.size>1){passeia=null;solta20();gesto20=dedos.size===2?pinca():null;return}
  ponteiro=e.pointerId;const k=fases[fase];if(feitoFase)return
  if(k==='bagunca'){
  let melhor=62,p=null;for(const q of pecas20){const [x,y]=tela(q.g.position.x,q.g.position.y+.28,q.g.position.z),n=Math.hypot(x-e.clientX,y-e.clientY);if(n<melhor){melhor=n;p=q}}
- marca(p);if(p){arrasta={p,x:e.clientX,y:e.clientY,longe:false};sound15('tick');fala(nomes20[p.k])}
- }else if(k==='cadeiras')cadeira(e);else if(k!=='altar'){rastro=null;esfrega(e)}
+ marca(p);if(p){arrasta={p,x:e.clientX,y:e.clientY,longe:false};sound15('tick');fala(nomes20[p.k])}else passeio20(e)
+ }else if(k==='cadeiras'){if(!cadeira(e))passeio20(e)}else if(k==='altar')passeio20(e);else{rastro=null;if(!esfrega(e))passeio20(e)}
  }
  const sobre=e=>[...bandeja.children].findIndex(b=>{const r=b.getBoundingClientRect();return e.clientX>r.left-10&&e.clientX<r.right+10&&e.clientY>r.top-16})
  ui.onpointermove=e=>{
@@ -165,6 +169,7 @@ function mutirao20(etapa){
  const q=pinca();if(q.n>8&&gesto20.n>8)lupa(gesto20.n/q.n,q.x,q.y)
  if(perto){const d=groundAt(gesto20.x,gesto20.y).sub(groundAt(q.x,q.y));leva20(d.x,d.z)}gesto20=q;return
  }
+ if(passeia&&dedos.size===1&&dedos.has(e.pointerId)){const d=groundAt(passeia.x,passeia.y).sub(groundAt(e.clientX,e.clientY));passeia={x:e.clientX,y:e.clientY};perto=true;return leva20(d.x,d.z)}
  if(ponteiro!==e.pointerId||feitoFase)return;const k=fases[fase]
  if(arrasta){
  if(Math.hypot(e.clientX-arrasta.x,e.clientY-arrasta.y)>8)arrasta.longe=true
@@ -172,7 +177,7 @@ function mutirao20(etapa){
  }else if(k==='cadeiras')cadeira(e);else if(k==='chao'||k==='parede')esfrega(e)
  }
  ui.onpointerup=ui.onpointercancel=e=>{
- dedos.delete(e.pointerId);gesto20=dedos.size===2?pinca():null
+ dedos.delete(e.pointerId);passeia=null;gesto20=dedos.size===2?pinca():null
  if(ponteiro!==e.pointerId)return;ponteiro=null;rastro=null;[...bandeja.children].forEach(b=>b.classList.remove('sobre'))
  if(['chao','parede'].includes(fases[fase])&&!feitoFase)confere()
  const a=arrasta;arrasta=null;if(!a||!a.longe)return

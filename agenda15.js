@@ -124,7 +124,7 @@ function skipTo(d){
  for(let i=s.day;i<d;i++)if(eventAt(i)&&!s.ch.journal[i])count++
  let left=[]
  if(count)left.push(['church',count===1?'1 Missa será resumida':count+' Missas serão resumidas'])
- if(s.day>0&&!today('rota'))left.push(['route','As visitas de hoje não foram feitas'])
+ for(const c of doDia41(s.day))if(!c.feito&&!c.falta)left.push([iconeC41(c),hora21(c.hs[0])+': '+nomeC41(c)+(c.k==='visita'?', '+quem41(c).split(' ')[0]:'')])
  if(unread())left.push(['message-circle',unread()===1?'1 conversa sem resposta':unread()+' conversas sem resposta'])
  if(!left.length&&n===1)return roll(1)
  sheet15('v15-small',n===1?'Encerrar o dia?':'Avançar '+n+' dias?','<div class=list15>'+left.map(([i,t])=>'<span>'+icon(i)+t+'</span>').join('')+'</div>'+btn(icon('sunset')+(n===1?'Avançar para amanhã':'Avançar até '+fmt(d)),()=>roll(n),'gold')+(required()?btn(icon('church')+'Celebrar a Missa antes',services,''):'')+btn('Continuar o dia',()=>D.close(),''))

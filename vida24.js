@@ -190,10 +190,11 @@ const tap24=tap;tap=function(x,y){if(!tool&&!edit&&toque24(x,y))return;tap24(x,y
 function limpa24(){for(const b of [...vida24.bichos])solta24(b);vida24.poleiros=null}
 function mexe24(now){
  const v=vida24,dt=Math.min(.16,Math.max(.001,(now-v.last)/1000));v.last=now;v.t+=dt;const t=v.t;mexeAgua24(dt)
- const noite=night15(),aves=v.bichos.filter(b=>b.tipo==='ave');v.prox-=dt;if(v.prox<0){v.prox=noite?20:2.2+Math.random()*4.5;if(!noite&&aves.length<8&&crowd16.lag<90)chegaAves24()}
+ const noite=night15(),aves=v.bichos.filter(b=>b.tipo==='ave');v.prox-=dt;if(conv43)v.prox=Math.max(v.prox,3);if(v.prox<0){v.prox=noite?20:2.2+Math.random()*4.5;if(!noite&&aves.length<8&&crowd16.lag<90)chegaAves24()}
+ // Numa conversa a câmera chega perto: as aves saem da frente.
  if(noite)for(const b of aves)if(b.estado!=='voa'&&Math.random()<dt*.4)foge24(b)
  v.visita-=dt;if(v.visita<0){v.visita=70+Math.random()*80;chegaVisita24()}
- for(const b of [...v.bichos]){if(b.tipo==='pato')tocaPato24(b,dt,t);else if(b.tipo==='ave')tocaAve24(b,dt,t);else tocaQuatro24(b,dt,t);if(b.raiz.parent){b.raiz.position.set(b.x,b.y,b.z);b.raiz.rotation.y=b.a}}
+ for(const b of [...v.bichos]){if(b.tipo==='pato')tocaPato24(b,dt,t);else if(b.tipo==='ave')tocaAve24(b,dt,t);else tocaQuatro24(b,dt,t);if(b.raiz.parent){b.raiz.position.set(b.x,b.y,b.z);b.raiz.rotation.y=b.a;if(b.tipo==='ave'){const c=conv43||b.raiz.position.distanceTo(cam.position)<9;b.raiz.visible=!c}}}
 }
 const crowdTick24=crowdTick16;crowdTick16=function(now){
  const r=crowdTick24(now),on=folk16.visible&&!room;if(vida24.g.visible!==on){vida24.g.visible=on;vida24.last=now;if(!on&&!r)return true}

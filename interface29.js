@@ -9,13 +9,13 @@ const Painel29=(()=>{
  function painel({title,desc,fn,pct,cta,c,part,place,duties,points,inHouse}){
  const dia=date(),nome=dia.toLocaleDateString('pt-BR',{weekday:'long'}),mes=dia.toLocaleDateString('pt-BR',{month:'long'}),cap=t=>t[0].toUpperCase()+t.slice(1)
  const data=cap(nome)+', '+dia.getDate()+' de '+mes,curta=cap(nome.slice(0,3))+', '+dia.getDate()+' '+mes.slice(0,3)
- const xp=c.xp%180,livre=livre13(),familias=c.volta26.ativos.length
+ const xp=passo47(),livre=livre13(),familias=c.volta26.ativos.length
  const valor=n=>new Intl.NumberFormat('pt-BR',{notation:n>99999?'compact':'standard',maximumFractionDigits:1}).format(n)
  const saldo=livre?'∞':valor(s.funds),energia=livre?'∞':valor(c.energy)
  const item=(k,label,badge=0)=>'<button class="dk15 k-'+k+(k==='dia'?' next15':'')+'" aria-label="'+label+'" data-pop="'+k+'" onclick="dock15(\''+k+'\')"><s>'+icon(icones[k])+(badge?'<em>'+badge+'</em>':'')+'</s><span>'+label+'</span></button>'
  const porta=s.own&&!yard()?acao(icon(room?'arrow-left':inHouse?'house':'church')+'<span>'+(room?'Sair para a chácara':inHouse?'Entrar na casinha':'Entrar na igreja')+'</span>',room?'Sair para a chácara':inHouse?'Entrar na casinha':'Entrar na igreja',chapterDoor,'door15'):''
  return '<header class="top15"><div class=quem29>'+
- acao(anel(xp/180)+Elenco.retrato(Elenco.estado().padre,'big')+'<i>'+level()+'</i>','Padre Antônio, nível '+level()+', '+xp+' de 180 XP',()=>dock15('padre'),'padre29')+
+ acao(anel(xp.tem/xp.max)+Elenco.retrato(Elenco.estado().padre,'big')+'<i>'+level()+'</i>','Padre Antônio, nível '+level()+', '+xp.tem+' de '+xp.max+' XP',()=>dock15('padre'),'padre29')+
  acao('<b><span class=longa29>'+data+'</span><span class=curta29>'+curta+'</span></b><small>'+icon(part)+place+'</small>','Calendário • '+data,planner,'chip-day15')+'</div>'+
  '<div class=res15>'+
  acao(icon('coins')+'<b>'+saldo+'</b>','Finanças • '+(livre?'dinheiro ilimitado':cash(s.funds)),accounts,'fundos29')+

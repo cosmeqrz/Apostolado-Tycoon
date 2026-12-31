@@ -29,8 +29,8 @@ const MIS41=[
  {id:'v1',t:'visitas',n:'A primeira visita',d:'Os fiéis pedem visitas pelo celular. É você quem marca o dia e a hora.',se:()=>s.day>0||s.masses>0,pa:[['Avance o dia: os pedidos chegam de manhã',()=>s.day>0,()=>nextDay(),['Avançar']],['Abra uma mensagem com pedido e toque em Agendar',()=>(cont41().visitasMarcadas||0)>0,irCel41,['Agendar','Mensagens','Celular']],['Escolha o dia e a hora que servem para a família',()=>(cont41().visitasMarcadas||0)>0,irCel41,['.horas41 button','Agendar','Mensagens','Celular']],['No dia marcado, saia para a visita',()=>(cont41().visitas||0)>0,()=>raiseMenu()]],pr:[80,20,4]},
  {id:'v2',t:'visitas',n:'Agenda cheia',d:'Quando não couber num dia, tente outro. Se a família não puder, ela explica por quê.',pa:[meta41('Faça 5 visitas',()=>cont41().visitas||0,5,()=>raiseMenu())],pr:[100,25,5]},
  {id:'v3',t:'visitas',n:'Nosso Senhor vai aos doentes',d:'Quem não consegue sair de casa espera a Comunhão.',pa:[meta41('Leve a Comunhão a 4 doentes, em casa ou no hospital',()=>tipoV41(0)+tipoV41(1),4,()=>raiseMenu())],pr:[120,35,8]},
- {id:'v4',t:'visitas',n:'Conselho e bênção',d:'Ouça antes de aconselhar. O plano precisa caber no dia da pessoa.',pa:[meta41('Dê 2 direções espirituais',()=>tipoV41(3),2,()=>raiseMenu()),meta41('Abençoe 2 casas',()=>tipoV41(2),2,()=>raiseMenu())],pr:[140,40,8]},
- {id:'v5',t:'visitas',n:'As crianças do catecismo',d:'Elas trocam as orações. Ajude a turma.',pa:[meta41('Ensine 2 turmas',()=>tipoV41(4),2,()=>raiseMenu())],pr:[140,40,8]},
+ {id:'v4',t:'visitas',n:'Conselho e bênção',d:'Ouça antes de aconselhar. Escolha a prática que serve para aquela pessoa.',pa:[meta41('Dê 2 direções espirituais',()=>tipoV41(3),2,()=>raiseMenu()),meta41('Abençoe 2 casas',()=>tipoV41(2),2,()=>raiseMenu())],pr:[140,40,8]},
+ {id:'v5',t:'visitas',n:'A Primeira Comunhão',d:'Os pais ensinam em casa. O padre visita a família e avalia se a criança está pronta.',pa:[meta41('Avalie 2 crianças em casa',()=>tipoV41(4),2,()=>raiseMenu())],pr:[140,40,8]},
  {id:'v6',t:'visitas',n:'Pastor de muitas casas',d:'Não deixe nenhum pedido sem resposta.',rep:1,pa:[meta41('Faça 15 visitas',()=>cont41().visitas||0,15,()=>raiseMenu())],pr:[260,80,18]},
  // Missa
  {id:'m1',t:'missa',n:'Capela limpa para o domingo',d:'No sábado, limpe a capela. Se ficar suja, o domingo rende bem menos.',se:()=>ready(),pa:[meta41('Limpe a capela num sábado',()=>s.ch.limpa!=null?1:0,1,()=>{if(podeLimpar22())comeca22();else note(s.day%7===6?'A capela já está limpa.':'A limpeza é aos sábados.')},['Limpar a capela','Padre'])],pr:[80,25,5],abs:1},
@@ -38,7 +38,7 @@ const MIS41=[
  {id:'m3',t:'missa',n:'Uma Missa por dia',d:'Escolha na agenda o melhor horário para cada dia.',se:()=>ready(),rep:1,pa:[meta41('Celebre 15 Missas',()=>s.masses,15,()=>required()?services():planner())],pr:[250,80,15]},
  // Fiéis
  {id:'f1',t:'fieis',n:'As famílias voltam',d:'Cada visita e cada Missa trazem mais gente.',se:()=>s.masses>0,pa:[['Reúna 25 das 100 famílias',()=>s.ch.volta26.ativos.length>=25,()=>families()]],pr:[100,30,6]},
- {id:'f2',t:'fieis',n:'Obras de caridade',d:'No celular, escolha quem ajuda melhor cada pessoa.',se:()=>fase20()>1,pa:[meta41('Resolva os pedidos de 3 dias',()=>cont41().caridade||0,3,irCel41,['Obras de caridade','Mensagens','Celular'])],pr:[120,40,10]},
+ {id:'f2',t:'fieis',n:'Obras de misericórdia',d:'No celular, escolha quem leva a palavra certa a cada alma.',se:()=>fase20()>1,pa:[meta41('Resolva os pedidos de 3 dias',()=>cont41().caridade||0,3,irCel41,['Obras de misericórdia','Mensagens','Celular'])],pr:[120,40,10]},
  {id:'f3',t:'fieis',n:'Metade do caminho',d:'O apostolado cresce.',pa:[['Reúna 50 famílias',()=>s.ch.volta26.ativos.length>=50,()=>families()]],pr:[200,60,12]},
  {id:'f4',t:'fieis',n:'As cem famílias',d:'Ninguém ficou para trás.',pa:[['Reúna as 100 famílias',()=>s.ch.volta26.ativos.length>=100,()=>families()]],pr:[400,120,25]},
  // Aulas e vídeos

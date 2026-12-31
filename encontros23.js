@@ -70,6 +70,11 @@ function encena23(cfg,fim){
  else if(faz==='danca'){R[0]=[-.33,1.14+.09*b,.22];R[1]=[.33,1.14-.09*b,.22];p.y=.05*Math.abs(Math.sin(u*5))}
  else if(faz==='reza'){kn=p.joelho?1:0;bow=.12}
  else if(faz==='graca'){R.length=0;bow=.235+.025*Math.sin(t*2)}
+ else if(faz==='martela47'){R[0]=[-.15,1.02+.34*Math.max(0,Math.sin(u*9)),.46];R[1]=[.13,.92,.4];bow=.36}
+ else if(faz==='leva47'){R[0]=[-.17,1.08,.38];R[1]=[.17,1.08,.38]}
+ else if(faz==='aponta47'){R[0]=[-.27,1.28+.03*b,.42];o.talk=Math.sin(u*.9)>0}
+ else if(faz==='comunga47'){R[0]=[-.06,1.2,.58];R[1]=[.1,1.05,.34];bow=.32}
+ else if(faz==='mostra47'){R[0]=[-.05,1.3,.42];R[1]=[.09,1.12,.32]}
  else if(faz==='vela'){R[0]=[-.05,1.16,.32]}
  else if(faz==='terco'){R[0]=[-.07,1.02,.27];R[1]=[.09,.98,.26];bow=.14}
  else if(faz==='le'){R[0]=[-.12,p.senta?.95:1.12,.34];R[1]=[.12,p.senta?.95:1.12,.34];bow=.22}
@@ -85,11 +90,11 @@ function encena23(cfg,fim){
  if(p.mao){const J=f.alma?.J,q=J?.braco[p.mao.lado]?.pulso;p.mao.m.visible=!!q&&faz!=='reza';if(q)p.mao.m.position.set(q[0]+p.mao.off[0],q[1]+p.mao.off[1],q[2]+p.mao.off[2])}
  p.extra?.(t,dt)
  }
- function camera23(dt){const k=1-Math.exp(-dt*1.6);for(const i in foco)vista[i]+=(foco[i]-vista[i])*k;const pe=innerWidth/innerHeight,sob=cfg.mede?.(),w=sob?sob.w:Math.max(vista.w*(pe<1?.64:1),vista.w*.5*pe),h=w/pe,d=(cfg.dir?new V(...cfg.dir):new V(-.48,cfg.alto??.6,.86)).normalize(),cy=sob?sob.cy:cfg.mudo?h*(pe<1?.2:.1):h*(pe<1?.05:.07);const cx23=sob?.cx||0;Object.assign(cam,{left:-w/2-cx23,right:w/2-cx23,top:h/2-cy,bottom:-h/2-cy,near:.1});const c=new V(vista.x,vista.y,vista.z);cam.position.copy(c).addScaledVector(d,60);cam.lookAt(c);cam.updateProjectionMatrix();cam.updateMatrixWorld()}
+ function camera23(dt){const k=cfg.firme?1:1-Math.exp(-dt*1.6);for(const i in foco)vista[i]+=(foco[i]-vista[i])*k;const pe=innerWidth/innerHeight,sob=cfg.mede?.(),w=sob?sob.w:Math.max(vista.w*(pe<1?.64:1),vista.w*.5*pe),h=w/pe,d=(cfg.dir?new V(...cfg.dir):new V(-.48,cfg.alto??.6,.86)).normalize(),cy=sob?sob.cy:cfg.mudo?h*(pe<1?.2:.1):h*(pe<1?.05:.07);const cx23=sob?.cx||0;Object.assign(cam,{left:-w/2-cx23,right:w/2-cx23,top:h/2-cy,bottom:-h/2-cy,near:.1});const c=new V(vista.x,vista.y,vista.z);cam.position.copy(c).addScaledVector(d,60);cam.lookAt(c);cam.updateProjectionMatrix();cam.updateMatrixWorld()}
  function passo(t,dt){
  api.t=t;cfg.quadro?.(t,dt,api);for(const p of gente)atua(p,t,dt);for(const a of anim)a(t,dt)
  for(const p of fumo){if(p.t>=p.d){p.m.visible=false;continue}p.t+=dt;const u=p.t/p.d;p.m.visible=true;p.m.position.set(p.x+Math.sin(p.u+u*4)*.16*u+u*.3,p.y+u*1.6,p.z);p.m.scale.setScalar((.25+u*.8)*p.k);p.m.material.opacity=.3*Math.sin(Math.min(1,u*1.15)*Math.PI)}
- camera23(dt)
+ camera23(dt);cfg.depois?.(t,dt)
  }
  function quadro(agora){
  if(!vivo)return;if(t0==null){t0=agora;antes=agora}if(document.hidden){t0+=agora-antes;antes=agora}const dt=Math.min(.1,(agora-antes)/1000);if(agora-antes>100)t0+=agora-antes-100;antes=agora;const t=(agora-t0)/1000

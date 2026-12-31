@@ -8,7 +8,7 @@ function init14(){
  c.media??={active:false,rounds:0,followers:0,views:0,gear:{},team:{},history:[],desk:0,palette:0,draft:null}
 }
 const rank14=k=>story14().skills[k]||0,energy14=()=>100+15*rank14('vigor')+completas27(0),workers14=()=>rank14('hands')*3+rank14('team')*2
-const discount14=c=>Math.round(c*(1-.04*rank14('care')-.02*rank14('hands')))
+const discount14=c=>Math.round(c*(1-.04*rank14('care')-.02*rank14('hands')-obra47()))
 function mortgage14(){
  let a=story14()
  if(!a.debt)return

@@ -230,7 +230,7 @@ function ator(kind,id=0,parent=root,extra=false){
  const pulso={},palmas={},alvo={},giro={olha:0,baixa:0,q:0}
  const suaviza=(a,b,dt,v)=>a+(b-a)*(1-Math.exp(-dt*v))
  function atualiza(t,perto){
- const cont=[opts.barrete,opts.tira,opts.guarda,opts.celular,opts.canonico,opts.chapeu,opts.descoberto,opts.objeto,opts.veu,opts.erro,opts.covered,opts.veiling,opts.kn,opts.walk,opts.phase,opts.bow,opts.spread,opts.sit,opts.tomba,opts.cabeca,opts.pray,opts.talk,opts.maos?.join(),targets.join(),head.rotation.y,opts.look,opts.agacha,opts.semChapeu,opts.cabo&&[...opts.cabo.de,...opts.cabo.ate].map(x=>x.toFixed(3)).join(),opts.segura&&Object.entries(opts.segura).map(([k,v])=>k+(v.map?v.map(x=>x.toFixed(3)):v)).join()].map(v=>typeof v==='number'?Math.round(v*60):v).join('/')
+ const cont=[opts.barrete,opts.tira,opts.guarda,opts.celular,opts.canonico,opts.chapeu,opts.descoberto,opts.objeto,opts.veu,opts.barra,opts.erro,opts.covered,opts.veiling,opts.kn,opts.walk,opts.phase,opts.bow,opts.spread,opts.sit,opts.tomba,opts.cabeca,opts.pray,opts.talk,opts.maos?.join(),targets.join(),head.rotation.y,opts.look,opts.agacha,opts.semChapeu,opts.cabo&&[...opts.cabo.de,...opts.cabo.ate].map(x=>x.toFixed(3)).join(),opts.segura&&Object.entries(opts.segura).map(([k,v])=>k+(v.map?v.map(x=>x.toFixed(3)):v)).join()].map(v=>typeof v==='number'?Math.round(v*60):v).join('/')
  const parado=cont===chave;if(!parado){chave=cont;calma=t}
  // Quem está parado continua respirando, mas com menos frequência.
  const folga=primeira?0:t-calma<.6?extra?.03:kind===0?.045:0:kind===0||extra?.16:.05

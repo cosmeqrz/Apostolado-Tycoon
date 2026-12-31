@@ -24,22 +24,10 @@ const quem41=c=>c.k==='visita'?s.ch.people[c.q.id].name:''
 
 /* ---------- Pedidos que chegam pelo celular ---------- */
 const manha41=[8,9.5,11],tarde41=[14,16,17.5]
-const falas41={
- 0:[['Padre, minha mãe não consegue mais sair de casa e pediu a Comunhão. De manhã ela está mais disposta.',manha41,'À tarde ela costuma dormir, padre. Dá para ser de manhã?'],
- ['Salve Maria, padre! Meu avô está de cama e quer se confessar e comungar. Eu chego do serviço depois do almoço para abrir a porta.',tarde41,'De manhã não tem ninguém para abrir a porta. Pode ser depois do almoço?']],
- 1:[['Padre, vários doentes do hospital pediram a Comunhão. As visitas são só das 14h às 16h.',[14,16],'O hospital só deixa entrar das 14h às 16h.'],
- ['Estou internada e gostaria muito de comungar, padre. Aqui recebem visita das 9h às 11h.',[9.5,11],'Nesse horário a enfermaria está fechada. Só das 9h às 11h.']],
- 2:[['Padre, mudamos para a casa nova! O senhor vem dar a bênção? As crianças chegam da escola às 15h.',[16,17.5],'Antes das 15h as crianças estão na escola. Queremos todos juntos.'],
- ['Queremos a bênção da nossa casa, padre. A família toda só se reúne no sábado.',[8,9.5,11,14,16,17.5],'Nesse dia falta gente em casa. Só no sábado, padre.',[6]]],
- 3:[['Padre, minha vida de oração está uma bagunça. Posso conversar com o senhor? Saio do serviço às 17h.',[17.5,19],'Nessa hora ainda estou no serviço, padre.'],
- ['Faz tempo que me afastei. Queria um conselho para recomeçar. Entro no trabalho às 9h.',[8],'Depois das 9h já estou trabalhando. Só bem cedo.']],
- 4:[['Padre, as crianças da Primeira Comunhão trocam as orações todas! O senhor vem ajudar? A turma se reúne à tarde.',[14,16],'A turma só se reúne à tarde, padre.'],
- ['O senhor pode dar uma aula para as crianças do catecismo? É sempre no sábado de manhã.',manha41,'O catecismo é no sábado de manhã, padre.',[6]]],
- 5:[['Queremos levar Nossa Senhora em procissão pela nossa rua! No fim da tarde o sol já está fraco.',[16,17.5],'Nessa hora o sol está muito forte para os mais velhos.'],
- ['Padre, a rua inteira quer uma procissão de Nossa Senhora. No domingo todo mundo pode.',[14,16,17.5],'Só no domingo à tarde, padre. Nos outros dias o povo trabalha.',[0]]]}
-const sim41=['Combinado, padre! Deus lhe pague.','Perfeito. Vamos esperar o senhor.','Que alegria! Já vou avisar a família.','Está ótimo, padre. Até lá!']
-function falaPed41(q,r){const l=falas41[q.tipo],f=l[Math.floor(r*l.length)];return {t:f[0],hs:f[1],nao:f[2],dias:f[3]||null}}
-function novoPed41(q,r,d=s.day){const f=falaPed41(q,r),a=ag41(),p={id:a.n++,q:{id:q.id,tipo:q.tipo,kind:q.kind,reason:q.reason,amounts:q.amounts,ic:q.ic},d,ate:d+(f.dias?7:4),hs:f.hs,dias:f.dias,nao:f.nao,neg:0,log:[[0,f.t]],c:null};a.ped.push(p);return p}
+const sim41=['Combinado, padre! Deus lhe pague.','Perfeito. Vamos esperar o senhor.','Que alegria! Já vou avisar a família.','Está ótimo, padre. Até lá!','Marcado! Vou deixar o café pronto.','Deus seja louvado. Pode vir, estaremos em casa.','Combinado. A sua bênção, padre!','Que bom! Vou contar para minha mãe agora mesmo.','Certo, padre. Já anotei na folhinha da cozinha.','Obrigado por arrumar um tempo para nós.']
+// As mensagens ficam em falas47.js: cada pedido traz a hora que serve e o motivo.
+function falaPed41(q,r){return pedido47(q,r)}
+function novoPed41(q,r,d=s.day){const f=falaPed41(q,r),a=ag41(),p={id:a.n++,...(f.por?{por:f.por}:{}),q:{id:q.id,tipo:q.tipo,kind:q.kind,reason:q.reason,amounts:q.amounts,ic:q.ic},d,ate:d+(f.dias?7:4),hs:f.hs,dias:f.dias,nao:f.nao,neg:0,log:[[0,f.t]],c:null};a.ped.push(p);return p}
 const abertos41=()=>ag41().ped.filter(p=>p.c==null)
 function renova41(){
  const a=ag41();if(a.dia===s.day||!s.ch.intro)return
@@ -66,8 +54,8 @@ function desmarca41(c){const a=ag41();a.c=a.c.filter(q=>q!==c);const p=a.ped.fin
 function propoe41(p,d,h){
  p.log.push([1,cap41(dia41(d,true))+', às '+hora21(h)+'?'])
  const tarde=d>p.ate,dia=p.dias&&!p.dias.includes(d%7),hora=!p.hs.includes(h)
- if((tarde||dia||hora)&&p.neg<3){p.neg++;p.log.push([0,tarde&&!dia?'Padre, até lá é muito tempo. Não tem um dia antes?':p.nao]);sound15('bad');save();return false}
- p.log.push([0,p.neg>2?'Vou dar um jeito, padre. Combinado!':sim41[(p.id+d)%4]]);const c=marca41('visita',d,h,{q:p.q,p:p.id});p.c=c.id;soma41('visitasMarcadas');gainSpirit(s.ch.people[p.q.id],2);sound15('good');save();return true
+ if((tarde||dia||hora)&&p.neg<3){p.neg++;p.log.push([0,tarde&&!dia?'Padre, até lá é muito tempo. Não tem um dia antes?':recusa47(p,d,h,dia)]);sound15('bad');save();return false}
+ p.log.push([0,p.neg>2?'Vou dar um jeito, padre. Combinado!':sim41[(p.id*3+d)%sim41.length]]);const c=marca41('visita',d,h,{q:p.q,p:p.id});p.c=c.id;soma41('visitasMarcadas');gainSpirit(s.ch.people[p.q.id],2);sound15('good');save();return true
 }
 
 /* ---------- Escolha de dia e hora, usada na conversa e na agenda ---------- */
@@ -111,7 +99,7 @@ const visitas41=()=>doDia41(s.day).filter(c=>c.k==='visita'&&!c.feito)
 const energia41=8
 function designPlan(){renova41();return {requests:doDia41(s.day).filter(c=>c.k==='visita').map(c=>({...c.q,pos:1,hora:c.hs[0]}))}}
 raiseMenu=function(){
- renova41();if(visitas41().length)return passeio28()
+ renova41();if(visitas41().length)return antes47(visitas41()[0])||passeio28()
  if(abertos41().length){note('Marque primeiro um pedido na agenda.');return phone15('msg')}
  note(s.day===0?'Domingo é dia de descanso das famílias. Os pedidos chegam amanhã.':'Nenhuma visita para hoje. Amanhã chegam novos pedidos.');planner()
 }
@@ -130,9 +118,9 @@ function paga41(c,r){
  award(got[1],got[2],energia41,got[0]);gainSpirit(p,6+r.est);p.visits++;s.ch.returning=Math.min(25,s.ch.returning+(c.q.tipo===3?5:1)+(r.pulou?0:1));c.gente=visit14(1,[c.q.id]);s.ch.clock=Math.max(s.ch.clock||0,c.hs[0]+1)
  soma41('visitas');const t=cont41().tipo;t[c.q.tipo]=(t[c.q.tipo]||0)+1;const a=ag41();a.ped=a.ped.filter(q=>q.id!==c.p);if(!visitas41().length&&!today('rota')){s.done.push('rota');s.ch.rotas=(s.ch.rotas||0)+1}save()
 }
-function volta41(l){
+function volta41(l,depois){
  const got=[0,1,2].map(i=>l.reduce((n,c)=>n+c.got[i],0)),g=l.reduce((n,c)=>n+c.gente,0),est=Math.max(1,Math.round(l.reduce((n,c)=>n+c.est,0)/l.length-.17)),estr=n=>[1,2,3].map(i=>'<i class="'+(i<=n?'on':'')+'">'+icon('star')+'</i>').join('');sound15('win');done();light15()
- sheet15('v15-small','De volta das visitas','<div class=estrelas20>'+estr(est)+'</div><ul class=notas39>'+l.map(c=>'<li>'+Elenco.retrato(Elenco.fiel(c.q.id))+'<span><b>'+quem41(c).split(' ')[0]+'</b>'+nomeC41(c)+'</span><em>'+estr(c.est)+'</em></li>').join('')+'</ul>'+card(showPay(got),meta26()+'.')+card('+'+g+(g===1?' fiel':' fiéis')+' no apostolado','As famílias visitadas ganharam fervor.')+btn('Continuar',()=>D.close(),'gold'))
+ sheet15('v15-small','De volta das visitas','<div class=estrelas20>'+estr(est)+'</div><ul class=notas39>'+l.map(c=>'<li>'+Elenco.retrato(Elenco.fiel(c.q.id))+'<span><b>'+quem41(c).split(' ')[0]+'</b>'+nomeC41(c)+'</span><em>'+estr(c.est)+'</em></li>').join('')+'</ul>'+card(showPay(got),meta26()+'.')+card('+'+g+(g===1?' fiel':' fiéis')+' no apostolado','As famílias visitadas ganharam fervor.')+(depois?btn(icon('church')+'Celebrar a Missa das '+hours15[massAt15().h],()=>{D.close();services()},'gold')+btn('Voltar para a capela',()=>D.close(),''):btn('Continuar',()=>D.close(),'gold')))
 }
 
 /* ---------- Festas, palestras e retiros com data marcada ---------- */
@@ -160,6 +148,7 @@ function realiza41(c){
 const conclui41=k=>{const c=doDia41(s.day).find(c=>c.k===k&&!c.feito);if(c){c.feito=1;s.ch.clock=Math.max(s.ch.clock||0,c.hs[0]+1);soma41('marcadosFeitos')}save()}
 function faz41(c){
  if(c.d!==s.day)return detalhe41(c)
+ if(antes47(c))return
  if(c.k==='visita')return passeio28()
  if(c.k==='aula'){const m=media14();if(m.draft){note('Publique primeiro o vídeo pronto.');return phone15('rede')}m.as=c.as||0;net15='novo';return phone15('rede')}
  if(c.k==='coro')return ensaio20()

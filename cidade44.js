@@ -24,20 +24,19 @@ function arvore44(x,z,k){tree(x,z,k)}
 // porta: onde o carro para. ponto: onde fica a placa com o nome.
 const LUG44={
  chacara:{n:()=>s.own?'Chácara Santa Luzia':'Casa da mãe',ic:'church',porta:[-17,-8.4],ponto:[-17,5.2,-15],bx:[-21.5,-21.5,-12,-9.6]},
- matriz:{n:()=>'Matriz',ic:'lock',porta:[2,-6],ponto:[2,9.4,-13],bx:[-3.4,-21.5,7.4,-7.6]},
  escola:{n:()=>'Escola',ic:'book-open',porta:[14.5,-6],ponto:[14.5,6.6,-11.5],bx:[10.6,-21.5,21.5,-7.6]},
  hospital:{n:()=>'Santa Casa',ic:'hospital',porta:[15.8,7],ponto:[15.8,7,0],bx:[10.6,-4.4,21.5,5.4]},
  praca:{n:()=>'Praça',ic:'trees',porta:[2,7],ponto:[2,4.6,.4],bx:[-3.4,-4.4,7.4,5.4]},
  mercado:{n:()=>'Mercado',ic:'shopping-basket',porta:[-5,12.6],ponto:[1,5.6,12.6],bx:[-3.4,8.6,7.4,21.5]},
  casa0:{ic:'house',porta:[-19,7],ponto:[-19,4.6,1.8]},casa1:{ic:'house',porta:[-13.7,7],ponto:[-13.7,4,1.8]},casa2:{ic:'house',porta:[-8.7,7],ponto:[-8.7,7.2,1.8]},
  casa3:{ic:'house',porta:[9,11.6],ponto:[13.6,6.8,11.6]},casa4:{ic:'house',porta:[9,17.4],ponto:[13.6,4.6,17.4]}}
-const lugar44=c=>c.q.tipo===1?'hospital':c.q.tipo===5?'praca':'casa'+c.q.id%5
+const lugar44=c=>c.q.tipo===1?'hospital':'casa'+c.q.id%5
 const doLugar44=k=>visitas41().filter(c=>lugar44(c)===k)
 function chao44(){
  start();B(0,-.3,0,47,.6,47,0x9dae62);
  // Ruas de paralelepípedo, com calçada.
  const rua=(x,z,w,d)=>{B(x,.012,z,w+.9,.05,d+.9,0xcbbfa5);B(x,.03,z,w,.05,d,0xa29a8c)}
- rua(3.5,-6,37,2.8);rua(0,7,47,3);rua(-5,0,2.8,47);rua(9,0,2.8,47)
+ rua(3.5,-6,37,2.8);rua(0,7,47,2.9);rua(-5,0,2.8,47);rua(9,0,2.8,47)
  for(const [x,z,w,d] of [[3.5,-6,37,2.8],[0,7,47,3],[-5,0,2.8,47],[9,0,2.8,47]])B(x,.045,z,w,.05,d,0xa29a8c)
  // Pedras da rua, só alguns desenhos.
  for(let i=0;i<150;i++){const h=i%2,q=(i*7919%470)/10-23.5,v=((i*31)%25)/10-1.25;h?B(q,.07,7+v,.5,.02,.26,0x958d80):B((i%4?-5:9)+v*.9,.07,q,.26,.02,.5,0x958d80)}
@@ -47,8 +46,7 @@ function chao44(){
 }
 function cidadeMonta44(){
  chao44()
- // Matriz, de onde o padre foi expulso.
- start();igreja44(2.6,-15,0,1);for(const [x,z,k] of [[-2.2,-19.5,1.1],[-2.4,-9.4,.9],[6.6,-19,1],[6.8,-9.2,.85]])tree(x,z,k);B(2.6,.05,-8.9,3,.05,2.6,0xcbbfa5);bake()
+ bairros47()
  // Escola.
  start();predio44(15,-13.5,0,{w:8.6,d:5,h:2.9,cor:0xf2ddb0,barra:0x7a3b32,telha:TELHA44[0],porta:0x3f6b7a,jan:[-3.2,-1.6,1.6,3.2]});B(15,3.6,-10.86,2.6,.6,.12,0x7a3b32,true);beam(19.8,0,-9.6,19.8,4.4,-9.6,.09,0xd8d2c4);B(19.3,3.95,-9.6,1,.65,.04,0x4a7a4a);for(const [x,z,k] of [[11.6,-19.4,1.1],[20,-18.6,1.2],[17,-20,1]])tree(x,z,k);for(let i=0;i<5;i++)hedge(11.6+i*1.7+(i>1?1.6:0),-8.8,.7);bake()
  // Santa Casa.
@@ -64,8 +62,6 @@ function cidadeMonta44(){
  start();[[-19,1.8,0],[-13.7,1.8,0],[-8.7,1.8,0],[13.6,11.6,3],[13.6,17.4,3]].forEach(([x,z,r],i)=>casa44(x,z,r,i));for(const [x,z,k] of [[-21.8,-1.5,1],[-16.3,-2.6,.95],[-11,-2.8,1.05],[-7.4,-3.4,.8],[18.6,10,1.05],[19.6,14.6,1.2],[18.4,19.4,1]])tree(x,z,k);bake()
  // Chácara, afastada, com a capela e o pomar.
  start();igreja44(-17,-15.4,0,.62);for(const [x,z,k] of [[-21.5,-20,1.1],[-20.8,-14,1],[-12.8,-20.4,1.2],[-13,-14.4,.9],[-21.4,-10.6,.8],[-12.6,-10.8,.7]])tree(x,z,k);for(const [a,b,c,d] of [[-22.3,-9.6,-18.4,-9.6],[-15.6,-9.6,-12,-9.6],[-12,-9.6,-12,-22.3],[-22.3,-9.6,-22.3,-22.3]]){const n=Math.round(Math.hypot(c-a,d-b)/1.5);for(let i=0;i<=n;i++)B(a+(c-a)*i/n,.45,b+(d-b)*i/n,.12,.9,.12,0x8a5a35,true);for(const y of [.4,.75])beam(a,y,b,c,y,d,.06,0x9a6d40)}bake()
- // Campo na frente: riacho, lavoura e flores.
- start();for(let i=0;i<9;i++)C(-21.5+i*1.7,.02,17.6+Math.sin(i*.9)*1.1,2.8,.05,2.2,0x86b9c6);for(let j=0;j<4;j++)for(let i=0;i<11;i++)G(-20.5+i*1.25,.28,10.4+j*1.1,.5,.55,.5,[0x7f9a45,0x8daa50][(i+j)%2]);for(const [x,z,k] of [[-7.6,20.6,1.1],[-7.8,11,.7],[-22,21.6,.9]])tree(x,z,k);bake()
 }
 // Uma Kombi de verdade, de duas cores, com bagageiro.
 function van44(k=1,cor=0x5e93ad){
@@ -113,9 +109,8 @@ const sair44=r=>{D.close();visita39?.sai(r)}
 function lugarAbre44(k,J){
  if(k==='chacara')return sair44(null)
  const l=LUG44[k],cs=doLugar44(k),n=l.n?.()||(cs[0]?'Casa de '+quem41(cs[0]).split(' ')[0]:'');let h=''
- for(const c of cs)h+='<div class=vis44>'+Elenco.retrato(Elenco.fiel(c.q.id),'big')+'<span><b>'+quem41(c)+'</b><small>'+nomeC41(c)+' • '+hora21(c.hs[0])+'</small><i>'+c.q.reason+'</i></span></div>'+btn(icon('play')+'Começar • '+energia41+' de energia',()=>{if(!livre13()&&s.ch.energy<energia41)return note('Falta energia. Remarque ou descanse.');sair44({visita:c})},'gold')+(c.q.tipo===4?manda44(c):'')
- if(k==='matriz')h+=card('Porta fechada','Foi daqui que o padre Antônio saiu, com uma mala e o breviário. O sino ainda é o mesmo.')+(today('matriz44')?'<p class=lead43>'+icon('check')+'O padre já rezou aqui hoje.</p>':btn(icon('hand-heart')+'Rezar em silêncio pelos que ficaram',()=>{s.done.push('matriz44');award(2,2,2);sound15('bell');save();lugarAbre44(k,J)},'gold'))
- if(k==='mercado')h+=compra44()?card('Despensa cheia','O material da Missa dura até '+fmt(s.ch.compra44+30)+'. Enquanto isso, vinho, hóstias, velas e limpeza saem pela metade do preço.'):card('Material da Missa','Escolha com cuidado: a Igreja pede vinho de uva puro e pão só de trigo. Comprando aqui, essas contas caem pela metade por 30 dias.')+btn(icon('shopping-basket')+'Fazer as compras',()=>sair44({mercado:1}),'gold')
+ for(const c of cs)h+='<div class=vis44>'+Elenco.retrato(Elenco.fiel(c.q.id),'big')+'<span><b>'+quem41(c)+'</b><small>'+nomeC41(c)+' • '+hora21(c.hs[0])+'</small><i>'+c.q.reason+'</i></span></div>'+btn(icon('play')+'Começar • '+energia41+' de energia',()=>{if(!livre13()&&s.ch.energy<energia41)return note('Falta energia. Remarque ou descanse.');if(antes47(c,()=>sair44({visita:c})))return;sair44({visita:c})},'gold')+(c.q.tipo===4?manda44(c):'')
+ if(k==='mercado')h+=compra44()?card('Despensa cheia','O material da Missa dura até '+fmt(s.ch.compra44+30)+'. Enquanto isso, vinho, hóstias, velas e limpeza saem pela metade do preço.'):card('Material da Missa','Escolha com cuidado: a Igreja pede vinho de uva puro, e as hóstias vêm prontas, feitas só de trigo e água. Comprando aqui, essas contas caem pela metade por 30 dias.')+btn(icon('shopping-basket')+'Fazer as compras',()=>sair44({mercado:1}),'gold')
  if(k==='praca')h+=btn(icon('users')+'Procurar ajudantes',()=>turma44(),cs.length?'':'gold')+card('Mural da praça','Quem precisa de trabalho deixa o nome aqui. O padre contrata e manda cada um cumprir uma tarefa.')
  if(k==='escola')h+=escola44()
  if(k==='hospital'&&!cs.length)h+=card('Nenhum doente chamou hoje','Quando alguém pedir a Comunhão, a visita aparece nesta porta.')
@@ -130,7 +125,7 @@ function cidade44(feitas=[]){
  const v={k:0,N:1,faces:[],ids:[],id:0,tipo:'cidade',nv:0,pos:pos44}
  cena39(v,r=>{
  pos44=r?v.pos:null;const volta=()=>cidade44(feitas)
- if(r?.visita){const c=r.visita;return cena39({k:0,N:1,faces:[Elenco.retrato(Elenco.fiel(c.q.id))],ids:[c.q.id],id:c.q.id,tipo:c.q.tipo,nv:nivel39(),cidade:1},q=>{if(q){paga41(c,q);feitas.push(c);if(!visitas41().length){pos44=null;return volta41(feitas)}}volta()})}
+ if(r?.visita){const c=r.visita;return cena39({k:0,N:1,faces:[Elenco.retrato(Elenco.fiel(c.q.id))],ids:[c.q.id],id:c.q.id,tipo:c.q.tipo,nv:nivel39(),cidade:1},q=>{if(q){paga41(c,q);feitas.push(c);if(!visitas41().length||missaVem47()){pos44=null;return volta41(feitas,missaVem47())}}volta()})}
  if(r?.mercado)return cena39({k:0,N:1,faces:[],ids:[],id:0,tipo:'mercado',nv:nivel39(),cidade:1},q=>{if(q)pagaMercado44(q);volta()})
  if(r?.ir46)return visita46(r.ir46,volta)
  if(feitas.length)volta41(feitas);else hud()
@@ -141,14 +136,14 @@ const direto44=passeio28;passeio28=function(){cidade44()}
 // Cada precisão tem um produto certo e outros que não servem para o altar.
 const precisa44={
  vinho:['Vinho para a Missa',['Vinho de uva puro','Só uva fermentada, sem açúcar',22],['Vinho suave','Leva açúcar e corante',14,'O vinho da Missa é só de uva, sem mistura.'],['Suco de uva','Sem fermentar',9,'Suco não serve: a matéria é vinho de uva.']],
- trigo:['Farinha para as hóstias',['Farinha só de trigo','Trigo puro, moído fino',12],['Mistura para pão','Leva fermento, leite e sal',10,'A hóstia é pão ázimo: só trigo e água.'],['Farinha de arroz','Sem trigo',11,'Precisa ser de trigo.']],
+ trigo:['Hóstias para a Missa',['Hóstias de trigo','Prontas, só trigo e água',12],['Pão doce','Leva fermento, leite e açúcar',10,'A hóstia é pão ázimo: só trigo e água.'],['Biscoito de arroz','Sem trigo',11,'Precisa ser de trigo.']],
  vela:['Velas do altar',['Vela de cera de abelha','Branca, queima limpa',18],['Vela perfumada','Rosa, cheiro de morango',13,'No altar, vela de cera, sem perfume.'],['Vela de pilha','Acende com botão',16,'Vela de verdade se consome, como oferta.']],
  incenso:['Incenso',['Incenso em grãos','Resina para o turíbulo',16],['Incenso de vareta','Aroma de canela',6,'No turíbulo vão grãos de resina na brasa.']],
  azeite:['Azeite da lâmpada',['Azeite de oliva','Para a lâmpada do Santíssimo',20],['Óleo de soja','Para fritura',8,'A lâmpada pede azeite de oliva.']],
  linho:['Pano do corporal',['Linho branco','Metro de linho puro',24],['Tecido estampado','Flores amarelas',12,'O corporal é de linho branco, liso.']],
  sabao:['Limpeza da capela',['Sabão de coco','Para as toalhas do altar',7],['Tinta de cabelo','Castanho médio',9,'Isso a capela não usa.']]}
 function prod44(k,i){const c=[0,1,2][i];if(k==='vinho'){if(c<2){C(0,.2,0,.17,.36,.17,c?0xa8436a:0x3f2436,true);C(0,.45,0,.07,.16,.07,c?0xa8436a:0x3f2436);B(0,.2,.085,.13,.16,.02,c?0xf6d3e0:0xf4e8c8);C(0,.54,0,.08,.04,.08,c?0xf2c14e:0x7a2f38)}else{B(0,.22,0,.22,.42,.18,0x6b4a86,true);O(0,.24,.1,.12,.12,.02,0xb48ad0)}}
- else if(k==='trigo'){O(0,.22,0,.34,.44,.26,[0xf2e6c8,0xe0c49a,0xe6ebe6][c],true);B(0,.22,.125,.2,.18,.02,[0xc79a3f,0x9c5238,0x6f9aa0][c]);if(!c)for(const j of [-1,0,1])O(j*.045,.23,.14,.03,.12,.01,0xf6e3a0)}
+ else if(k==='trigo'){if(!c){C(0,.17,0,.36,.34,.36,0xc79a3f,true);C(0,.12,0,.375,.07,.375,0x7a2f38);for(let j=0;j<4;j++)C(0,.35+j*.022,0,.27,.017,.27,j%2?0xfdf8ea:0xf1e6cb);B(0,.19,.185,.05,.15,.012,0xfbf3d8);B(0,.215,.187,.12,.045,.012,0xfbf3d8)}else if(c===1){C(0,.02,0,.46,.03,.46,0xe6ebe6,true);O(0,.17,0,.4,.28,.32,0xd9964a,true);for(const j of [-1,0,1])beam(j*.1,.27,-.1,j*.1+.05,.27,.1,.03,0xf6e3c0)}else{B(0,.22,0,.3,.4,.16,0x6f9aa0,true);B(0,.24,.085,.22,.2,.01,0xf4f1e4);C(0,.24,.095,.13,.02,.13,0xe9dfc4)}}
  else if(k==='vela'){if(c===0)for(const j of [-1,0,1]){C(j*.1,.26,0,.075,.5,.075,0xfbf3d8,true);C(j*.1,.53,0,.015,.06,.015,0x3b2d20)}else if(c===1){C(0,.16,0,.26,.3,.26,0xe89ab4,true);C(0,.33,0,.02,.06,.02,0x3b2d20)}else{C(0,.2,0,.14,.38,.14,0xe9e6df,true);O(0,.44,0,.09,.13,.09,0xffb64a);B(0,.05,.07,.05,.05,.02,0xb03a34)}}
  else if(k==='incenso'){if(!c){C(0,.17,0,.26,.32,.26,0xb98b52,true);C(0,.34,0,.28,.05,.28,0x7a4e2e,true);for(let j=0;j<6;j++)G(Math.cos(j)*.07,.38,Math.sin(j)*.07,.07,.07,.07,0xe8b95a)}else{B(0,.1,0,.14,.2,.14,0x4a7a4a,true);for(let j=0;j<5;j++)beam((j-2)*.02,.2,0,(j-2)*.05,.55,0,.012,0x7a4e2e)}}
  else if(k==='azeite'){C(0,.21,0,.18,.4,.18,c?0xf0cf5a:0x7c8a34,true);C(0,.45,0,.08,.1,.08,c?0xb03a34:0xc79a3f);B(0,.2,.09,.13,.17,.02,c?0xfaf3e2:0xe6ddb0)}

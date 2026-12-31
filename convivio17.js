@@ -84,6 +84,8 @@ function falante17(o,p,dt){
 function visita17(now,dt){
  zoom26(dt)
  const v=passo17,o=char?.userData.elenco?.opts;if(!o)return
+ // Quando o padre já conversa com alguém, ninguém mais chega para falar com ele.
+ if(conv43){v.desde=now;if(v.quem){const p=v.quem;v.quem=null;v.livre=now+25000;v.padre=null;larga26(v,o);Object.assign(o,{canta:false,maos:null,cabeca:0});solta17(p)}return}
  if(ac!==v.x||az!==v.z||dest.length||keys.size){
  v.x=ac;v.z=az;v.desde=now
  larga26(v,o)

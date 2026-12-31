@@ -7,7 +7,7 @@ const ramos27={
  vigor:[['sunrise','Levantar cedo'],['book-marked','Breviário em dia'],['soup','Mesa simples'],['calendar-days','Jejum das Têmporas'],['footprints','Caminhadas'],['moon','Descanso em ordem'],['flame','Vigílias'],['shield','Mortificação'],['mountain','Exercícios de Santo Inácio']],
  honra:[['shield','Silêncio e oração'],['handshake','Resposta mansa'],['users','Testemunho dos fiéis'],['book-open','Exemplo dos santos'],['mail','Carta aberta'],['house','Portas abertas'],['scale','Verdade com caridade'],['heart-handshake','Perdoar quem ofende'],['crown','Bom nome']],
  mentor:[['mic','Voz firme'],['notebook-pen','Roteiro do sermão'],['message-circle','Boa dicção'],['book-open','Explicar o Evangelho'],['star','Exemplos dos santos'],['clock','Sermão breve'],['cross','Sermões da Quaresma'],['route','Santas missões'],['calendar-heart','Tríduo da padroeira']],
- bond:[['shopping-basket','Cesta dos pobres'],['shirt','Roupa remendada'],['soup','Sopa do inverno'],['users','Vicentinos'],['key-round','Visita aos presos'],['pill','Remédio dos doentes'],['gift','Dote das noivas'],['house','Casa da viúva'],['cross','Enterro digno']],
+ bond:[['book-open','Ensinar os ignorantes'],['message-circle','Dar bom conselho'],['handshake','Corrigir com doçura'],['heart-handshake','Perdoar as injúrias'],['hand-heart','Consolar os aflitos'],['shield','Sofrer com paciência'],['heart','Rogar pelas almas'],['bed','Visitar os enfermos'],['compass','Levar almas a Cristo']],
  hands:[['book-user','Livro dos irmãos'],['medal','Fita e medalha'],['calendar-check','Reunião do mês'],['clipboard-list','Escala de serviço'],['hammer','Mutirões'],['sparkles','Zelo das alfaias'],['church','Andor da procissão'],['shield','Guarda de honra'],['party-popper','Festa da padroeira']],
  care:[['wrench','Ferramentas em ordem'],['sprout','Horta'],['house','Telhado sem goteira'],['fence','Cerca nova'],['droplets','Poço limpo'],['apple','Pomar'],['wheat','Celeiro cheio'],['hammer','Oficina'],['notebook-pen','Contas no livro']],
  calling:[['bell','Escola de acólitos'],['heart','Oração pelas vocações'],['languages','Primeiro latim'],['school','Dia no seminário'],['message-circle','Conversa com os pais'],['hand-heart','Padrinhos'],['mountain','Retiro vocacional'],['coins','Bolsa do seminário'],['scissors','Primeira tonsura']],
@@ -21,7 +21,8 @@ function ramo27(id){
 }
 const etapa27=k=>Math.floor(k/3),cheia27=(r,e)=>r.slice(e*3,e*3+3).every(v=>v===3)
 const passos27=id=>ramo27(id).reduce((a,b)=>a+b,0)
-const custo27=(i,k)=>[[20,30,40],[4,5,6]][i][etapa27(k)]
+// Cada graça completa deixa as próximas um pouco mais caras.
+const custo27=(i,k)=>Math.round([[20,30,40],[6,9,13]][i][etapa27(k)]*(1+[.06,.09][i]*completas27(i)))
 const aberta27=(i,id)=>livre13()||solta43k(id)&&trees14[i].find(t=>t[0]===id).slice(3).every(k=>rank14(k))
 // Uma graça abre quando a de cima está completa e a etapa anterior terminou.
 const livreK27=(i,id,k)=>aberta27(i,id)&&(k<3||cheia27(ramo27(id),etapa27(k)-1))

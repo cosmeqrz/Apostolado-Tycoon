@@ -1,6 +1,0 @@
-TERRA DE FÉ - BETA 46.1
-
-Correção: a energia do padre parava de funcionar quando os rapazes chegavam à chácara.
-Quem já tinha uma partida nessa situação volta ao normal ao abrir o jogo.
-
-O resto está no LEIA-ME-46.txt.

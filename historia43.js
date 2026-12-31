@@ -149,7 +149,7 @@ setInterval(()=>{
 /* ---------- Árvores que se abrem com a história ---------- */
 const abre43={
  study:['O neto de Helena quer entender a Missa','estudo'],vigor:['A mãe do padre anda preocupada com o cansaço dele','vigor'],voice:['Miguel oferece ajuda depois da primeira Missa na casinha','miguel'],charm:['Uma família agradece as visitas','zelo'],
- mentor:['Um fiel pede para entender melhor o sermão','pregacao'],honra:['Começam a falar mal do padre na internet','criticas'],bond:['Aparece alguém passando necessidade','caridade'],hands:['Os que ajudaram na reforma querem continuar','confraria'],
+ mentor:['Um fiel pede para entender melhor o sermão','pregacao'],honra:['Começam a falar mal do padre na internet','criticas'],bond:['Uma mãe pede ajuda para uma alma aflita','caridade'],hands:['Os que ajudaram na reforma querem continuar','confraria'],
  care:['Seu Joaquim se oferece para cuidar da casa','cuidado'],calling:['Um acólito conta um segredo','vocacao'],team:['A confraria precisa de chefes','auxiliares']}
 const solta43k=k=>livre13()||rank14(k)>0||!!s.ch.life.ramos?.[k]?.some(v=>v>0)||feito43(abre43[k][1])
 /* ---------- O que ainda falta para gravar aulas ---------- */

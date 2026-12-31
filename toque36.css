@@ -10,3 +10,6 @@
 .hudless #view{pointer-events:auto;touch-action:none}
 .work8 .description8{z-index:3}
 @media(max-height:480px){.work8 .description8{width:min(300px,42vw);padding:9px 12px;left:max(8px,env(safe-area-inset-left))}.work8 .description8 h3{font-size:16px}}
+
+/* Em pé, só o ícone: o texto passava por cima do nome da cena. */
+@media(max-width:620px){.volta36{top:max(10px,env(safe-area-inset-top));width:44px;height:44px;padding:0;justify-content:center;border-radius:50%}.volta36 span{display:none}}
